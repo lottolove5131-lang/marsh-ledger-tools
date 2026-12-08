@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global Contractor vs Full-Time Employee True Cost Calculator (US 2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate the true loaded cost of a US W-2 employee (FICA, FUTA, SUTA, health benefits, 401k match, PTO load, and EOR fees) vs a 1099 or global contractor with a live break-even chart." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/remote-contractor-vs-employee-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Global Contractor vs Full-Time Employee True Cost Calculator (US 2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/remote-contractor-vs-employee-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Compare true employer-loaded W-2 or EOR full-time cost (FICA, FUTA, SUTA, benefits, PTO load, EOR platform fees) against 1099 or international contractor hourly and monthly rates."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the typical employer cost multiplier for a US W-2 employee in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once employer FICA (7.65% up to the Social Security cap), FUTA, SUTA, health benefits, 401(k) match, and equipment/HR overhead are added, a US full-time employee typically costs 1.20x to 1.35x their base salary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does paid time off (PTO) affect the true hourly rate of an employee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While an annual salary is often divided by 2,080 nominal hours, 25 days of PTO and paid holidays reduce actual productive working hours to 1,880 hours per year, raising the true cost per productive hour by roughly 10.6%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should a company use an Employer of Record (EOR) instead of a foreign contractor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An EOR (typically $499 to $699/month per seat) protects against permanent establishment and worker misclassification risks when a remote worker is integrated full-time under direct management in another country."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html" class="active">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">HR Finance &amp; Global Hiring · US 2026 Payroll Math</span>
+      <h1>Global Contractor vs Full-Time Employee Cost Calculator</h1>
+      <p class="lead">Calculate the true employer-loaded cost of a US W-2 or international EOR hire—including FICA, FUTA, SUTA, benefits, 401(k) match, and PTO dilution—versus a 1099 or global contractor.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Employee vs Contractor Assumptions</h2>
+        <div class="preset-bar" role="group" aria-label="Hiring presets">
+          <button class="pill-btn active" type="button" data-preset="us_eng">US Senior Eng ($140k)</button>
+          <button class="pill-btn" type="button" data-preset="us_ops">US Ops Lead ($95k)</button>
+          <button class="pill-btn" type="button" data-preset="global_eor">Global EOR ($85k + $599/mo)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="baseSal">Base Annual Salary ($)</label>
+            <input id="baseSal" type="number" step="2500" min="15000" value="140000" />
+          </div>
+          <div class="field">
+            <label for="healthBen">Annual Health &amp; Benefits ($)</label>
+            <input id="healthBen" type="number" step="500" min="0" value="10800" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="matchPct">401(k) / Pension Match (%)</label>
+            <input id="matchPct" type="number" step="0.5" min="0" max="15" value="4.0" />
+          </div>
+          <div class="field">
+            <label for="sutaPct">SUTA Rate (%) <small>on $14k base</small></label>
+            <input id="sutaPct" type="number" step="0.2" min="0" max="12" value="3.0" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="overheadYr">Equip / HR Overhead ($/yr)</label>
+            <input id="overheadYr" type="number" step="500" min="0" value="4800" />
+          </div>
+          <div class="field">
+            <label for="ptoDays">Paid PTO + Holidays (days/yr)</label>
+            <input id="ptoDays" type="number" step="1" min="0" max="60" value="25" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="eorMo">EOR Fee ($ / mo) <small>$0 US</small></label>
+            <input id="eorMo" type="number" step="50" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="contractorHr">Contractor Hourly Rate ($ / hr)</label>
+            <input id="contractorHr" type="number" step="5" min="5" value="95" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contractorHrs">Contractor Billable Hours / Year <small id="prodHint">matches employee productive hrs</small></label>
+          <input id="contractorHrs" type="number" step="40" min="100" max="2600" value="1880" />
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>True Cost Verdict &amp; Break-Even</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Full-Time True Annual Cost</div>
+            <div class="kpi-val" id="fteTotal">$0</div>
+            <div class="kpi-sub" id="fteMult">1.00x base salary</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Contractor Annual Cost</div>
+            <div class="kpi-val" id="conTotal">$0</div>
+            <div class="kpi-sub" id="conMo">$0 / month average</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Break-Even Contractor Rate</div>
+            <div class="kpi-val" id="beHr">$0/hr</div>
+            <div class="kpi-sub" id="beHrsNote">At productive hours/yr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Annual Cost Advantage</div>
+            <div class="kpi-val" id="diffVal">$0</div>
+            <div class="kpi-sub" id="diffWinner">Lower-cost option</div>
+          </div>
+        </div>
+
+        <h3>Annual Cost Break-Even Chart (by Billable Hours / Year)</h3>
+        <div class="chart-box">
+          <svg id="beChart" viewBox="0 0 480 185" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <h3 style="margin-top:18px;">Full-Time Cost Stack</h3>
+        <div class="bar-list" id="stackBars"></div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Cost Component</th>
+                <th class="num">Full-Time (W-2 / EOR)</th>
+                <th class="num">Contractor (1099)</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Understanding True US Employer Payroll Load in 2026</h2>
+      <p>Comparing a $140,000 annual salary directly against a $95/hour contractor rate misleads hiring managers because nominal salary omits mandatory employer payroll taxes, benefits, and non-working paid days.</p>
+      <ul>
+        <li><strong>Mandatory Payroll Taxes (FICA + FUTA + SUTA):</strong> US employers owe 6.2% Social Security up to the 2026 wage cap ($184,500 illustrative), 1.45% uncapped Medicare, 0.6% net FUTA on the first $7,000 ($42), and state unemployment tax (SUTA, typically 2%&ndash;5% on the state wage base).</li>
+        <li><strong>PTO Load Dilution:</strong> Paid vacation, sick leave, and federal holidays reduce 2,080 nominal hours to roughly 1,860&ndash;1,920 productive hours. Contractors bill only for hours worked, so compare on <em>cost per productive hour</em>.</li>
+        <li><strong>When Contractor Beats W-2 (and Vice Versa):</strong> Contractors usually win for project-scoped workloads under ~1,400&ndash;1,700 hours/year or specialized burst expertise. Full-time W-2 or EOR hires win on unit cost once sustained volume approaches full-time utilization and institutional retention matters.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>What is the typical employer cost multiplier for a US W-2 employee in 2026?</h3>
+        <p>Most US technology and services employers land between <code>1.20&times;</code> and <code>1.35&times;</code> of base salary after FICA, FUTA/SUTA, medical coverage, retirement match, and IT/HR tooling.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does paid time off (PTO) affect the true hourly rate?</h3>
+        <p>25 paid days off removes 200 working hours from a 2,080-hour year, dividing your fully loaded annual cost across 1,880 productive hours instead of 2,080.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When should a company use an Employer of Record (EOR) instead of a foreign contractor?</h3>
+        <p>Use an EOR when an international hire works exclusively full-time under direct management and local labor law would classify them as an employee. Remember that statutory foreign employer taxes vary by country—adjust overhead or benefits accordingly.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Educational financial model using illustrative US 2026 FICA ($184,500 SS wage base), FUTA ($7,000 base), and SUTA ($14,000 default base) assumptions. Consult payroll counsel or a CPA for worker classification (IRS/DOL rules) and state-specific tax rates.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 8 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link current" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      us_eng:     { baseSal: 140000, healthBen: 10800, matchPct: 4.0, sutaPct: 3.0, overheadYr: 4800, ptoDays: 25, eorMo: 0,   contractorHr: 95, contractorHrs: 1880 },
+      us_ops:     { baseSal: 95000,  healthBen: 9600,  matchPct: 3.5, sutaPct: 3.0, overheadYr: 3600, ptoDays: 22, eorMo: 0,   contractorHr: 68, contractorHrs: 1904 },
+      global_eor: { baseSal: 85000,  healthBen: 4800,  matchPct: 3.0, sutaPct: 2.0, overheadYr: 3000, ptoDays: 25, eorMo: 599, contractorHr: 55, contractorHrs: 1880 }
+    };
+
+    const IDS = ['baseSal', 'healthBen', 'matchPct', 'sutaPct', 'overheadYr', 'ptoDays', 'eorMo', 'contractorHr', 'contractorHrs'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    function calc() {
+      const base = Math.max(1000, Number($('baseSal').value) || 0);
+      const health = Math.max(0, Number($('healthBen').value) || 0);
+      const matchPct = Math.max(0, Number($('matchPct').value) || 0) / 100;
+      const sutaPct = Math.max(0, Number($('sutaPct').value) || 0) / 100;
+      const overhead = Math.max(0, Number($('overheadYr').value) || 0);
+      const ptoDays = Math.min(80, Math.max(0, Number($('ptoDays').value) || 0));
+      const eorMo = Math.max(0, Number($('eorMo').value) || 0);
+      const conHr = Math.max(1, Number($('contractorHr').value) || 1);
+      const conHrs = Math.max(1, Number($('contractorHrs').value) || 1);
+
+      const ssCap = 184500;
+      const ssTax = Math.min(base, ssCap) * 0.062;
+      const medTax = base * 0.0145;
+      const futa = Math.min(base, 7000) * 0.006;
+      const suta = Math.min(base, 14000) * sutaPct;
+      const payrollTaxes = ssTax + medTax + futa + suta;
+      const match401k = base * matchPct;
+      const eorYr = eorMo * 12;
+
+      const fteTotal = base + payrollTaxes + health + match401k + overhead + eorYr;
+      const mult = fteTotal / base;
+      const prodHrs = Math.max(100, (260 - ptoDays) * 8);
+      const fteProdHr = fteTotal / prodHrs;
+
+      const conTotal = conHr * conHrs;
+      const beHours = fteTotal / conHr;
+      const diff = conTotal - fteTotal;
+
+      $('prodHint').textContent = `Employee productive hrs: ${prodHrs.toLocaleString('en-US')} hrs/yr`;
+      $('fteTotal').textContent = fmtUsd(fteTotal);
+      $('fteMult').textContent = `${mult.toFixed(2)}x base · $${fteProdHr.toFixed(2)}/prod hr`;
+      $('conTotal').textContent = fmtUsd(conTotal);
+      $('conMo').textContent = `${fmtUsd(conTotal / 12)} / month avg`;
+      $('beHr').textContent = '$' + fteProdHr.toFixed(2) + '/hr';
+      $('beHrsNote').textContent = `Or ${Math.round(beHours).toLocaleString('en-US')} hrs/yr at $${conHr}/hr`;
+      $('diffVal').textContent = fmtUsd(Math.abs(diff));
+      $('diffWinner').textContent = diff >= 0
+        ? `Full-Time saves ${((diff / conTotal) * 100).toFixed(1)}% / yr`
+        : `Contractor saves ${((Math.abs(diff) / fteTotal) * 100).toFixed(1)}% / yr`;
+
+      // Pure SVG Break-Even Chart across 400..2200 billable hours/year
+      const minH = 400, maxH = 2200;
+      const maxY = Math.max(fteTotal, conHr * maxH) * 1.12;
+      const padL = 54, padR = 20, padT = 18, padB = 30;
+      const w = 480 - padL - padR, h = 185 - padT - padB;
+      const mapX = (hr) => padL + ((hr - minH) / (maxH - minH)) * w;
+      const mapY = (val) => padT + h - (val / Math.max(1, maxY)) * h;
+
+      const fteY = mapY(fteTotal);
+      const conStart = `${mapX(minH).toFixed(1)},${mapY(conHr * minH).toFixed(1)}`;
+      const conEnd = `${mapX(maxH).toFixed(1)},${mapY(conHr * maxH).toFixed(1)}`;
+      const hasBeDot = beHours >= minH && beHours <= maxH;
+      const beX = mapX(Math.min(maxH, Math.max(minH, beHours)));
+
+      const gridLines = [0.25, 0.5, 0.75, 1.0].map((f) => {
+        const v = maxY * f;
+        const y = mapY(v);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${480 - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+                <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">$${Math.round(v / 1000)}k</text>`;
+      }).join('');
+
+      const xTicks = [400, 1000, 1600, 2200].map((hr) =>
+        `<text x="${mapX(hr).toFixed(1)}" y="176" text-anchor="middle" font-size="9.5" fill="#64748b">${hr}h</text>`
+      ).join('');
+
+      const beMarker = hasBeDot ? `
+        <line x1="${beX.toFixed(1)}" y1="${fteY.toFixed(1)}" x2="${beX.toFixed(1)}" y2="${padT + h}" stroke="#d97706" stroke-dasharray="3 3" />
+        <circle cx="${beX.toFixed(1)}" cy="${fteY.toFixed(1)}" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+        <text x="${Math.min(390, Math.max(padL + 8, beX - 28)).toFixed(1)}" y="${Math.max(13, fteY - 9).toFixed(1)}" font-size="10" font-weight="700" fill="#b45309">Break-even: ${Math.round(beHours)}h</text>
+      ` : '';
+
+      $('beChart').innerHTML = `
+        ${gridLines}
+        <line x1="${padL}" y1="${padT + h}" x2="${480 - padR}" y2="${padT + h}" stroke="#cbd5e1" />
+        <line x1="${padL}" y1="${fteY.toFixed(1)}" x2="${480 - padR}" y2="${fteY.toFixed(1)}" stroke="#059669" stroke-width="2.5" />
+        <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${conStart} ${conEnd}" />
+        ${beMarker}
+        ${xTicks}
+        <rect x="${padL + 4}" y="4" width="10" height="3" fill="#059669" />
+        <text x="${padL + 18}" y="9" font-size="9.5" font-weight="600" fill="#047857">Full-Time Loaded (${fmtUsd(fteTotal)})</text>
+        <rect x="${padL + 185}" y="4" width="10" height="3" fill="#2563eb" />
+        <text x="${padL + 199}" y="9" font-size="9.5" font-weight="600" fill="#1d4ed8">Contractor ($${conHr}/hr)</text>
+      `;
+
+      const stacks = [
+        { label: 'Base Salary', val: base, cls: '' },
+        { label: 'FICA + FUTA + SUTA', val: payrollTaxes, cls: ' warn' },
+        { label: 'Benefits + 401(k)', val: health + match401k, cls: ' alt' },
+        { label: 'Overhead + EOR', val: overhead + eorYr, cls: ' alt' }
+      ];
+      $('stackBars').innerHTML = stacks.map((s) => {
+        const pct = fteTotal > 0 ? (s.val / fteTotal) * 100 : 0;
+        return `<div class="bar-row"><span>${s.label} (${pct.toFixed(0)}%)</span><div class="bar-track"><div class="bar-fill${s.cls}" style="width:${Math.max(2, pct).toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUsd(s.val)}</strong></div>`;
+      }).join('');
+
+      const rows = [
+        ['Base Compensation', fmtUsd(base), fmtUsd(conTotal)],
+        ['Employer FICA (SS 6.2% + Med 1.45%)', fmtUsd(ssTax + medTax), '$0'],
+        ['FUTA (0.6%) + SUTA', fmtUsd(futa + suta), '$0'],
+        ['Health Benefits + 401(k) Match', fmtUsd(health + match401k), '$0'],
+        ['Equipment / HR Overhead + EOR Fees', fmtUsd(overhead + eorYr), '$0'],
+        ['Productive / Billable Hours', prodHrs.toLocaleString('en-US') + ' hrs', conHrs.toLocaleString('en-US') + ' hrs'],
+        ['True Cost per Productive Hour', '$' + fteProdHr.toFixed(2) + '/hr', '$' + conHr.toFixed(2) + '/hr'],
+        ['Total Annual Employer Spend', fmtUsd(fteTotal), fmtUsd(conTotal)]
+      ];
+      $('compRows').innerHTML = rows.map((r, i) => {
+        const cls = i === rows.length - 1 ? ' class="row-best"' : '';
+        return `<tr${cls}><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`;
+      }).join('');
+
+      return { base, payrollTaxes, health, match401k, overhead, eorYr, fteTotal, mult, prodHrs, fteProdHr, conHr, conHrs, conTotal, beHours, diff };
+    }
+
+    IDS.forEach((id) => {
+      $(id).addEventListener('input', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const winner = d.diff >= 0 ? `Full-Time saves ${fmtUsd(d.diff)}/yr` : `Contractor saves ${fmtUsd(Math.abs(d.diff))}/yr`;
+      const txt = `2026 Hiring Cost Comparison — Full-Time Loaded: ${fmtUsd(d.fteTotal)}/yr (${d.mult.toFixed(2)}x base, $${d.fteProdHr.toFixed(2)}/prod hr across ${d.prodHrs} hrs) vs Contractor: ${fmtUsd(d.conTotal)}/yr ($${d.conHr}/hr x ${d.conHrs} hrs). Break-even: ${Math.round(d.beHours)} hrs/yr. Verdict: ${winner}.`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const csv = 'Metric,Value\n' + Object.entries(d).map(([k, v]) => `${k},${typeof v === 'number' ? v.toFixed(2) : v}`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'contractor-vs-employee-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('baseSal')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>

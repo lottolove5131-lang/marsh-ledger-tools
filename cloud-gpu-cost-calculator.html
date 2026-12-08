@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud GPU &amp; AI Inference Cost Calculator (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Compare 2026 H100, A100, L40S, and RTX 4090 cloud GPU hourly, monthly, and spot costs including NVMe storage, egress, and break-even vs serverless LLM API tokens." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/cloud-gpu-cost-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cloud GPU & AI Inference Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/cloud-gpu-cost-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Compare H100, A100, L40S, and RTX 4090 cloud GPU hourly, monthly, and spot infrastructure costs with storage, egress, and serverless API token break-even analysis."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is self-hosting a dedicated GPU cheaper than a serverless LLM API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Self-hosting becomes cheaper once your monthly token volume exceeds the break-even threshold, which equals your total monthly GPU, storage, and egress cost divided by your blended serverless API rate per million tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can spot GPU instances save compared to on-demand pricing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Interruptible spot GPUs typically reduce compute charges by 30% to 50% compared to on-demand rates, making them well-suited for checkpointed fine-tuning runs and asynchronous batch video or embedding jobs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should NVMe storage and egress be included in GPU cost estimates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Model weights, dataset checkpoints, and outbound media or API traffic add fixed monthly overhead that remains billed even when compute nodes are paused or scaled down."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html" class="active">Cloud GPU</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">AI Infrastructure · Cloud GPU Economics</span>
+      <h1>Cloud GPU &amp; AI Inference Cost Calculator (2026)</h1>
+      <p class="lead">Model hourly, monthly, and spot cloud GPU spend across H100, A100, L40S, and RTX 4090 clusters—including NVMe storage, network egress, and exact break-even vs serverless API tokens.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Cluster &amp; Workload Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Workload presets">
+          <button class="pill-btn" type="button" data-preset="finetune">Fine-Tuning 70B</button>
+          <button class="pill-btn active" type="button" data-preset="vllm">24/7 vLLM Prod</button>
+          <button class="pill-btn" type="button" data-preset="video">Batch Video Gen</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="gpuModel">Primary GPU Tier</label>
+            <select id="gpuModel">
+              <option value="h100" selected>H100 80GB SXM</option>
+              <option value="a100">A100 80GB SXM</option>
+              <option value="l40s">L40S 48GB</option>
+              <option value="rtx4090">RTX 4090 24GB</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gpuCount">GPU Count</label>
+            <input id="gpuCount" type="number" step="1" min="1" max="256" value="2" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="hrRate">On-Demand ($ / GPU-hr) <small>editable</small></label>
+            <input id="hrRate" type="number" step="0.05" min="0.05" value="2.49" />
+          </div>
+          <div class="field">
+            <label for="spotDisc">Spot Discount (%)</label>
+            <input id="spotDisc" type="number" step="1" min="0" max="80" value="35" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="hrsDay">Workload Hours / Day</label>
+            <input id="hrsDay" type="number" step="1" min="1" max="24" value="24" />
+          </div>
+          <div class="field">
+            <label for="daysMo">Active Days / Month</label>
+            <input id="daysMo" type="number" step="1" min="1" max="31" value="30" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="storageGb">NVMe Storage (GB) <small>$0.10/GB</small></label>
+            <input id="storageGb" type="number" step="100" min="0" value="500" />
+          </div>
+          <div class="field">
+            <label for="egressGb">Monthly Egress (GB) <small>$0.05/GB</small></label>
+            <input id="egressGb" type="number" step="100" min="0" value="1500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="apiPrice">Serverless API ($ / 1M tok)</label>
+            <input id="apiPrice" type="number" step="0.10" min="0.05" value="1.50" />
+          </div>
+          <div class="field">
+            <label for="moTokensM">Monthly Volume (M tokens)</label>
+            <input id="moTokensM" type="number" step="50" min="1" value="3000" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Monthly Infrastructure &amp; Break-Even</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly On-Demand Total</div>
+            <div class="kpi-val" id="moOnDemand">$0</div>
+            <div class="kpi-sub" id="yrOnDemand">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Spot Total</div>
+            <div class="kpi-val" id="moSpot">$0</div>
+            <div class="kpi-sub" id="spotSave">Saves $0/mo vs on-demand</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Break-Even vs Serverless</div>
+            <div class="kpi-val" id="beTokens">0M tok</div>
+            <div class="kpi-sub" id="apiVerdict">Comparing to API volume</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">All-In Effective Rate</div>
+            <div class="kpi-val" id="effHr">$0.00/hr</div>
+            <div class="kpi-sub" id="infraShare">Compute + storage + egress</div>
+          </div>
+        </div>
+
+        <h3>Deployment Cost Comparison (Monthly)</h3>
+        <div class="bar-list" id="deployBars"></div>
+
+        <h3 style="margin-top:20px;">4-GPU Reference Comparison (Same Cluster &amp; Schedule)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>GPU Model</th>
+                <th class="num">On-Demand /hr</th>
+                <th class="num">Monthly OD</th>
+                <th class="num">Monthly Spot</th>
+                <th class="num">Break-Even API</th>
+              </tr>
+            </thead>
+            <tbody id="gpuRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>2026 Market Note:</strong> Reference cloud GPU rates reflect multi-cloud neocloud averages (H100 $2.49/hr, A100 $1.39/hr, L40S $0.89/hr, RTX 4090 $0.39/hr). Override the hourly rate box with your provider quote for contract budgeting.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Dedicated Cloud GPUs vs Serverless Token APIs in 2026</h2>
+      <p>Engineering teams often overpay in two opposite ways: renting idle 24/7 H100 nodes for low-traffic prototypes, or keeping high-volume production pipelines on per-token serverless APIs long past the break-even inflection point.</p>
+      <ul>
+        <li><strong>Break-Even Rule of Thumb:</strong> Divide total monthly GPU infrastructure cost (compute + persistent NVMe + outbound egress) by your blended API price per million tokens. If sustained monthly traffic exceeds that number—and fits inside your cluster's peak throughput—dedicated vLLM or TensorRT-LLM hosting wins on unit economics.</li>
+        <li><strong>Spot vs On-Demand:</strong> Interruptible spot instances cut GPU spend by 30%&ndash;45%. Use spot for LoRA/full fine-tuning with automated checkpointing, offline evaluation sweeps, and asynchronous video rendering; keep latency-sensitive user inference on reserved or on-demand capacity.</li>
+        <li><strong>Right-Sizing VRAM:</strong> Quantized 70B models (FP8/AWQ) run comfortably on 2&times; H100 80GB or 2&times; A100 80GB nodes, while 8B&ndash;14B classifiers, Whisper transcription, and SDXL/Flux pipelines deliver stronger price-performance on L40S 48GB or RTX 4090 24GB workers.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>When is self-hosting a dedicated GPU cheaper than a serverless LLM API?</h3>
+        <p>Once your monthly token volume surpasses <code>Monthly GPU Total &divide; Blended API $/1M tokens</code> and your cluster maintains reasonable utilization during peak traffic windows. Below that volume, serverless APIs eliminate idle-hour waste.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much can spot GPU instances save compared to on-demand pricing?</h3>
+        <p>Spot pricing typically trims 30%&ndash;50% off hourly compute charges. Storage and network egress remain billed at standard rates regardless of spot preemption.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why include NVMe storage and egress in GPU estimates?</h3>
+        <p>Large checkpoints, LoRA adapters, and multi-terabyte video or embedding transfers can add $150&ndash;$500+ per month on top of raw GPU-hour bills. Modeling them up front avoids finance surprises.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimator only. Verify live hyperscaler and GPU cloud rate cards, reserved commitment terms, and regional egress tariffs before signing capacity agreements.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 8 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link current" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const GPUS = [
+      { id: 'h100', name: 'H100 80GB SXM', rate: 2.49, spotMult: 0.64 },
+      { id: 'a100', name: 'A100 80GB SXM', rate: 1.39, spotMult: 0.61 },
+      { id: 'l40s', name: 'L40S 48GB', rate: 0.89, spotMult: 0.58 },
+      { id: 'rtx4090', name: 'RTX 4090 24GB', rate: 0.39, spotMult: 0.62 }
+    ];
+
+    const PRESETS = {
+      finetune: { gpuModel: 'h100', gpuCount: 8, hrRate: 2.49, spotDisc: 36, hrsDay: 6, daysMo: 20, storageGb: 2000, egressGb: 500, apiPrice: 2.50, moTokensM: 1200 },
+      vllm:     { gpuModel: 'h100', gpuCount: 2, hrRate: 2.49, spotDisc: 35, hrsDay: 24, daysMo: 30, storageGb: 500, egressGb: 1500, apiPrice: 1.50, moTokensM: 3000 },
+      video:    { gpuModel: 'l40s', gpuCount: 4, hrRate: 0.89, spotDisc: 40, hrsDay: 10, daysMo: 25, storageGb: 1000, egressGb: 2000, apiPrice: 3.50, moTokensM: 450 }
+    };
+
+    const IDS = ['gpuModel', 'gpuCount', 'hrRate', 'spotDisc', 'hrsDay', 'daysMo', 'storageGb', 'egressGb', 'apiPrice', 'moTokensM'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    function calc() {
+      const modelId = $('gpuModel').value;
+      const gpus = Math.max(1, Number($('gpuCount').value) || 1);
+      const hrRate = Math.max(0.01, Number($('hrRate').value) || 0.01);
+      const spotDisc = Math.min(85, Math.max(0, Number($('spotDisc').value) || 0)) / 100;
+      const hrsDay = Math.min(24, Math.max(1, Number($('hrsDay').value) || 1));
+      const daysMo = Math.min(31, Math.max(1, Number($('daysMo').value) || 1));
+      const storageGb = Math.max(0, Number($('storageGb').value) || 0);
+      const egressGb = Math.max(0, Number($('egressGb').value) || 0);
+      const apiPrice = Math.max(0.01, Number($('apiPrice').value) || 0.01);
+      const moTokensM = Math.max(0, Number($('moTokensM').value) || 0);
+
+      const gpuHrsMo = gpus * hrsDay * daysMo;
+      const infraFixed = storageGb * 0.10 + egressGb * 0.05;
+      const computeOd = gpuHrsMo * hrRate;
+      const computeSpot = computeOd * (1 - spotDisc);
+      const totalOd = computeOd + infraFixed;
+      const totalSpot = computeSpot + infraFixed;
+      const apiTotal = moTokensM * apiPrice;
+      const beTokensM = totalOd / apiPrice;
+      const effHr = gpuHrsMo > 0 ? totalOd / gpuHrsMo : 0;
+
+      $('moOnDemand').textContent = fmtUsd(totalOd);
+      $('yrOnDemand').textContent = fmtUsd(totalOd * 12) + ' / year';
+      $('moSpot').textContent = fmtUsd(totalSpot);
+      $('spotSave').textContent = 'Saves ' + fmtUsd(totalOd - totalSpot) + '/mo vs on-demand';
+      $('beTokens').textContent = Math.round(beTokensM).toLocaleString('en-US') + 'M tok';
+
+      const delta = apiTotal - totalOd;
+      $('apiVerdict').textContent = delta >= 0
+        ? 'Self-hosted saves ' + fmtUsd(delta) + '/mo vs API'
+        : 'Serverless API saves ' + fmtUsd(Math.abs(delta)) + '/mo';
+      $('effHr').textContent = '$' + effHr.toFixed(2) + '/hr';
+      $('infraShare').textContent = 'Storage+egress: ' + fmtUsd(infraFixed) + '/mo';
+
+      const bars = [
+        { label: 'On-Demand GPU', val: totalOd, cls: '' },
+        { label: 'Spot GPU Cluster', val: totalSpot, cls: ' alt' },
+        { label: 'Serverless API', val: apiTotal, cls: ' warn' }
+      ];
+      const maxBar = Math.max(1, ...bars.map((b) => b.val));
+      $('deployBars').innerHTML = bars.map((b) => {
+        const w = Math.max(2, (b.val / maxBar) * 100);
+        return `<div class="bar-row"><span>${b.label}</span><div class="bar-track"><div class="bar-fill${b.cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUsd(b.val)}</strong></div>`;
+      }).join('');
+
+      $('gpuRows').innerHTML = GPUS.map((g) => {
+        const r = g.id === modelId ? hrRate : g.rate;
+        const od = gpuHrsMo * r + infraFixed;
+        const sp = gpuHrsMo * r * (g.id === modelId ? (1 - spotDisc) : g.spotMult) + infraFixed;
+        const be = od / apiPrice;
+        const activeCls = g.id === modelId ? ' class="row-best"' : '';
+        const tag = g.id === modelId ? ' <span class="tag win">Selected</span>' : '';
+        return `<tr${activeCls}><td>${g.name}${tag}</td><td class="num">$${r.toFixed(2)}</td><td class="num">${fmtUsd(od)}</td><td class="num">${fmtUsd(sp)}</td><td class="num">${Math.round(be).toLocaleString('en-US')}M</td></tr>`;
+      }).join('');
+
+      return { modelId, gpus, hrRate, gpuHrsMo, infraFixed, totalOd, totalSpot, apiTotal, beTokensM };
+    }
+
+    $('gpuModel').addEventListener('change', () => {
+      const found = GPUS.find((g) => g.id === $('gpuModel').value);
+      if (found) $('hrRate').value = found.rate.toFixed(2);
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+      calc();
+    });
+
+    IDS.filter((id) => id !== 'gpuModel').forEach((id) => {
+      $(id).addEventListener('input', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const gpuName = GPUS.find((g) => g.id === d.modelId)?.name || d.modelId;
+      const txt = `Cloud GPU Estimate (2026) — ${d.gpus}x ${gpuName} (${d.gpuHrsMo} GPU-hrs/mo): On-Demand ${fmtUsd(d.totalOd)}/mo (${fmtUsd(d.totalOd * 12)}/yr), Spot ${fmtUsd(d.totalSpot)}/mo, Storage+Egress ${fmtUsd(d.infraFixed)}/mo, Serverless API ${fmtUsd(d.apiTotal)}/mo, Break-Even ${Math.round(d.beTokensM).toLocaleString('en-US')}M tokens/mo.`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const lines = ['GPU_Model,HourlyRateUSD,MonthlyOnDemandUSD,MonthlySpotUSD,AnnualOnDemandUSD,BreakEvenTokensM'];
+      GPUS.forEach((g) => {
+        const r = g.id === d.modelId ? d.hrRate : g.rate;
+        const od = d.gpuHrsMo * r + d.infraFixed;
+        const sp = d.gpuHrsMo * r * (g.id === d.modelId ? (1 - (Number($('spotDisc').value) || 0) / 100) : g.spotMult) + d.infraFixed;
+        const be = od / Math.max(0.01, Number($('apiPrice').value) || 1);
+        lines.push(`${g.name},${r.toFixed(2)},${od.toFixed(2)},${sp.toFixed(2)},${(od * 12).toFixed(2)},${be.toFixed(1)}`);
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'cloud-gpu-cost-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('gpuModel')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>

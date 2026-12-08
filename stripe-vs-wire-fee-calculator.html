@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>International Invoice &amp; Payment Fee Calculator (Stripe vs Wise vs SWIFT) — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate exact net payout, explicit fees, and hidden FX spread across Stripe, Wise, and SWIFT bank wires for USD, EUR, GBP, KRW, and JPY international invoices." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/stripe-vs-wire-fee-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "International Invoice & Payment Fee Calculator (Stripe vs Wise vs SWIFT Wire)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/stripe-vs-wire-fee-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Compare net payouts, explicit fees, and hidden FX markups across Stripe, Wise, and SWIFT wire transfers for USD, EUR, GBP, KRW, and JPY invoices."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is a bank SWIFT wire often more expensive than it looks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even when a bank advertises a flat $25 to $45 wire fee, intermediary correspondent banks can deduct lifting fees and the receiving bank frequently applies a 2% to 4% hidden foreign exchange spread below the mid-market rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Stripe charge for cross-border currency invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard US Stripe card processing starts at 2.9% + $0.30, plus 1.5% for international cards and an additional 1.0% currency conversion fee when settling into a different payout currency—bringing total drag above 5%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Wise beat both Stripe and SWIFT bank wires?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For cross-currency B2B invoices between $500 and $50,000, Wise's transparent percentage fee paired with the mid-market exchange rate typically saves 2.5% to 4.5% compared to international card links or retail bank wires."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="stripe-vs-wire-fee-calculator.html" class="active">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Cross-Border Fintech · B2B Invoice FX Math</span>
+      <h1>International Invoice &amp; Payment Fee Calculator</h1>
+      <p class="lead">Compare exact net payout, explicit processing charges, and hidden FX spreads across <strong>Stripe</strong>, <strong>Wise</strong>, and <strong>SWIFT Bank Wire</strong> for USD, EUR, GBP, KRW, and JPY cross-border invoices.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Invoice &amp; Corridor Setup</h2>
+        <div class="preset-bar" role="group" aria-label="Corridor presets">
+          <button class="pill-btn active" type="button" data-preset="usd_krw">US &rarr; KRW ($5k)</button>
+          <button class="pill-btn" type="button" data-preset="eur_usd">EU &rarr; USD (&euro;8.5k)</button>
+          <button class="pill-btn" type="button" data-preset="gbp_usd">UK &rarr; USD (&pound;4k)</button>
+          <button class="pill-btn" type="button" data-preset="usd_jpy">US &rarr; JPY ($6k)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="invAmt">Invoice Amount</label>
+            <input id="invAmt" type="number" step="250" min="50" value="5000" />
+          </div>
+          <div class="field">
+            <label for="invPerYr">Invoices / Year</label>
+            <input id="invPerYr" type="number" step="1" min="1" max="365" value="12" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="srcCur">Client Pays In</label>
+            <select id="srcCur">
+              <option value="USD" selected>USD ($)</option>
+              <option value="EUR">EUR (&euro;)</option>
+              <option value="GBP">GBP (&pound;)</option>
+              <option value="KRW">KRW (&#8361;)</option>
+              <option value="JPY">JPY (&yen;)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dstCur">You Receive In</label>
+            <select id="dstCur">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (&euro;)</option>
+              <option value="GBP">GBP (&pound;)</option>
+              <option value="KRW" selected>KRW (&#8361;)</option>
+              <option value="JPY">JPY (&yen;)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fxRate">Mid-Market FX Rate <small id="pairLabel">1 USD &rarr; KRW</small></label>
+            <input id="fxRate" type="number" step="0.0001" min="0.00001" value="1380" />
+          </div>
+          <div class="field">
+            <label for="wisePct">Wise Fee (%) <small>0% FX markup</small></label>
+            <input id="wisePct" type="number" step="0.05" min="0" max="5" value="0.62" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="stripePct">Stripe Card + Intl (%)</label>
+            <input id="stripePct" type="number" step="0.1" min="0" max="10" value="4.4" />
+          </div>
+          <div class="field">
+            <label for="stripeFxPct">Stripe FX Spread (%)</label>
+            <input id="stripeFxPct" type="number" step="0.1" min="0" max="5" value="1.0" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="wireFlat">SWIFT Wire Flat Fee <small>in source cur</small></label>
+            <input id="wireFlat" type="number" step="5" min="0" value="35" />
+          </div>
+          <div class="field">
+            <label for="wireFxPct">Bank Hidden FX Spread (%)</label>
+            <input id="wireFxPct" type="number" step="0.1" min="0" max="8" value="3.0" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Net Payout &amp; Annual Savings</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Best Rail Annual Savings</div>
+            <div class="kpi-val" id="annSavings">$0</div>
+            <div class="kpi-sub" id="bestRailNote">Best vs highest-cost rail</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Top Net Payout / Invoice</div>
+            <div class="kpi-val" id="bestNet">0</div>
+            <div class="kpi-sub" id="bestEffFee">0.00% effective cost</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Saved per Invoice vs Stripe</div>
+            <div class="kpi-val" id="saveVsStripe">$0</div>
+            <div class="kpi-sub" id="saveVsStripeYr">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Saved per Invoice vs SWIFT</div>
+            <div class="kpi-val" id="saveVsWire">$0</div>
+            <div class="kpi-sub" id="wireFxDrag">Hidden FX spread cost</div>
+          </div>
+        </div>
+
+        <h3>Total Fee Drag per Invoice (Lower Is Better)</h3>
+        <div class="bar-list" id="feeBars"></div>
+
+        <h3 style="margin-top:20px;">Side-by-Side Payment Rail Breakdown</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Payment Rail</th>
+                <th class="num">Explicit Fee</th>
+                <th class="num">FX Spread</th>
+                <th class="num">Total %</th>
+                <th class="num">Net Payout</th>
+                <th class="num">Annual Cost</th>
+              </tr>
+            </thead>
+            <tbody id="railRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Same-Currency Tip:</strong> If client currency and payout currency match (e.g., USD &rarr; USD via local ACH/receiving account), FX spread automatically drops to 0% so you only compare explicit rail charges.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How Hidden FX Spreads Quietly Drain Freelance &amp; Agency Margins</h2>
+      <p>Most agencies focus on the headline fee printed on an invoice receipt ("$35 wire fee" or "2.9% card rate") while overlooking the exchange rate spread silently embedded between the mid-market rate and the settlement rate.</p>
+      <ul>
+        <li><strong>Stripe Cross-Border Stack:</strong> On international B2B invoices paid by card in another currency, standard processing (2.9% + $0.30), international card surcharge (+1.5%), and currency conversion (+1.0%) compound to ~5.4%—over $3,200/year lost on $60,000 in annual billings.</li>
+        <li><strong>Bank SWIFT Wire Trap:</strong> Traditional retail and business banks often deduct $25&ndash;$50 across sending, correspondent, and receiving fees, then convert incoming USD/EUR at 2.5%&ndash;4.0% below mid-market.</li>
+        <li><strong>Multi-Currency Local Accounts (Wise / Local Rails):</strong> Providing local USD ACH, EUR SEPA, or GBP Faster Payments details lets international clients pay domestically for $0 wire cost while converting at the transparent mid-market rate.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why is a bank SWIFT wire often more expensive than it looks?</h3>
+        <p>Banks split revenue between a modest flat wire charge and a wide 2%&ndash;4% foreign exchange markup. On a $5,000 cross-currency invoice, a 3% FX spread silently removes $150 on top of wire lifting fees.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does Stripe charge for cross-border currency invoices?</h3>
+        <p>Depending on region and card network, US Stripe accounts pay 2.9% + $0.30 base, +1.5% for international cards, and +1.0% if currency conversion is required. Offering ACH or local bank transfer on invoices over $1,000 typically yields immediate margin recovery.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are the exchange rates live market quotes?</h3>
+        <p>Default FX rates are editable 2026 planning benchmarks. Paste today's exact mid-market quote into the FX Rate field to verify an active client settlement to the dollar.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimator only. Provider fee schedules vary by business country, card type, wire corridor, and monthly volume tier. Confirm live quotes with Stripe, Wise, or your bank prior to invoicing.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 8 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link current" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Units per 1 USD (editable 2026 reference benchmarks)
+    const PER_USD = { USD: 1, EUR: 0.92, GBP: 0.79, KRW: 1380, JPY: 152 };
+    const SYM = { USD: '$', EUR: '€', GBP: '£', KRW: '₩', JPY: '¥' };
+    const ZERO_DEC = { KRW: true, JPY: true };
+
+    const PRESETS = {
+      usd_krw: { invAmt: 5000, invPerYr: 12, srcCur: 'USD', dstCur: 'KRW', wisePct: 0.62, stripePct: 4.4, stripeFxPct: 1.0, wireFlat: 35, wireFxPct: 3.0 },
+      eur_usd: { invAmt: 8500, invPerYr: 12, srcCur: 'EUR', dstCur: 'USD', wisePct: 0.45, stripePct: 4.4, stripeFxPct: 1.0, wireFlat: 30, wireFxPct: 2.8 },
+      gbp_usd: { invAmt: 4000, invPerYr: 12, srcCur: 'GBP', dstCur: 'USD', wisePct: 0.46, stripePct: 4.4, stripeFxPct: 1.0, wireFlat: 25, wireFxPct: 3.0 },
+      usd_jpy: { invAmt: 6000, invPerYr: 12, srcCur: 'USD', dstCur: 'JPY', wisePct: 0.58, stripePct: 4.4, stripeFxPct: 1.0, wireFlat: 40, wireFxPct: 3.2 }
+    };
+
+    const IDS = ['invAmt', 'invPerYr', 'srcCur', 'dstCur', 'fxRate', 'wisePct', 'stripePct', 'stripeFxPct', 'wireFlat', 'wireFxPct'];
+    const $ = (id) => document.getElementById(id);
+
+    function fmtCur(amount, cur) {
+      const sym = SYM[cur] || '';
+      const d = ZERO_DEC[cur] ? 0 : (Math.abs(amount) >= 1000 ? 0 : 2);
+      return sym + amount.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function defaultFx(src, dst) {
+      if (src === dst) return 1;
+      const rate = PER_USD[dst] / PER_USD[src];
+      return rate >= 10 ? Number(rate.toFixed(2)) : Number(rate.toFixed(4));
+    }
+
+    function syncFx() {
+      const src = $('srcCur').value;
+      const dst = $('dstCur').value;
+      $('fxRate').value = defaultFx(src, dst);
+      $('pairLabel').textContent = `1 ${src} → ${dst}`;
+    }
+
+    function calc() {
+      const amt = Math.max(1, Number($('invAmt').value) || 0);
+      const count = Math.max(1, Number($('invPerYr').value) || 1);
+      const src = $('srcCur').value;
+      const dst = $('dstCur').value;
+      const sameCur = src === dst;
+      const fx = sameCur ? 1 : Math.max(0.000001, Number($('fxRate').value) || 1);
+      $('pairLabel').textContent = `1 ${src} → ${dst}`;
+
+      const wisePct = Math.max(0, Number($('wisePct').value) || 0) / 100;
+      const stripePct = Math.max(0, Number($('stripePct').value) || 0) / 100;
+      const stripeFx = sameCur ? 0 : Math.max(0, Number($('stripeFxPct').value) || 0) / 100;
+      const wireFlat = Math.max(0, Number($('wireFlat').value) || 0);
+      const wireFx = sameCur ? 0 : Math.max(0, Number($('wireFxPct').value) || 0) / 100;
+
+      // Stripe fixed $0.30 translated roughly into source currency
+      const stripeFixed = 0.30 * PER_USD[src];
+      const midGrossDst = amt * fx;
+
+      function modelRail(name, explicitSrc, fxSpreadPct) {
+        const afterExplicit = Math.max(0, amt - explicitSrc);
+        const effFx = fx * (1 - fxSpreadPct);
+        const netDst = afterExplicit * effFx;
+        const fxCostSrc = afterExplicit * fxSpreadPct;
+        const totalCostSrc = explicitSrc + fxCostSrc;
+        const totalPct = amt > 0 ? (totalCostSrc / amt) * 100 : 0;
+        return { name, explicitSrc, fxCostSrc, totalCostSrc, totalPct, netDst, annualCostSrc: totalCostSrc * count };
+      }
+
+      const stripe = modelRail('Stripe (Intl Card)', amt * stripePct + stripeFixed, stripeFx);
+      const wise = modelRail('Wise (Mid-Market)', amt * wisePct, 0);
+      const wire = modelRail('SWIFT Bank Wire', Math.min(amt, wireFlat), wireFx);
+      const rails = [wise, wire, stripe];
+
+      const best = rails.reduce((a, b) => (a.totalCostSrc <= b.totalCostSrc ? a : b));
+      const worst = rails.reduce((a, b) => (a.totalCostSrc >= b.totalCostSrc ? a : b));
+      const maxAnnualSave = (worst.totalCostSrc - best.totalCostSrc) * count;
+      const saveStripe = Math.max(0, stripe.totalCostSrc - best.totalCostSrc);
+      const saveWire = Math.max(0, wire.totalCostSrc - best.totalCostSrc);
+
+      $('annSavings').textContent = fmtCur(maxAnnualSave, src);
+      $('bestRailNote').textContent = `${best.name.split(' ')[0]} beats ${worst.name.split(' ')[0]} (${count} inv/yr)`;
+      $('bestNet').textContent = fmtCur(best.netDst, dst);
+      $('bestEffFee').textContent = `${best.totalPct.toFixed(2)}% total cost (${best.name.split(' ')[0]})`;
+      $('saveVsStripe').textContent = fmtCur(saveStripe, src);
+      $('saveVsStripeYr').textContent = fmtCur(saveStripe * count, src) + ' / year';
+      $('saveVsWire').textContent = fmtCur(saveWire, src);
+      $('wireFxDrag').textContent = sameCur ? 'Same-currency (0% FX spread)' : `SWIFT FX spread alone: ${fmtCur(wire.fxCostSrc, src)}/inv`;
+
+      const maxCost = Math.max(1, ...rails.map((r) => r.totalCostSrc));
+      $('feeBars').innerHTML = rails.map((r) => {
+        const w = Math.max(2, (r.totalCostSrc / maxCost) * 100);
+        const cls = r === best ? '' : (r === worst ? ' warn' : ' alt');
+        return `<div class="bar-row"><span>${r.name.split(' ')[0]} (${r.totalPct.toFixed(2)}%)</span><div class="bar-track"><div class="bar-fill${cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtCur(r.totalCostSrc, src)}</strong></div>`;
+      }).join('');
+
+      $('railRows').innerHTML = rails.map((r) => {
+        const cls = r === best ? ' class="row-best"' : '';
+        const badge = r === best ? ' <span class="tag win">Best Net</span>' : '';
+        return `<tr${cls}><td>${r.name}${badge}</td><td class="num">${fmtCur(r.explicitSrc, src)}</td><td class="num">${fmtCur(r.fxCostSrc, src)}</td><td class="num">${r.totalPct.toFixed(2)}%</td><td class="num">${fmtCur(r.netDst, dst)}</td><td class="num">${fmtCur(r.annualCostSrc, src)}</td></tr>`;
+      }).join('');
+
+      return { amt, count, src, dst, fx, midGrossDst, rails, best, worst, maxAnnualSave };
+    }
+
+    $('srcCur').addEventListener('change', () => { syncFx(); calc(); });
+    $('dstCur').addEventListener('change', () => { syncFx(); calc(); });
+    IDS.filter((k) => k !== 'srcCur' && k !== 'dstCur').forEach((id) => {
+      $(id).addEventListener('input', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        syncFx();
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const lines = d.rails.map((r) => `${r.name}: ${fmtCur(r.totalCostSrc, d.src)} (${r.totalPct.toFixed(2)}%) -> Net ${fmtCur(r.netDst, d.dst)}`).join(' | ');
+      const txt = `International Invoice (${fmtCur(d.amt, d.src)} ${d.src}->${d.dst}, ${d.count}x/yr): ${lines}. Best option (${d.best.name}) saves ${fmtCur(d.maxAnnualSave, d.src)}/yr vs ${d.worst.name}.`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const rows = ['Rail,ExplicitFee,FxSpreadCost,TotalCost,TotalPct,NetPayout,AnnualFees'];
+      d.rails.forEach((r) => {
+        rows.push(`"${r.name}",${r.explicitSrc.toFixed(2)},${r.fxCostSrc.toFixed(2)},${r.totalCostSrc.toFixed(2)},${r.totalPct.toFixed(2)},${r.netDst.toFixed(2)},${r.annualCostSrc.toFixed(2)}`);
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = `payment-fee-comparison-${d.src}-${d.dst}.csv`;
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('invAmt')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    } else {
+      syncFx();
+    }
+    calc();
+  </script>
+</body>
+</html>
