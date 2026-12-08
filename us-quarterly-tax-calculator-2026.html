@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 US 1099 &amp; Freelance Quarterly Estimated Tax Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Estimate 2026 US self-employment tax (15.3%), federal income tax, QBI deduction, state tax, and quarterly Form 1040-ES payment schedule for freelancers and 1099 contractors." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-quarterly-tax-calculator-2026.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 US 1099 & Freelance Quarterly Estimated Tax Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-quarterly-tax-calculator-2026.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API Cost</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="us-quarterly-tax-calculator-2026.html" class="active">US 1099 Tax</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">US Freelance &amp; 1099 · Form 1040-ES Planning</span>
+      <h1>2026 US 1099 &amp; Quarterly Estimated Tax Calculator</h1>
+      <p class="lead">Model self-employment tax (15.3% on 92.35% of net profit with SS wage cap), 50% SE deduction, standard deduction, optional QBI estimate, state tax, and exact quarterly reserves.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Annual 1099 Income &amp; Deductions</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="gross1099">Gross 1099 Revenue ($ / yr)</label>
+            <input id="gross1099" type="number" step="2500" min="0" value="120000" />
+          </div>
+          <div class="field">
+            <label for="expenses">Business Expenses ($ / yr)</label>
+            <input id="expenses" type="number" step="1000" min="0" value="18000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="status">Filing Status</label>
+            <select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statePct">Effective State Tax Rate (%)</label>
+            <input id="statePct" type="number" step="0.5" min="0" max="15" value="5" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="solo401k">Solo 401(k) / SEP / HSA ($)</label>
+            <input id="solo401k" type="number" step="1000" min="0" value="10000" />
+          </div>
+          <div class="field">
+            <label for="qbiOn">Include 20% QBI Estimate?</label>
+            <select id="qbiOn">
+              <option value="yes" selected>Yes (eligible pass-through)</option>
+              <option value="no">No (skip QBI)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn" id="exportCsv" type="button">Export Tax Schedule CSV</button>
+          <button class="btn" id="copyLink" type="button" style="background:#334155;">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Estimated Tax &amp; Quarterly Reserves</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Quarterly Payment (×4)</div>
+            <div class="kpi-val" id="qPay">$0</div>
+            <div class="kpi-sub">Federal + SE + State reserve</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Total Annual Tax</div>
+            <div class="kpi-val" id="totTax">$0</div>
+            <div class="kpi-sub" id="effRate">0.0% effective rate</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net Take-Home Cash</div>
+            <div class="kpi-val" id="takeHome">$0</div>
+            <div class="kpi-sub" id="moTakeHome">$0 / month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Self-Employment Tax</div>
+            <div class="kpi-val" id="seTax">$0</div>
+            <div class="kpi-sub">SS (12.4%) + Medicare (2.9%)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Federal Income Tax</div>
+            <div class="kpi-val" id="fedTax">$0</div>
+            <div class="kpi-sub" id="taxableInc">Taxable: $0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">State Income Tax</div>
+            <div class="kpi-val" id="stTax">$0</div>
+            <div class="kpi-sub">On adjusted net income</div>
+          </div>
+        </div>
+
+        <table class="table" style="margin-top:14px;">
+          <thead>
+            <tr><th>Quarter</th><th>Typical IRS Due Date</th><th>Suggested Reserve</th></tr>
+          </thead>
+          <tbody id="qRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Understanding 1099 Self-Employment &amp; Form 1040-ES Math</h2>
+      <p>Independent contractors pay <strong>Self-Employment (SE) tax</strong> of 15.3% on 92.35% of net Schedule C profit (12.4% Social Security up to the annual wage base, plus 2.9% Medicare with no cap). Half of your SE tax is deducted above-the-line before federal income tax is calculated.</p>
+      <p>Many solo LLCs and freelancers transfer the <strong>Effective Tax Rate</strong> from every paid client invoice directly into a dedicated high-yield tax savings sub-account so quarterly deadlines (April 15, June 15, September 15, and January 15) never cause a cash crunch.</p>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimate only using simplified progressive federal bracket thresholds ($15,750 single / $31,500 MFJ illustrative standard deduction &amp; $184,500 SS cap). Always verify official IRS Rev. Proc. tables and consult a CPA for formal filings.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ids = ["gross1099", "expenses", "status", "statePct", "solo401k", "qbiOn"];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    const BRACKETS = {
+      single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+      mfj: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]
+    };
+
+    function progTax(income, brackets) {
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of brackets) {
+        if (income <= prev) break;
+        const slice = Math.min(income, cap) - prev;
+        tax += slice * rate;
+        prev = cap;
+      }
+      return tax;
+    }
+
+    function calc() {
+      const gross = Math.max(0, Number($("gross1099").value) || 0);
+      const exp = Math.max(0, Number($("expenses").value) || 0);
+      const netProfit = Math.max(0, gross - exp);
+      const status = $("status").value;
+      const stateRate = Math.max(0, (Number($("statePct").value) || 0) / 100);
+      const ret = Math.max(0, Number($("solo401k").value) || 0);
+      const qbiOn = $("qbiOn").value === "yes";
+
+      const seBase = netProfit * 0.9235;
+      const ssCap = 184500;
+      const ssTax = Math.min(seBase, ssCap) * 0.124;
+      const medTax = seBase * 0.029 + Math.max(0, seBase - (status === "mfj" ? 250000 : 200000)) * 0.009;
+      const seTax = ssTax + medTax;
+
+      const agi = Math.max(0, netProfit - seTax * 0.5 - ret);
+      const stdDed = status === "mfj" ? 31500 : 15750;
+      const preQbiTaxable = Math.max(0, agi - stdDed);
+      const qbiDed = qbiOn ? Math.min(netProfit * 0.2, preQbiTaxable * 0.2) : 0;
+      const taxable = Math.max(0, preQbiTaxable - qbiDed);
+
+      const fedTax = progTax(taxable, BRACKETS[status]);
+      const stTax = agi * stateRate;
+      const totTax = seTax + fedTax + stTax;
+      const qPay = totTax / 4;
+      const takeHome = Math.max(0, netProfit - totTax);
+      const effPct = netProfit > 0 ? (totTax / netProfit) * 100 : 0;
+
+      $("qPay").textContent = fmtUsd(qPay);
+      $("totTax").textContent = fmtUsd(totTax);
+      $("effRate").textContent = effPct.toFixed(1) + "% of net profit";
+      $("takeHome").textContent = fmtUsd(takeHome);
+      $("moTakeHome").textContent = fmtUsd(takeHome / 12) + " / month";
+      $("seTax").textContent = fmtUsd(seTax);
+      $("fedTax").textContent = fmtUsd(fedTax);
+      $("taxableInc").textContent = "Taxable: " + fmtUsd(taxable);
+      $("stTax").textContent = fmtUsd(stTax);
+
+      const dates = [["Q1", "April 15, 2026"], ["Q2", "June 15, 2026"], ["Q3", "September 15, 2026"], ["Q4", "January 15, 2027"]];
+      $("qRows").innerHTML = dates.map(([q, d]) => `<tr><td><strong>${q}</strong></td><td>${d}</td><td><strong>${fmtUsd(qPay)}</strong></td></tr>`).join("");
+      return { gross, exp, netProfit, seTax, fedTax, stTax, totTax, qPay, takeHome, effPct };
+    }
+
+    ids.forEach((id) => $(id).addEventListener("input", calc));
+    ids.forEach((id) => $(id).addEventListener("change", calc));
+    $("exportCsv").addEventListener("click", () => {
+      const d = calc();
+      const csv = "Metric,Value\n" + Object.entries(d).map(([k, v]) => `${k},${typeof v === "number" ? v.toFixed(2) : v}`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "us-1099-quarterly-tax-2026.csv";
+      a.click();
+    });
+    $("copyLink").addEventListener("click", () => {
+      const sp = new URLSearchParams();
+      ids.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + "?" + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $("copyLink").textContent = "Copied!";
+      setTimeout(() => ($("copyLink").textContent = "Copy Scenario URL"), 1500);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    ids.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+    calc();
+  </script>
+</body>
+</html>
