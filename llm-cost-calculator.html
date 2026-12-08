@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 LLM API Cost &amp; Prompt Caching Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate exact daily, monthly, and annual LLM API costs across token volumes, prompt cache hit rates, and custom model pricing tiers. Free, instant, CSV export." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/llm-cost-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 LLM API Cost & Prompt Caching Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html" class="active">LLM API Cost</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">AI Engineering · Token Cost Modeling</span>
+      <h1>2026 LLM API Cost &amp; Prompt Caching Calculator</h1>
+      <p class="lead">Estimate monthly and annual inference budgets, measure prompt-caching savings, and compare 6 reference price tiers side by side. Every per-million rate is fully editable.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Workload Inputs</h2>
+        <div class="field">
+          <label for="preset">Reference Pricing Tier <small>(editable below)</small></label>
+          <select id="preset">
+            <option value="flagship">Flagship Reasoning Tier ($3.00 in / $15.00 out)</option>
+            <option value="frontier">Frontier Heavy Tier ($5.00 in / $25.00 out)</option>
+            <option value="balanced" selected>Balanced Production Tier ($1.25 in / $5.00 out)</option>
+            <option value="fast">Fast Mini / Flash Tier ($0.30 in / $1.20 out)</option>
+            <option value="budget">Ultra-Budget Open-Weight API ($0.14 in / $0.28 out)</option>
+            <option value="custom">Custom Vendor Rates</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="inRate">Input $/1M tokens</label>
+            <input id="inRate" type="number" step="0.01" min="0" value="1.25" />
+          </div>
+          <div class="field">
+            <label for="outRate">Output $/1M tokens</label>
+            <input id="outRate" type="number" step="0.01" min="0" value="5.00" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="inTok">Avg Input Tokens / Req</label>
+            <input id="inTok" type="number" step="100" min="0" value="4000" />
+          </div>
+          <div class="field">
+            <label for="outTok">Avg Output Tokens / Req</label>
+            <input id="outTok" type="number" step="50" min="0" value="800" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="cacheHit">Prompt Cache Hit Rate (%)</label>
+            <input id="cacheHit" type="number" step="5" min="0" max="100" value="50" />
+          </div>
+          <div class="field">
+            <label for="cacheDisc">Cache Read Discount (%)</label>
+            <input id="cacheDisc" type="number" step="5" min="0" max="95" value="75" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="dailyReq">Daily Requests</label>
+            <input id="dailyReq" type="number" step="100" min="1" value="5000" />
+          </div>
+          <div class="field">
+            <label for="daysMo">Active Days / Month</label>
+            <input id="daysMo" type="number" step="1" min="1" max="31" value="30" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copyLink" type="button">Copy Shareable Link</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Estimated Spend Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Net Cost</div>
+            <div class="kpi-val" id="moCost">$0.00</div>
+            <div class="kpi-sub" id="yrCost">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Cache Savings</div>
+            <div class="kpi-val" id="moSave">$0.00</div>
+            <div class="kpi-sub" id="savePct">0% saved on total</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Cost per 1,000 Requests</div>
+            <div class="kpi-val" id="per1k">$0.00</div>
+            <div class="kpi-sub" id="dailyCost">$0 / day</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Token Volume</div>
+            <div class="kpi-val" id="moTok">0M</div>
+            <div class="kpi-sub" id="splitTok">0M in / 0M out</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 8px;">6-Tier Monthly Cost Comparison (Same Workload)</h3>
+        <div class="bar-list" id="tierBars"></div>
+
+        <div class="notice">
+          <strong>Pricing accuracy tip:</strong> Cloud LLM token rates change frequently. Reference tiers above are illustrative 2026 benchmarks—override the Input/Output $/1M boxes with your provider's current rate card for exact budgeting.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How to Control LLM API Costs in Production</h2>
+      <p>In real production systems, output tokens typically cost 3&times; to 5&times; more than input tokens, while repeated system prompts, tool schemas, and RAG context dominate input token volume. Modeling both dimensions separately prevents the common mistake of budgeting only on average prompt length.</p>
+      <ul>
+        <li><strong>Prompt Caching First:</strong> Keeping static instructions and tool definitions at the prefix of every request routinely achieves 50%&ndash;85% cache hit rates, cutting input bills by 60%+ without degrading accuracy.</li>
+        <li><strong>Model Routing (Tiered Cascades):</strong> Route 80% of classification, extraction, and short summarization requests to a fast mini/flash tier, reserving frontier reasoning tiers only for escalated edge cases.</li>
+        <li><strong>Output Token Budgets:</strong> Enforcing concise JSON schemas and explicit <code>max_tokens</code> caps reduces tail latency and prevents runaway verbose outputs.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How does prompt cache discount work in this calculator?</h3>
+        <p>The calculator splits input tokens into uncached input and cached input using your Cache Hit Rate %. Cached input tokens are billed at <code>Input Rate &times; (1 - Cache Discount %)</code>. Output tokens are always billed at the full output rate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many words equal 1,000 tokens?</h3>
+        <p>For English prose, 1,000 tokens equals roughly 750 words. For JSON payloads, source code, or non-Latin scripts, token counts per character can be 1.5&times; to 2.5&times; higher—measure with your target tokenizer before locking annual budgets.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this page send my numbers to a server?</h3>
+        <p>No. All math runs locally in your browser using pure JavaScript. Shareable links simply encode the numeric fields into the page query string.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Estimation utility only — verify official vendor pricing before contracting.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TIERS = [
+      { id: 'frontier', name: 'Frontier Heavy', inR: 5.00, outR: 25.00 },
+      { id: 'flagship', name: 'Flagship Reasoning', inR: 3.00, outR: 15.00 },
+      { id: 'balanced', name: 'Balanced Prod', inR: 1.25, outR: 5.00 },
+      { id: 'fast', name: 'Fast Mini / Flash', inR: 0.30, outR: 1.20 },
+      { id: 'budget', name: 'Open-Weight API', inR: 0.14, outR: 0.28 },
+      { id: 'micro', name: 'Micro Classifier', inR: 0.08, outR: 0.20 }
+    ];
+    const $ = id => document.getElementById(id);
+    const fmtUSD = n => '$' + (n >= 1000 ? n.toLocaleString('en-US', { maximumFractionDigits: 0 }) : n.toFixed(2));
+
+    function calcCost(inR, outR, inTok, outTok, reqs, hitPct, discPct) {
+      const hit = Math.min(100, Math.max(0, hitPct)) / 100;
+      const disc = Math.min(95, Math.max(0, discPct)) / 100;
+      const totalInM = (inTok * reqs) / 1e6;
+      const totalOutM = (outTok * reqs) / 1e6;
+      const uncachedInCost = totalInM * inR;
+      const effInCost = totalInM * (1 - hit) * inR + totalInM * hit * inR * (1 - disc);
+      const outCost = totalOutM * outR;
+      return {
+        net: effInCost + outCost,
+        gross: uncachedInCost + outCost,
+        save: uncachedInCost - effInCost,
+        totalInM,
+        totalOutM
+      };
+    }
+
+    function update() {
+      const inR = parseFloat($('inRate').value) || 0;
+      const outR = parseFloat($('outRate').value) || 0;
+      const inTok = parseFloat($('inTok').value) || 0;
+      const outTok = parseFloat($('outTok').value) || 0;
+      const hit = parseFloat($('cacheHit').value) || 0;
+      const disc = parseFloat($('cacheDisc').value) || 0;
+      const dailyReq = Math.max(1, parseFloat($('dailyReq').value) || 1);
+      const daysMo = Math.max(1, parseFloat($('daysMo').value) || 30);
+      const moReqs = dailyReq * daysMo;
+
+      const r = calcCost(inR, outR, inTok, outTok, moReqs, hit, disc);
+      const per1k = (r.net / moReqs) * 1000;
+      const savePct = r.gross > 0 ? (r.save / r.gross) * 100 : 0;
+
+      $('moCost').textContent = fmtUSD(r.net);
+      $('yrCost').textContent = fmtUSD(r.net * 12) + ' / year';
+      $('moSave').textContent = fmtUSD(r.save);
+      $('savePct').textContent = savePct.toFixed(1) + '% saved vs uncached';
+      $('per1k').textContent = '$' + per1k.toFixed(3);
+      $('dailyCost').textContent = fmtUSD(r.net / daysMo) + ' / day';
+      $('moTok').textContent = (r.totalInM + r.totalOutM).toFixed(1) + 'M';
+      $('splitTok').textContent = r.totalInM.toFixed(1) + 'M in / ' + r.totalOutM.toFixed(1) + 'M out';
+
+      const rows = TIERS.map(t => ({ ...t, cost: calcCost(t.inR, t.outR, inTok, outTok, moReqs, hit, disc).net }));
+      const maxC = Math.max(1, ...rows.map(x => x.cost));
+      $('tierBars').innerHTML = rows.map(x => {
+        const w = Math.max(2, (x.cost / maxC) * 100);
+        const cls = x.id === $('preset').value ? '' : ' alt';
+        return `<div class="bar-row"><span>${x.name}</span><div class="bar-track"><div class="bar-fill${cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUSD(x.cost)}</strong></div>`;
+      }).join('');
+    }
+
+    $('preset').addEventListener('change', () => {
+      const t = TIERS.find(x => x.id === $('preset').value);
+      if (t) { $('inRate').value = t.inR; $('outRate').value = t.outR; }
+      update();
+    });
+    ['inRate','outRate','inTok','outTok','cacheHit','cacheDisc','dailyReq','daysMo'].forEach(id => {
+      $(id).addEventListener('input', () => {
+        if (id === 'inRate' || id === 'outRate') $('preset').value = 'custom';
+        update();
+      });
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const qs = new URLSearchParams({
+        inR: $('inRate').value, outR: $('outRate').value, inTok: $('inTok').value,
+        outTok: $('outTok').value, hit: $('cacheHit').value, disc: $('cacheDisc').value,
+        req: $('dailyReq').value, days: $('daysMo').value
+      });
+      const url = location.origin + location.pathname + '?' + qs.toString();
+      navigator.clipboard?.writeText(url);
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => $('copyLink').textContent = 'Copy Shareable Link', 1800);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const inTok = parseFloat($('inTok').value) || 0, outTok = parseFloat($('outTok').value) || 0;
+      const hit = parseFloat($('cacheHit').value) || 0, disc = parseFloat($('cacheDisc').value) || 0;
+      const moReqs = (parseFloat($('dailyReq').value) || 1) * (parseFloat($('daysMo').value) || 30);
+      const lines = ['Tier,InputRate_per_1M,OutputRate_per_1M,MonthlyNetUSD,AnnualNetUSD'];
+      TIERS.forEach(t => {
+        const c = calcCost(t.inR, t.outR, inTok, outTok, moReqs, hit, disc).net;
+        lines.push(`${t.name},${t.inR},${t.outR},${c.toFixed(2)},${(c*12).toFixed(2)}`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'llm-cost-estimate.csv'; a.click();
+    });
+
+    // Hydrate from URL params
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('inR')) {
+      $('inRate').value = sp.get('inR'); $('outRate').value = sp.get('outR') || '5';
+      $('inTok').value = sp.get('inTok') || '4000'; $('outTok').value = sp.get('outTok') || '800';
+      $('cacheHit').value = sp.get('hit') || '50'; $('cacheDisc').value = sp.get('disc') || '75';
+      $('dailyReq').value = sp.get('req') || '5000'; $('daysMo').value = sp.get('days') || '30';
+      $('preset').value = 'custom';
+    }
+    update();
+  </script>
+</body>
+</html>

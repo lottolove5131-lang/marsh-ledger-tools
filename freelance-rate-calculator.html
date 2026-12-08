@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Freelance Hourly &amp; Retainer Rate Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate sustainable freelance hourly rates, day rates, and monthly retainers accounting for self-employment taxes, business overhead, PTO, and real billable utilization." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/freelance-rate-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API Cost</a>
+        <a href="freelance-rate-calculator.html" class="active">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Consulting · Sustainable Pricing Math</span>
+      <h1>Freelance Hourly &amp; Retainer Rate Calculator</h1>
+      <p class="lead">Stop dividing a salary by 2,080 hours. Factor in non-billable sales/admin time, vacation weeks, software overhead, and self-employment tax reserves to find your true floor rate.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Income &amp; Capacity Inputs</h2>
+        <div class="field">
+          <label for="netTarget">Target Net Take-Home Income ($ / year)</label>
+          <input id="netTarget" type="number" step="5000" min="10000" value="100000" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="taxPct">Tax &amp; Benefits Reserve (%)</label>
+            <input id="taxPct" type="number" step="1" min="0" max="60" value="30" />
+          </div>
+          <div class="field">
+            <label for="overhead">Annual Overhead ($)</label>
+            <input id="overhead" type="number" step="500" min="0" value="8000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="workWeeks">Working Weeks / Year</label>
+            <input id="workWeeks" type="number" step="1" min="10" max="52" value="46" />
+          </div>
+          <div class="field">
+            <label for="hrsWeek">Total Working Hours / Week</label>
+            <input id="hrsWeek" type="number" step="1" min="5" max="70" value="40" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="utilPct">Billable Utilization Rate (%) <small>typical: 55%&ndash;70%</small></label>
+          <input id="utilPct" type="number" step="5" min="15" max="100" value="60" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recommended Pricing Structure</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Minimum Hourly Rate</div>
+            <div class="kpi-val" id="hrRate">$0</div>
+            <div class="kpi-sub" id="billHrs">0 billable hrs/year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Recommended Day Rate</div>
+            <div class="kpi-val" id="dayRate">$0</div>
+            <div class="kpi-sub">8-hour focused block</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Required Gross Revenue</div>
+            <div class="kpi-val" id="grossRev">$0</div>
+            <div class="kpi-sub" id="moRev">$0 / month average</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Weekly Sprint Rate</div>
+            <div class="kpi-val" id="wkRate">$0</div>
+            <div class="kpi-sub">32 billable sprint hrs</div>
+          </div>
+        </div>
+
+        <h3>Monthly Retainer Tiers</h3>
+        <div class="bar-list" id="retainers"></div>
+
+        <h3 style="margin-top: 20px;">Where Gross Revenue Goes</h3>
+        <div class="bar-list" id="revSplit"></div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Why Utilization Is the Hidden Multiplier</h2>
+      <p>Independent consultants rarely bill 40 hours every single week. Prospecting, writing proposals, invoicing, client calls, and continuous learning easily consume 30% to 45% of your working calendar. At 60% utilization across 46 working weeks, you have 1,104 billable hours—not 2,080.</p>
+      <div class="faq-item">
+        <h3>How should I price a monthly retainer vs hourly billing?</h3>
+        <p>Retainers trade a small volume commitment discount (0%&ndash;10%) for predictable recurring cash flow and reduced sales overhead. Always define clear monthly deliverable boundaries and response SLAs so unused hours do not silently roll over indefinitely.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What belongs in Annual Overhead?</h3>
+        <p>Include health insurance, laptop/hardware amortization, software &amp; cloud subscriptions, accounting/legal fees, liability insurance, and coworking or home-office costs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Planning estimator only — consult a licensed tax professional for local tax rates.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="llm-cost-calculator.html">LLM API Cost</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    function update() {
+      const net = Math.max(0, parseFloat($('netTarget').value) || 0);
+      const taxPct = Math.min(65, Math.max(0, parseFloat($('taxPct').value) || 0)) / 100;
+      const oh = Math.max(0, parseFloat($('overhead').value) || 0);
+      const wks = Math.max(1, parseFloat($('workWeeks').value) || 46);
+      const hrs = Math.max(1, parseFloat($('hrsWeek').value) || 40);
+      const util = Math.min(100, Math.max(10, parseFloat($('utilPct').value) || 60)) / 100;
+
+      const preTaxProfit = net / Math.max(0.1, 1 - taxPct);
+      const taxAmt = preTaxProfit - net;
+      const gross = preTaxProfit + oh;
+      const billHrs = wks * hrs * util;
+      const hr = gross / Math.max(1, billHrs);
+
+      $('hrRate').textContent = fmt(hr) + '/hr';
+      $('billHrs').textContent = Math.round(billHrs).toLocaleString('en-US') + ' billable hrs/year';
+      $('dayRate').textContent = fmt(hr * 8);
+      $('grossRev').textContent = fmt(gross);
+      $('moRev').textContent = fmt(gross / 12) + ' / month avg';
+      $('wkRate').textContent = fmt(hr * 32);
+
+      const tiers = [
+        { label: 'Advisory (10h/mo)', val: hr * 10, w: 30 },
+        { label: 'Growth (20h/mo)', val: hr * 20 * 0.97, w: 60 },
+        { label: 'Embedded (40h/mo)', val: hr * 40 * 0.93, w: 100 }
+      ];
+      $('retainers').innerHTML = tiers.map(t =>
+        `<div class="bar-row"><span>${t.label}</span><div class="bar-track"><div class="bar-fill" style="width:${t.w}%"></div></div><strong style="text-align:right">${fmt(t.val)}/mo</strong></div>`
+      ).join('');
+
+      const split = [
+        { label: 'Net Take-Home', val: net, cls: '' },
+        { label: 'Tax Reserve', val: taxAmt, cls: ' warn' },
+        { label: 'Overhead', val: oh, cls: ' alt' }
+      ];
+      $('revSplit').innerHTML = split.map(s => {
+        const pct = gross > 0 ? (s.val / gross) * 100 : 0;
+        return `<div class="bar-row"><span>${s.label} (${pct.toFixed(0)}%)</span><div class="bar-track"><div class="bar-fill${s.cls}" style="width:${Math.max(2,pct).toFixed(1)}%"></div></div><strong style="text-align:right">${fmt(s.val)}</strong></div>`;
+      }).join('');
+    }
+    ['netTarget','taxPct','overhead','workWeeks','hrsWeek','utilPct'].forEach(id => $(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
