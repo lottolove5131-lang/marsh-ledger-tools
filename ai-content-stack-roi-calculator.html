@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Creator &amp; Solopreneur Tech Stack ROI Calculator (2026) — Voiceover, Clipping, Forms &amp; Automation</title>
+  <meta name="description" content="Calculate 2026 monthly AI content stack spend across voiceover, short-form clipping, lead forms, and LLM APIs versus freelance or agency outsourcing—with break-even leads/views, 12-month cumulative ROI, shareable URLs, and CSV export." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-content-stack-roi-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="AI Creator &amp; Solopreneur Tech Stack ROI Calculator (2026)" />
+  <meta property="og:description" content="Model monthly AI content stack subscriptions + human QA labor vs. agency outsourcing, exact break-even leads/views, and 12-month cumulative ROI." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-content-stack-roi-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Creator &amp; Solopreneur Tech Stack ROI Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side calculator comparing AI voiceover, clipping, forms, and LLM APIs against outsourcing retainers with 12-month ROI and CSV export." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .stack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 320px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .be-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 520px) { .be-strip { grid-template-columns: 1fr; } }
+    .be-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .be-box strong { display: block; font-size: 16px; color: var(--ink); margin-top: 2px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Creator & Solopreneur Tech Stack ROI Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-content-stack-roi-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Client-side ROI calculator comparing a 2026 AI creator and B2B content pipeline (voiceover, short-form clipping, lead forms, and LLM APIs) against agency or freelancer outsourcing."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should human QA hours be included in an AI content stack ROI calculation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subscription invoices alone understate real operating cost. Including editor review, caption verification, and script polish hours reveals the true loaded cost per published asset compared with outsourcing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is monthly break-even calculated for a creator or B2B content stack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly break-even divides your monthly AI tool spend (and optionally your loaded stack including human QA labor) by either your average net value per qualified lead or your blended effective RPM per 1,000 views."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does an AI content stack outperform a freelance editor or agency retainer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a team publishes 15 or more short-form clips or multilingual voice assets per month, fixed monthly AI plans plus light human QA typically cut unit production cost by 60% to 85% relative to per-deliverable outsourcing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator store or transmit my budget inputs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every calculation, SVG chart render, URL share parameter, and CSV export runs locally in your browser with zero server requests or account login."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-content-stack-roi-calculator.html" class="active">AI Stack ROI</a>
+        <a href="ai-voiceover-dubbing-cost-calculator.html">AI Voice Cost</a>
+        <a href="creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="youtube-shorts-rpm-revenue-calculator.html">Shorts RPM</a>
+        <a href="shorts-repurposing-roi-calculator.html">Shorts ROI</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">2026 Creator &amp; B2B Content FinOps · 100% Client-Side</span>
+      <h1>AI Creator &amp; Solopreneur Tech Stack ROI Calculator (2026)</h1>
+      <p class="lead">Model your full monthly AI content production stack—voiceover &amp; dubbing, short-form video clipping, lead capture forms, LLM scripting APIs, and human QA labor—against freelancer or agency outsourcing to see exact break-even leads, views, and 12-month cumulative ROI.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Pipeline Costs &amp; Outsourcing Baseline</h2>
+        <div class="preset-bar" role="group" aria-label="Content stack presets">
+          <button type="button" class="pill-btn active" data-preset="solo">Solo YouTuber</button>
+          <button type="button" class="pill-btn" data-preset="saas">B2B SaaS Content Team</button>
+          <button type="button" class="pill-btn" data-preset="agency">Localization Agency</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="voiceCost">AI Voiceover &amp; Dubbing ($/mo)</label>
+            <input id="voiceCost" type="number" min="0" max="10000" step="1" value="22" />
+          </div>
+          <div class="field">
+            <label for="clipCost">AI Short-Form Clipping ($/mo)</label>
+            <input id="clipCost" type="number" min="0" max="10000" step="1" value="29" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="formsCost">Lead / Intake Forms ($/mo)</label>
+            <input id="formsCost" type="number" min="0" max="5000" step="1" value="0" />
+          </div>
+          <div class="field">
+            <label for="llmCost">LLM Scripting &amp; API Credits ($/mo)</label>
+            <input id="llmCost" type="number" min="0" max="20000" step="5" value="35" />
+          </div>
+        </div>
+
+        <div class="sec-label">Human QA Labor &amp; Outsourcing Benchmark</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="qaHours">Human QA &amp; Polish Hours / Mo</label>
+            <input id="qaHours" type="number" min="0" max="500" step="1" value="8" />
+          </div>
+          <div class="field">
+            <label for="qaRate">Internal / Editor Hourly Rate ($/hr)</label>
+            <input id="qaRate" type="number" min="0" max="500" step="5" value="35" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="outsourceCost">Outsourced Freelancer / Agency ($/mo)</label>
+            <input id="outsourceCost" type="number" min="0" max="100000" step="50" value="1650" />
+          </div>
+          <div class="field">
+            <label for="assetsMo">Published Assets / Clips per Mo</label>
+            <input id="assetsMo" type="number" min="1" max="5000" step="1" value="30" />
+          </div>
+        </div>
+
+        <div class="sec-label">Monthly Break-Even Targets</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="leadValue">Avg Revenue / Margin per Lead ($)</label>
+            <input id="leadValue" type="number" min="1" max="50000" step="5" value="45" />
+          </div>
+          <div class="field">
+            <label for="blendedRpm">Blended Effective RPM ($ / 1K views)</label>
+            <input id="blendedRpm" type="number" min="0.05" max="100" step="0.1" value="1.80" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Stack Economics &amp; 12-Month ROI</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Net Savings</div>
+            <div class="kpi-val" id="k-mo-save">$0</div>
+            <div class="kpi-sub" id="k-cut-pct">0% lower than outsourcing</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">12-Month Cumulative Savings</div>
+            <div class="kpi-val" id="k-yr-save">$0</div>
+            <div class="kpi-sub" id="k-roi-pct">0% net ROI on loaded stack</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Loaded AI Stack / Mo</div>
+            <div class="kpi-val" id="k-loaded">$0</div>
+            <div class="kpi-sub" id="k-split">$0 tools + $0 QA labor</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Unit Cost / Published Asset</div>
+            <div class="kpi-val" id="k-unit-ai">$0.00</div>
+            <div class="kpi-sub" id="k-unit-out">vs $0.00 outsourced</div>
+          </div>
+        </div>
+
+        <div class="be-strip">
+          <div class="be-box">
+            Break-Even Leads / Month
+            <strong id="k-be-leads">0 leads</strong>
+            <span id="k-be-leads-sub" style="font-size:12px;color:var(--muted);">0 leads for tools only</span>
+          </div>
+          <div class="be-box">
+            Break-Even Views / Month
+            <strong id="k-be-views">0 views</strong>
+            <span id="k-be-views-sub" style="font-size:12px;color:var(--muted);">0 views for tools only</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Monthly Cost Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Outsourced Baseline</span>
+            <div class="bar-track"><div class="bar-fill warn" id="b-out" style="width:100%"></div></div>
+            <strong id="v-out">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Loaded AI Pipeline</span>
+            <div class="bar-track"><div class="bar-fill alt" id="b-loaded" style="width:25%"></div></div>
+            <strong id="v-loaded">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>AI Subscriptions Only</span>
+            <div class="bar-track"><div class="bar-fill" id="b-tools" style="width:10%"></div></div>
+            <strong id="v-tools">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">12-Month Cumulative Spend Curve</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="cumChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#d97706;"></span>Outsourced Cumulative Spend</span>
+            <span><span class="leg-dot" style="background:#059669;"></span>Loaded AI Stack Cumulative Spend</span>
+            <span id="chartDeltaNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Line-Item Cost Breakdown</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th class="num">Monthly</th>
+                <th class="num">12-Month</th>
+                <th class="num">Per Asset</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Recommended 2026 Lean AI Content Stack</div>
+      <h2 style="margin:0 0 6px;">Production-Tested Tools Behind This ROI Model</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Replace fragmented retainers and studio overhead with a compact core stack plus zero-subscription local QA utilities.</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs — Neural Voice &amp; Dubbing</h4>
+            <p>Lifelike voiceovers, voice cloning, and 29-language video dubbing without per-minute studio booking fees.</p>
+          </div>
+          <a class="btn" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip — AI Short-Form Clipping</h4>
+            <p>Turn long-form podcasts, webinars, and YouTube videos into captioned vertical Shorts and Reels in minutes.</p>
+          </div>
+          <a class="btn" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally — Lead &amp; Sponsor Intake Forms</h4>
+            <p>Unlimited free forms for client briefs, sponsor inquiries, and lead capture—with 50% off Pro for 3 months via partner link.</p>
+          </div>
+          <a class="btn" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Tools — One-Time QA Packs</h4>
+            <p>Run local CLI checks before publishing: <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Caption Check Desk ($5)</a>, <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">JSON i18n QA Guard ($7.99)</a>, and <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Table Check Desk ($5)</a>.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/" target="_blank" rel="noopener">Browse itch.io Packs &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How to Audit an AI Content Tech Stack Without Fooling Yourself</h2>
+      <p>Most creator budget spreadsheets only add up SaaS subscription fees and ignore two hidden realities: human QA labor and minimum output velocity. A lean AI stack saves serious cash only when it replaces real billable hours or agency deliverables—not when it sits idle at 5% credit utilization.</p>
+      <ul>
+        <li><strong>Separate Tool Spend from Loaded Cost:</strong> Subscription fees for voice synthesis, AI clipping, forms, and LLM APIs often total $85 to $370/month. Adding realistic human QA hours (checking subtitle reading speed, verifying terminology, polishing hooks) gives you the honest loaded cost per asset.</li>
+        <li><strong>Check Both Break-Even Axes:</strong> B2B teams monetize via qualified leads and retainers (often needing just 1 to 5 leads per month to cover the entire loaded stack), whereas Shorts and YouTube channels monetize via blended RPM (ad-share plus pinned-comment affiliate offers).</li>
+        <li><strong>Eliminate Re-Work Before Publishing:</strong> Broken SRT timecodes, untranslated locale keys, and malformed CSV campaign imports silently burn QA hours. Running deterministic local checks (<a href="srt-subtitle-qa-checker.html">SRT QA</a>, <a href="json-i18n-diff-checker.html">JSON i18n QA</a>, <a href="csv-hygiene-qa-checker.html">CSV QA</a>) keeps your QA hours low as output scales.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why should human QA hours be included in an AI content stack ROI calculation?</h3>
+        <p>Subscription invoices alone understate real operating cost. Including editor review, caption verification, and script polish hours reveals the true loaded cost per published asset compared with outsourcing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is monthly break-even calculated for a creator or B2B content stack?</h3>
+        <p>Monthly break-even divides your monthly AI tool spend—and your loaded stack including human QA labor—by either your average revenue per lead or your blended effective RPM per 1,000 views.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does an AI content stack outperform a freelance editor or agency retainer?</h3>
+        <p>Once a channel or team publishes 15 or more vertical clips or localized voice assets per month, fixed AI plans plus lightweight human QA typically reduce unit production cost by 60% to 85% compared to per-asset outsourcing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this calculator store or transmit my budget inputs?</h3>
+        <p>No. Every calculation, SVG chart update, URL share link, and CSV export runs entirely in your browser with zero logins and zero backend data collection.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator, AI &amp; FinOps Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-voiceover-dubbing-cost-calculator.html">AI Voiceover &amp; Dubbing Cost<small>Character billing &amp; retake math</small></a>
+        <a class="cross-link" href="youtube-shorts-rpm-revenue-calculator.html">Shorts &amp; Affiliate RPM Calculator<small>Blended views-to-cash model</small></a>
+        <a class="cross-link" href="creator-funnel-cost-calculator.html">Creator SaaS Stack Audit<small>Consolidate funnel &amp; email tools</small></a>
+        <a class="cross-link" href="shorts-repurposing-roi-calculator.html">Shorts Repurposing ROI<small>Manual editing vs AI clipping</small></a>
+        <a class="cross-link" href="ai-video-voice-roi-calculator.html">AI Video &amp; Avatar ROI<small>Studio shoot vs AI video TCO</small></a>
+        <a class="cross-link" href="index.html">All 21 Marsh Ledger Tools<small>Browse full calculator hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var FIELDS = [
+      "voiceCost", "clipCost", "formsCost", "llmCost",
+      "qaHours", "qaRate", "outsourceCost", "assetsMo",
+      "leadValue", "blendedRpm"
+    ];
+
+    var PRESETS = {
+      solo: {
+        voiceCost: 22, clipCost: 29, formsCost: 0, llmCost: 35,
+        qaHours: 8, qaRate: 35, outsourceCost: 1650, assetsMo: 30,
+        leadValue: 45, blendedRpm: 1.80
+      },
+      saas: {
+        voiceCost: 99, clipCost: 58, formsCost: 29, llmCost: 180,
+        qaHours: 16, qaRate: 65, outsourceCost: 5500, assetsMo: 80,
+        leadValue: 320, blendedRpm: 4.50
+      },
+      agency: {
+        voiceCost: 330, clipCost: 116, formsCost: 29, llmCost: 240,
+        qaHours: 32, qaRate: 55, outsourceCost: 12800, assetsMo: 160,
+        leadValue: 450, blendedRpm: 3.00
+      }
+    };
+
+    var latest = null;
+
+    function el(id) { return document.getElementById(id); }
+    function num(id) {
+      var v = parseFloat(el(id).value);
+      return isFinite(v) && v >= 0 ? v : 0;
+    }
+    function fmtUsd(v) {
+      var sign = v < 0 ? "-" : "";
+      return sign + "$" + Math.round(Math.abs(v)).toLocaleString("en-US");
+    }
+    function fmtUsd2(v) {
+      var sign = v < 0 ? "-" : "";
+      return sign + "$" + Math.abs(v).toFixed(2);
+    }
+    function fmtCompact(v) {
+      if (v >= 1000000) return (v / 1000000).toFixed(2) + "M";
+      if (v >= 1000) return Math.round(v / 1000).toLocaleString("en-US") + "K";
+      return Math.round(v).toLocaleString("en-US");
+    }
+
+    function readInputs() {
+      return {
+        voiceCost: num("voiceCost"),
+        clipCost: num("clipCost"),
+        formsCost: num("formsCost"),
+        llmCost: num("llmCost"),
+        qaHours: num("qaHours"),
+        qaRate: num("qaRate"),
+        outsourceCost: num("outsourceCost"),
+        assetsMo: Math.max(1, num("assetsMo")),
+        leadValue: Math.max(0.01, num("leadValue")),
+        blendedRpm: Math.max(0.01, num("blendedRpm"))
+      };
+    }
+
+    function renderSvg(outMo, loadedMo) {
+      var W = 520, H = 190;
+      var padL = 56, padR = 20, padT = 18, padB = 30;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var maxVal = Math.max(100, outMo * 12, loadedMo * 12);
+
+      function xAt(m) { return padL + ((m - 1) / 11) * plotW; }
+      function yAt(v) { return padT + plotH - (v / maxVal) * plotH; }
+
+      var outPts = [];
+      var aiPts = [];
+      var areaPts = [];
+      for (var m = 1; m <= 12; m++) {
+        outPts.push(xAt(m).toFixed(1) + "," + yAt(outMo * m).toFixed(1));
+        aiPts.push(xAt(m).toFixed(1) + "," + yAt(loadedMo * m).toFixed(1));
+      }
+      for (var a = 1; a <= 12; a++) {
+        areaPts.push(xAt(a).toFixed(1) + "," + yAt(outMo * a).toFixed(1));
+      }
+      for (var b = 12; b >= 1; b--) {
+        areaPts.push(xAt(b).toFixed(1) + "," + yAt(loadedMo * b).toFixed(1));
+      }
+
+      var gridLines = "";
+      for (var g = 0; g <= 4; g++) {
+        var val = (maxVal / 4) * g;
+        var y = yAt(val);
+        gridLines += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />';
+        gridLines += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#64748b">' + fmtUsd(val) + '</text>';
+      }
+
+      var xLabels = "";
+      [1, 3, 6, 9, 12].forEach(function (mo) {
+        xLabels += '<text x="' + xAt(mo).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="#64748b">M' + mo + '</text>';
+      });
+
+      var fillCol = outMo >= loadedMo ? "rgba(5,150,105,0.12)" : "rgba(217,119,6,0.12)";
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="12-month cumulative cost comparison chart">' +
+        gridLines + xLabels +
+        '<polygon points="' + areaPts.join(" ") + '" fill="' + fillCol + '" />' +
+        '<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="' + outPts.join(" ") + '" />' +
+        '<polyline fill="none" stroke="#059669" stroke-width="2.5" points="' + aiPts.join(" ") + '" />' +
+        '<circle cx="' + xAt(12).toFixed(1) + '" cy="' + yAt(outMo * 12).toFixed(1) + '" r="4" fill="#d97706" />' +
+        '<circle cx="' + xAt(12).toFixed(1) + '" cy="' + yAt(loadedMo * 12).toFixed(1) + '" r="4" fill="#059669" />' +
+        '</svg>';
+
+      el("cumChart").innerHTML = svg;
+      var yrDelta = (outMo - loadedMo) * 12;
+      el("chartDeltaNote").textContent = yrDelta >= 0
+        ? "12-mo gap: +" + fmtUsd(yrDelta) + " saved"
+        : "12-mo gap: " + fmtUsd(yrDelta) + " vs outsourcing";
+    }
+
+    function calc() {
+      var d = readInputs();
+      var aiToolsMo = d.voiceCost + d.clipCost + d.formsCost + d.llmCost;
+      var qaLaborMo = d.qaHours * d.qaRate;
+      var loadedAiMo = aiToolsMo + qaLaborMo;
+      var moSave = d.outsourceCost - loadedAiMo;
+      var yrSave = moSave * 12;
+      var cutPct = d.outsourceCost > 0 ? (moSave / d.outsourceCost) * 100 : 0;
+      var roiPct = loadedAiMo > 0 ? (moSave / loadedAiMo) * 100 : 0;
+
+      var unitAi = loadedAiMo / d.assetsMo;
+      var unitOut = d.outsourceCost / d.assetsMo;
+
+      var beLeadsLoaded = Math.ceil(loadedAiMo / d.leadValue);
+      var beLeadsTools = Math.ceil(aiToolsMo / d.leadValue);
+      var beViewsLoaded = Math.ceil((loadedAiMo / d.blendedRpm) * 1000);
+      var beViewsTools = Math.ceil((aiToolsMo / d.blendedRpm) * 1000);
+
+      el("k-mo-save").textContent = fmtUsd(moSave);
+      el("k-cut-pct").textContent = cutPct.toFixed(1) + "% vs outsourcing baseline";
+      el("k-yr-save").textContent = fmtUsd(yrSave);
+      el("k-roi-pct").textContent = Math.round(roiPct).toLocaleString("en-US") + "% net ROI on loaded spend";
+      el("k-loaded").textContent = fmtUsd(loadedAiMo);
+      el("k-split").textContent = fmtUsd(aiToolsMo) + " tools + " + fmtUsd(qaLaborMo) + " QA";
+      el("k-unit-ai").textContent = fmtUsd2(unitAi);
+      el("k-unit-out").textContent = "vs " + fmtUsd2(unitOut) + " outsourced";
+
+      el("k-be-leads").textContent = beLeadsLoaded.toLocaleString("en-US") + " leads (loaded)";
+      el("k-be-leads-sub").textContent = beLeadsTools.toLocaleString("en-US") + " leads to cover AI subscriptions only";
+      el("k-be-views").textContent = fmtCompact(beViewsLoaded) + " views (loaded)";
+      el("k-be-views-sub").textContent = fmtCompact(beViewsTools) + " views to cover AI subscriptions only";
+
+      var maxBar = Math.max(1, d.outsourceCost, loadedAiMo, aiToolsMo);
+      el("b-out").style.width = Math.max(3, Math.round((d.outsourceCost / maxBar) * 100)) + "%";
+      el("b-loaded").style.width = Math.max(3, Math.round((loadedAiMo / maxBar) * 100)) + "%";
+      el("b-tools").style.width = Math.max(3, Math.round((aiToolsMo / maxBar) * 100)) + "%";
+      el("v-out").textContent = fmtUsd(d.outsourceCost) + "/mo";
+      el("v-loaded").textContent = fmtUsd(loadedAiMo) + "/mo";
+      el("v-tools").textContent = fmtUsd(aiToolsMo) + "/mo";
+
+      var rows = [
+        { name: "AI Voiceover & Dubbing", mo: d.voiceCost, cls: "" },
+        { name: "AI Short-Form Clipping & Captions", mo: d.clipCost, cls: "" },
+        { name: "Lead / Client Intake Forms", mo: d.formsCost, cls: "" },
+        { name: "LLM Scripting & Automation API", mo: d.llmCost, cls: "" },
+        { name: "Human QA & Polish Labor (" + d.qaHours + "h)", mo: qaLaborMo, cls: "" },
+        { name: "Loaded AI Content Stack (Total)", mo: loadedAiMo, cls: "row-best" },
+        { name: "Outsourced Freelancer / Agency", mo: d.outsourceCost, cls: "" },
+        { name: "Net Cash Saved vs Outsourcing", mo: moSave, cls: "row-best" }
+      ];
+
+      el("breakdownRows").innerHTML = rows.map(function (r) {
+        return '<tr class="' + r.cls + '">' +
+          '<td>' + r.name + '</td>' +
+          '<td class="num">' + fmtUsd(r.mo) + '</td>' +
+          '<td class="num">' + fmtUsd(r.mo * 12) + '</td>' +
+          '<td class="num">' + fmtUsd2(r.mo / d.assetsMo) + '</td>' +
+          '</tr>';
+      }).join("");
+
+      renderSvg(d.outsourceCost, loadedAiMo);
+
+      latest = {
+        inputs: d,
+        aiToolsMo: aiToolsMo,
+        qaLaborMo: qaLaborMo,
+        loadedAiMo: loadedAiMo,
+        moSave: moSave,
+        yrSave: yrSave,
+        cutPct: cutPct,
+        roiPct: roiPct,
+        unitAi: unitAi,
+        unitOut: unitOut,
+        beLeadsLoaded: beLeadsLoaded,
+        beLeadsTools: beLeadsTools,
+        beViewsLoaded: beViewsLoaded,
+        beViewsTools: beViewsTools,
+        rows: rows
+      };
+    }
+
+    function applyPreset(name) {
+      var p = PRESETS[name];
+      if (!p) return;
+      FIELDS.forEach(function (k) { el(k).value = p[k]; });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-preset") === name);
+      });
+      calc();
+    }
+
+    function loadFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      var loadedAny = false;
+      FIELDS.forEach(function (k) {
+        if (params.has(k)) {
+          var v = parseFloat(params.get(k));
+          if (isFinite(v) && v >= 0) {
+            el(k).value = v;
+            loadedAny = true;
+          }
+        }
+      });
+      if (loadedAny) {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+      }
+    }
+
+    function flashBtn(id, label) {
+      var btn = el(id);
+      var orig = btn.textContent;
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = orig; }, 1800);
+    }
+
+    function copyText(text, btnId, okLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          flashBtn(btnId, okLabel);
+        }, function () {
+          fallbackCopy(text, btnId, okLabel);
+        });
+      } else {
+        fallbackCopy(text, btnId, okLabel);
+      }
+    }
+
+    function fallbackCopy(text, btnId, okLabel) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      flashBtn(btnId, okLabel);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyPreset(btn.getAttribute("data-preset"));
+      });
+    });
+
+    FIELDS.forEach(function (id) {
+      el(id).addEventListener("input", function () {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        calc();
+      });
+    });
+
+    el("copySummary").addEventListener("click", function () {
+      if (!latest) return;
+      var s = [
+        "AI Creator & Solopreneur Tech Stack ROI Summary (2026)",
+        "AI Tool Subscriptions: " + fmtUsd(latest.aiToolsMo) + "/mo",
+        "Human QA Labor: " + fmtUsd(latest.qaLaborMo) + "/mo (" + latest.inputs.qaHours + "h @ $" + latest.inputs.qaRate + "/h)",
+        "Loaded AI Stack: " + fmtUsd(latest.loadedAiMo) + "/mo (" + fmtUsd2(latest.unitAi) + "/asset)",
+        "Outsourced Baseline: " + fmtUsd(latest.inputs.outsourceCost) + "/mo (" + fmtUsd2(latest.unitOut) + "/asset)",
+        "Monthly Net Savings: " + fmtUsd(latest.moSave) + "/mo (" + latest.cutPct.toFixed(1) + "% reduction)",
+        "12-Month Cumulative Savings: " + fmtUsd(latest.yrSave) + " (" + Math.round(latest.roiPct) + "% net ROI)",
+        "Break-Even: " + latest.beLeadsLoaded + " leads/mo loaded (" + latest.beLeadsTools + " tools-only) | " +
+          fmtCompact(latest.beViewsLoaded) + " views/mo loaded (" + fmtCompact(latest.beViewsTools) + " tools-only)"
+      ].join("\n");
+      copyText(s, "copySummary", "Copied!");
+    });
+
+    el("copyLink").addEventListener("click", function () {
+      var params = new URLSearchParams();
+      FIELDS.forEach(function (k) { params.set(k, el(k).value); });
+      var url = window.location.origin + window.location.pathname + "?" + params.toString();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "?" + params.toString());
+      }
+      copyText(url, "copyLink", "URL Copied!");
+    });
+
+    el("exportCsv").addEventListener("click", function () {
+      if (!latest) return;
+      var lines = [["Line Item", "Monthly USD", "12-Month USD", "Per Asset USD"]];
+      latest.rows.forEach(function (r) {
+        lines.push([
+          '"' + r.name.replace(/"/g, '""') + '"',
+          r.mo.toFixed(2),
+          (r.mo * 12).toFixed(2),
+          (r.mo / latest.inputs.assetsMo).toFixed(2)
+        ]);
+      });
+      lines.push([]);
+      lines.push(["Metric", "Value", "", ""]);
+      lines.push(["Published Assets / Month", latest.inputs.assetsMo, "", ""]);
+      lines.push(["Cost Reduction %", latest.cutPct.toFixed(1) + "%", "", ""]);
+      lines.push(["Net ROI % (Loaded)", latest.roiPct.toFixed(1) + "%", "", ""]);
+      lines.push(["Break-Even Leads / Mo (Loaded)", latest.beLeadsLoaded, "", ""]);
+      lines.push(["Break-Even Leads / Mo (Tools Only)", latest.beLeadsTools, "", ""]);
+      lines.push(["Break-Even Views / Mo (Loaded)", latest.beViewsLoaded, "", ""]);
+      lines.push(["Break-Even Views / Mo (Tools Only)", latest.beViewsTools, "", ""]);
+
+      var csv = lines.map(function (row) { return row.join(","); }).join("\r\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ai-content-stack-roi-2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      flashBtn("exportCsv", "CSV Downloaded");
+    });
+
+    loadFromUrl();
+    calc();
+  })();
+  </script>
+</body>
+</html>
