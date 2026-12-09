@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Shorts, TikTok &amp; Reels RPM Revenue Calculator (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Estimate monthly and annual creator earnings across YouTube Shorts RPM, TikTok Creator Rewards, and affiliate/sponsor conversion per 100K views—100% client-side with editable 2026 rates." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/youtube-shorts-rpm-revenue-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "YouTube Shorts, TikTok & Reels RPM Revenue Calculator (2026)",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/youtube-shorts-rpm-revenue-calculator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="youtube-shorts-rpm-revenue-calculator.html" class="active">Shorts RPM</a>
+        <a href="shorts-repurposing-roi-calculator.html">Shorts ROI</a>
+        <a href="creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="ai-video-voice-roi-calculator.html">AI Video ROI</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="badge">2026 Creator Monetization · 100% Client-Side</span>
+      <h1>YouTube Shorts, TikTok &amp; Affiliate RPM Revenue Calculator (2026)</h1>
+      <p class="lead">Model true short-form income by combining ad-share RPM ($0.03–$0.22 per 1K engaged views) with pinned-comment affiliate conversions and brand integrations across YouTube Shorts, TikTok, and Reels.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Channel Volume &amp; Monetization Mix</h2>
+        <div class="preset-bar">
+          <button type="button" class="pill-btn active" id="p-grow">Growing Channel (300K/mo)</button>
+          <button type="button" class="pill-btn" id="p-pro">Daily Repurposer (2M/mo)</button>
+          <button type="button" class="pill-btn" id="p-aff">Affiliate Commerce (800K/mo)</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="views">Monthly Engaged Views</label>
+            <input type="number" id="views" value="300000" min="1000" max="500000000" step="10000" />
+          </div>
+          <div class="field">
+            <label for="rpm">Ad-Share RPM ($ per 1,000 views)</label>
+            <input type="number" id="rpm" value="0.09" min="0.01" max="5.00" step="0.01" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ctr">Link Click-Through Rate (%)</label>
+            <input type="number" id="ctr" value="0.65" min="0" max="15" step="0.05" />
+          </div>
+          <div class="field">
+            <label for="cvr">Checkout Conversion Rate (%)</label>
+            <input type="number" id="cvr" value="2.5" min="0" max="30" step="0.1" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="comm">Avg Affiliate Payout / Sale ($)</label>
+            <input type="number" id="comm" value="8.50" min="0" max="500" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="spons">Monthly Sponsor / Brand Deals ($)</label>
+            <input type="number" id="spons" value="0" min="0" max="100000" step="50" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Projected Earnings Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Total Monthly Revenue</div>
+            <div class="kpi-val" id="k-tot">—</div>
+            <div class="kpi-sub" id="k-ann">$0/yr projected</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Blended Effective RPM</div>
+            <div class="kpi-val" id="k-erpm">—</div>
+            <div class="kpi-sub">Per 1,000 engaged views</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Ad-Share Revenue</div>
+            <div class="kpi-val" id="k-ad">—</div>
+            <div class="kpi-sub" id="k-adpct">0% of total</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Affiliate Revenue</div>
+            <div class="kpi-val" id="k-aff">—</div>
+            <div class="kpi-sub" id="k-sales">0 est. sales/mo</div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Ad-Share RPM</span>
+            <div class="bar-track"><div class="bar-fill warn" id="b-ad" style="width:15%"></div></div>
+            <strong id="v-ad">$0</strong>
+          </div>
+          <div class="bar-row">
+            <span>Affiliate Links</span>
+            <div class="bar-track"><div class="bar-fill" id="b-aff" style="width:65%"></div></div>
+            <strong id="v-aff">$0</strong>
+          </div>
+          <div class="bar-row">
+            <span>Brand Sponsors</span>
+            <div class="bar-track"><div class="bar-fill" id="b-sp" style="width:20%"></div></div>
+            <strong id="v-sp">$0</strong>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px; background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%); border-color:#a7f3d0; box-shadow:none; padding:16px;">
+          <div class="tool-meta" style="margin-bottom:4px;">Scale Output Without Scaling Headcount</div>
+          <h3 style="margin:0 0 6px;">Multiply Vertical Volume &amp; Capture Sponsor Leads Automatically</h3>
+          <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">Turn 1 long-form video into 10+ vertical Shorts/Reels with <strong>OpusClip</strong>, and capture inbound brand-deal &amp; UGC briefs cleanly with <strong>Tally</strong> (free unlimited forms; 50% off Pro for 3 months via partner link).</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+            <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Forms (50% Off) &rarr;</a>
+            <a class="btn btn-sec" href="https://agent.opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Agent Opus &rarr;</a>
+          </div>
+          <p style="margin:10px 0 0; font-size:11.5px; color:var(--muted);"><em>Disclosure: Partner links — Marsh Ledger Tools may earn a referral commission if you subscribe, at no extra cost to you.</em></p>
+        </div>
+
+        <div class="notice">
+          <strong>Key insight:</strong> Pure Shorts ad-share RPM averages $0.05–$0.14 per 1K views—adding even a 0.5% CTR affiliate offer often generates <strong>5x–15x more cash per 100K views</strong> than ad share alone. Check subtitle quality before upload with our free <a href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker</a> or grab <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Caption Check Desk ($5)</a>.
+        </div>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator Calculators &amp; Guides</h2>
+      <div class="grid-3">
+        <article class="card tool-card">
+          <div>
+            <div class="tool-meta">Vertical Editing ROI</div>
+            <h3>Long-Form to Shorts Repurposing ROI</h3>
+            <p>Measure editing hours recovered and per-clip savings with AI clipping stacks.</p>
+          </div>
+          <a class="btn" href="shorts-repurposing-roi-calculator.html">Open Shorts ROI &rarr;</a>
+        </article>
+        <article class="card tool-card">
+          <div>
+            <div class="tool-meta">SaaS Stack Audit</div>
+            <h3>Creator Funnel &amp; Stack Cost Calculator</h3>
+            <p>Audit fragmented creator subscriptions and calculate 12-month margin recovery.</p>
+          </div>
+          <a class="btn" href="creator-funnel-cost-calculator.html">Open Creator Stack &rarr;</a>
+        </article>
+        <article class="card tool-card">
+          <div>
+            <div class="tool-meta">2026 Playbook</div>
+            <h3>Shorts Repurposing Workflow ROI Guide</h3>
+            <p>Worked 40 vs 160 clip/month tables for solo creators and media agencies.</p>
+          </div>
+          <a class="btn" href="guides/shorts-repurposing-workflow-roi-2026.html">Read Guide &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" style="padding:28px 0 42px; color:var(--muted); font-size:13px;">
+    Marsh Ledger Tools · Transparent client-side creator &amp; B2B financial utilities · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+  </footer>
+
+  <script>
+    const ids = ['views','rpm','ctr','cvr','comm','spons'];
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    function calc() {
+      const views = Math.max(0, +$('views').value || 0);
+      const rpm = Math.max(0, +$('rpm').value || 0);
+      const ctr = Math.max(0, +$('ctr').value || 0) / 100;
+      const cvr = Math.max(0, +$('cvr').value || 0) / 100;
+      const comm = Math.max(0, +$('comm').value || 0);
+      const spons = Math.max(0, +$('spons').value || 0);
+
+      const adRev = (views / 1000) * rpm;
+      const clicks = views * ctr;
+      const sales = clicks * cvr;
+      const affRev = sales * comm;
+      const tot = adRev + affRev + spons;
+      const erpm = views > 0 ? (tot / (views / 1000)) : 0;
+
+      $('k-tot').textContent = fmt(tot);
+      $('k-ann').textContent = fmt(tot * 12) + '/yr projected';
+      $('k-erpm').textContent = '$' + erpm.toFixed(2);
+      $('k-ad').textContent = fmt(adRev);
+      $('k-adpct').textContent = (tot > 0 ? Math.round((adRev / tot) * 100) : 0) + '% of total';
+      $('k-aff').textContent = fmt(affRev);
+      $('k-sales').textContent = Math.round(sales).toLocaleString('en-US') + ' est. sales/mo';
+
+      const maxB = Math.max(1, adRev, affRev, spons);
+      $('b-ad').style.width = Math.max(3, Math.round((adRev / maxB) * 100)) + '%';
+      $('b-aff').style.width = Math.max(3, Math.round((affRev / maxB) * 100)) + '%';
+      $('b-sp').style.width = Math.max(3, Math.round((spons / maxB) * 100)) + '%';
+      $('v-ad').textContent = fmt(adRev);
+      $('v-aff').textContent = fmt(affRev);
+      $('v-sp').textContent = fmt(spons);
+    }
+
+    const presets = {
+      'p-grow': [300000, 0.09, 0.65, 2.5, 8.5, 0],
+      'p-pro':  [2000000, 0.12, 0.45, 2.0, 12.0, 1200],
+      'p-aff':  [800000, 0.08, 1.20, 3.2, 9.0, 500]
+    };
+    Object.keys(presets).forEach(pid => {
+      $(pid).addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        $(pid).classList.add('active');
+        presets[pid].forEach((v, i) => { $(ids[i]).value = v; });
+        calc();
+      });
+    });
+    ids.forEach(id => $(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
