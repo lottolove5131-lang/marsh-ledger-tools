@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Agent &amp; Multi-Step LLM Cost Optimization Guide (2026) — Marsh Ledger</title>
+  <meta name="description" content="2026 engineering guide to cutting multi-step AI agent API bills by 50%–75%: quadratic tool-call token inflation math, prompt caching hit-rate benchmarks, hybrid 20/80 flagship+fast routing, and serverless vs Cloud GPU break-even." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/ai-agent-cost-guide-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Agent & Multi-Step LLM Cost Optimization Guide (2026)" />
+  <meta property="og:description" content="Exact quadratic token math, prompt caching sensitivity tables, and hybrid 20/80 flagship+fast routing benchmarks for production 2026 AI agents." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/ai-agent-cost-guide-2026.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI Agent & Multi-Step LLM Cost Optimization Guide (2026)",
+        "description": "Engineering FinOps guide covering quadratic multi-step agent context inflation, prompt caching hit rates, hybrid flagship-plus-fast routing benchmarks, and API vs dedicated GPU break-even.",
+        "author": {
+          "@type": "Organization",
+          "name": "Marsh Ledger"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Marsh Ledger"
+        },
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": "https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/ai-agent-cost-guide-2026.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do multi-step AI agents cost 10x to 30x more than single-turn LLM prompts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every tool call in an agent loop re-sends the system prompt, JSON tool definitions, and all previous tool outputs. Total input tokens scale quadratically as S * Base + [S * (S - 1) / 2] * Growth. A 16-step coding agent with 6,000 base tokens and 2,500 tokens added per step consumes 396,000 input tokens versus just 12,800 output tokens—a 30.9x input-to-output ratio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does prompt caching save on production AI agents in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a 14-step coding agent running 2,400 tasks per month on a $3/$15 workhorse model, achieving a 75% prompt-cache hit rate at a 90% cache read discount cuts monthly API spend from $3,333 down to $1,435—a 56.9% reduction. Pushing prefix stability to an 85%–90% cache hit rate brings savings to 64.5%–68.3%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is hybrid 20/80 model routing for AI agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hybrid 20/80 routing uses a flagship reasoning model ($5/$25 per 1M tokens) only for the 20% of high-leverage steps—initial architecture planning, complex debugging, and final verification—while routing the other 80% of deterministic tool calls, log parsing, and formatting to a fast balanced tier ($1.25/$5). On a cached 2,400-task/month coding workflow, hybrid routing lowers monthly spend from $2,392 (pure flagship) to $922—a 61.5% cut."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my prompt cache hit rate drop unexpectedly in agentic loops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt caches match exact byte-for-byte prefixes. Injecting dynamic timestamps, random request IDs, changing tool lists, or mutable memory blocks near the top of the system prompt invalidates the entire prefix on every step. Always lock static instructions and tool schemas at the top and append dynamic observations strictly at the tail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is self-hosting on Cloud GPUs cheaper than serverless LLM APIs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dedicated GPU clusters (H100/A100/L40S) carry fixed 24/7 hourly rent whether traffic is idle or busy. Self-hosting typically beats serverless token APIs only when sustained monthly API spend exceeds $6,000–$10,000 with high continuous GPU utilization (>45%), open-weight quality parity, and existing MLOps capacity."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .article-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #064e3b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin: 24px 0 28px;
+      border: 1px solid #047857;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-banner h2, .cta-banner h3 {
+      color: #ffffff;
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .cta-banner p {
+      color: #cbd5e1;
+      margin: 0;
+      font-size: 14.5px;
+      max-width: 540px;
+    }
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-light {
+      background: #ffffff;
+      color: #064e3b;
+      font-weight: 800;
+    }
+    .btn-light:hover {
+      background: #ecfdf5;
+      color: #064e3b;
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .prose-card {
+      margin-bottom: 24px;
+    }
+    .prose-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .prose-card h3 {
+      margin: 20px 0 8px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .prose-card p, .prose-card li {
+      color: #334155;
+      font-size: 15.2px;
+      line-height: 1.7;
+    }
+    .prose-card ul, .prose-card ol {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+    }
+    .prose-card li { margin-bottom: 6px; }
+    .formula-box {
+      background: #0f172a;
+      color: #d1fae5;
+      border: 1px solid #1e3a34;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .pos { color: var(--accent-dark); font-weight: 700; }
+    .warn-num { color: #b45309; font-weight: 700; }
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 0;
+    }
+    .toc-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .mini-link {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="../ai-agent-token-budget-calculator.html">AI Agent Calc</a>
+        <a href="../llm-cost-calculator.html">LLM API Calc</a>
+        <a href="../cloud-gpu-cost-calculator.html">Cloud GPU Calc</a>
+        <a href="ai-agent-cost-guide-2026.html" class="active">AI Cost Guide</a>
+        <a href="s-corp-vs-llc-tax-2026.html">Tax Guide</a>
+        <a href="../books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="article-shell">
+      <section class="hero" style="padding-bottom:20px;">
+        <span class="badge">AI Engineering &amp; FinOps &middot; 2026 Benchmarks</span>
+        <h1>AI Agent &amp; Multi-Step LLM Cost Optimization Guide (2026)</h1>
+        <p class="lead">Single-turn LLM pricing tables lie when you deploy autonomous agents. Once a workflow executes 10 to 20 tool calls per task, <strong>quadratic context inflation</strong> turns a $0.03 prompt into a $1.50–$2.30 run. Here is the exact math behind prompt caching, tool-schema trimming, and hybrid 20/80 model routing.</p>
+        <div class="toc-bar" aria-label="Guide sections">
+          <a class="toc-link" href="#quadratic-math">1. Quadratic Tool-Call Inflation</a>
+          <a class="toc-link" href="#prompt-caching">2. Prompt Caching Math</a>
+          <a class="toc-link" href="#hybrid-routing">3. Hybrid 20/80 Benchmarks</a>
+          <a class="toc-link" href="#context-hygiene">4. Production Cost Levers</a>
+          <a class="toc-link" href="#api-vs-gpu">5. API vs Cloud GPU Break-Even</a>
+          <a class="toc-link" href="#faq">6. 2026 FAQs</a>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-label="Interactive AI Cost Calculators Callout">
+        <div>
+          <h2>Model Your Exact Agent Token Budget Live</h2>
+          <p>Simulate tool-call loops, cache hit rates, retry failure overhead, and pure API vs dedicated H100/L40S GPU break-even in seconds—100% browser-only.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-light" href="../ai-agent-token-budget-calculator.html">Open AI Agent Calculator &rarr;</a>
+          <a class="btn btn-outline-light" href="../llm-cost-calculator.html">LLM API Calc</a>
+          <a class="btn btn-outline-light" href="../cloud-gpu-cost-calculator.html">Cloud GPU Calc</a>
+        </div>
+      </section>
+
+      <section id="quadratic-math" class="card prose-card">
+        <h2>1. The Hidden Killer: Quadratic Tool-Call Token Inflation</h2>
+        <p>In a stateless multi-step agent loop (coding agent, browser automation, deep research, or ticket triage), step <em>k</em> must re-transmit the initial system prompt and tool JSON schemas (<code>B</code>) plus every previous tool call result and thought trace (<code>(k - 1) &times; G</code>). Summing across <code>S</code> steps gives the true input token bill:</p>
+        <div class="formula-box">
+          Total Input Tokens / Run  =  (S &times; B) + [ S &times; (S - 1) / 2 ] &times; G<br />
+          Effective Cost / Resolved =  (Uncached_In + Cached_In &times; (1 - Disc) + Out_Cost) &times; (1 + Retry%)
+        </div>
+        <p>Watch what happens to a standard Frontier Workhorse tier (<strong>$3.00 / 1M input, $15.00 / 1M output</strong>) running 2,400 tasks/month (<code>B = 6,000</code> base tokens, <code>G = 2,500</code> tokens added per tool call, <code>800</code> output tokens/step, <code>15%</code> retry overhead):</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Steps / Run</th>
+                <th class="num">Input Tok / Run</th>
+                <th class="num">In:Out Ratio</th>
+                <th class="num">Uncached / Task</th>
+                <th class="num">Uncached / Mo</th>
+                <th class="num">75% Cached / Mo</th>
+                <th class="num">Cache Cut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 Step</strong> (Single Turn)</td>
+                <td class="num">6,000</td>
+                <td class="num">7.5x</td>
+                <td class="num">$0.0345</td>
+                <td class="num">$83</td>
+                <td class="num pos">$49</td>
+                <td class="num pos">-40.5%</td>
+              </tr>
+              <tr>
+                <td><strong>4 Steps</strong> (Light Triage)</td>
+                <td class="num">39,000</td>
+                <td class="num">12.2x</td>
+                <td class="num">$0.1898</td>
+                <td class="num">$455</td>
+                <td class="num pos">$237</td>
+                <td class="num pos">-47.9%</td>
+              </tr>
+              <tr>
+                <td><strong>8 Steps</strong> (Research)</td>
+                <td class="num">118,000</td>
+                <td class="num">18.4x</td>
+                <td class="num">$0.5175</td>
+                <td class="num">$1,242</td>
+                <td class="num pos">$582</td>
+                <td class="num pos">-53.1%</td>
+              </tr>
+              <tr>
+                <td><strong>12 Steps</strong> (Feature PR)</td>
+                <td class="num">237,000</td>
+                <td class="num">24.7x</td>
+                <td class="num">$0.9832</td>
+                <td class="num">$2,360</td>
+                <td class="num pos">$1,035</td>
+                <td class="num pos">-56.1%</td>
+              </tr>
+              <tr>
+                <td><strong>16 Steps</strong> (Debug Loop)</td>
+                <td class="num">396,000</td>
+                <td class="num">30.9x</td>
+                <td class="num">$1.5870</td>
+                <td class="num warn-num">$3,809</td>
+                <td class="num pos">$1,596</td>
+                <td class="num pos">-58.1%</td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>20 Steps</strong> (Deep Agent)</td>
+                <td class="num">595,000</td>
+                <td class="num">37.2x</td>
+                <td class="num">$2.3287</td>
+                <td class="num warn-num">$5,589</td>
+                <td class="num pos">$2,264</td>
+                <td class="num pos">-59.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;">Doubling an agent from 8 steps to 16 steps does <em>not</em> double the bill—it multiplies input tokens by <strong>3.36&times;</strong> (<code>118K &rarr; 396K</code>) and pushes the input-to-output ratio past <strong>30:1</strong>. That is why capping max loop turns and truncating verbose tool payloads delivers immediate ROI.</p>
+      </section>
+
+      <section id="prompt-caching" class="card prose-card">
+        <h2>2. Prompt Caching Math: Turning a 27:1 Input Ratio Into Your Advantage</h2>
+        <p>Because multi-step agents re-read the exact same system prompt, tool definitions, and prior trajectory prefix on steps 2 through <em>N</em>, they are the ideal workload for KV-prefix prompt caching (typically offering a 75%–90% discount on cached input reads). Below is the exact sensitivity curve for our default <strong>Coding Agent</strong> preset (<code>80 runs/day &times; 30d = 2,400 tasks/mo</code>, <code>14 steps</code>, <code>339.5K input / 12.6K output</code> per run, Workhorse $3/$15, 15% retries, 90% cache discount):</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Prompt-Cache Hit Rate</th>
+                <th class="num">Cost / Resolved Task</th>
+                <th class="num">Monthly Spend</th>
+                <th class="num">Annual Spend</th>
+                <th class="num">Savings vs. Uncached</th>
+                <th>Try Live</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0%</strong> (Broken Prefix / Off)</td>
+                <td class="num">$1.3886</td>
+                <td class="num warn-num">$3,333</td>
+                <td class="num">$39,992</td>
+                <td class="num">Baseline</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=0&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>30%</strong> (System Prompt Only)</td>
+                <td class="num">$1.0724</td>
+                <td class="num">$2,574</td>
+                <td class="num">$30,885</td>
+                <td class="num pos">-22.8%</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=30&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>50%</strong> (Partial History Cache)</td>
+                <td class="num">$0.8616</td>
+                <td class="num">$2,068</td>
+                <td class="num">$24,813</td>
+                <td class="num pos">-38.0%</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=50&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>75%</strong> (Production Target)</td>
+                <td class="num">$0.5980</td>
+                <td class="num pos">$1,435</td>
+                <td class="num pos">$17,223</td>
+                <td class="num pos">-56.9%</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=75&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>85%</strong> (Strict Append-Only)</td>
+                <td class="num">$0.4926</td>
+                <td class="num pos">$1,182</td>
+                <td class="num pos">$14,187</td>
+                <td class="num pos">-64.5%</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=85&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>90%</strong> (Pinned Prefix + TTL)</td>
+                <td class="num">$0.4399</td>
+                <td class="num pos">$1,056</td>
+                <td class="num pos">$12,669</td>
+                <td class="num pos">-68.3%</td>
+                <td><a class="mini-link" href="../ai-agent-token-budget-calculator.html?runsDay=80&amp;daysMo=30&amp;stepsPerRun=14&amp;retryPct=15&amp;baseInputTok=8000&amp;growthTok=2500&amp;outputTok=900&amp;modelTier=workhorse&amp;inRate=3&amp;outRate=15&amp;cacheHitPct=90&amp;cacheDiscPct=90">Load &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3 Prefix-Stability Rules to Keep Cache Hits Above 80%</h3>
+        <ul>
+          <li><strong>Never inject timestamps or UUIDs into the system prompt:</strong> Move current date/time and request metadata to the <em>final user message</em> so the system + tool prefix remains byte-identical across every turn and across concurrent users.</li>
+          <li><strong>Freeze tool definitions alphabetically:</strong> Dynamically adding or reordering MCP / JSON tool schemas mid-run invalidates the entire cached KV prefix.</li>
+          <li><strong>Respect cache TTL windows (5–15 min):</strong> Batch sub-agent steps cleanly instead of pausing 10 minutes between tool executions, which causes cold cache rebuilds.</li>
+        </ul>
+      </section>
+
+      <section id="hybrid-routing" class="card prose-card">
+        <h2>3. Hybrid 20/80 Flagship + Fast Model Routing Benchmarks</h2>
+        <p>Running a flagship reasoning model on every single step wastes 70%+ of your token budget on mechanical tasks: parsing JSON tool outputs, grepping logs, extracting fields, or summarizing diffs. A <strong>Hybrid 20/80 router</strong> reserves the Flagship tier ($5/$25) for the 20% of steps that actually need deep reasoning (planning, architectural edits, final QA) and delegates 80% of execution steps to a Fast Balanced model ($1.25/$5) — yielding an effective blended rate of <strong>$2.00 / $9.00 per 1M tokens</strong>.</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Model Routing Strategy (2,400 Coding Runs / Mo)</th>
+                <th class="num">Blended In / Out</th>
+                <th class="num">Uncached / Mo</th>
+                <th class="num">75% Cached / Task</th>
+                <th class="num">75% Cached / Mo</th>
+                <th class="num">Annual Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Flagship Reasoning (100% Flagship)</td>
+                <td class="num">$5.00 / $25.00</td>
+                <td class="num warn-num">$5,555</td>
+                <td class="num">$0.9967</td>
+                <td class="num">$2,392</td>
+                <td class="num">$28,705</td>
+              </tr>
+              <tr>
+                <td>Frontier Workhorse (100% Workhorse)</td>
+                <td class="num">$3.00 / $15.00</td>
+                <td class="num">$3,333</td>
+                <td class="num">$0.5980</td>
+                <td class="num">$1,435</td>
+                <td class="num">$17,223</td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>Hybrid 20% Flagship / 80% Fast</strong> <span class="tag win">Best ROI</span></td>
+                <td class="num"><strong>$2.00 / $9.00</strong></td>
+                <td class="num">$2,187</td>
+                <td class="num pos"><strong>$0.3842</strong></td>
+                <td class="num pos"><strong>$922</strong></td>
+                <td class="num pos"><strong>$11,065</strong></td>
+              </tr>
+              <tr>
+                <td>Fast Balanced (100% Fast)</td>
+                <td class="num">$1.25 / $5.00</td>
+                <td class="num">$1,345</td>
+                <td class="num">$0.2311</td>
+                <td class="num">$555</td>
+                <td class="num">$6,655</td>
+              </tr>
+              <tr>
+                <td>Ultra-Fast Mini (100% Mini)</td>
+                <td class="num">$0.25 / $1.50</td>
+                <td class="num">$286</td>
+                <td class="num">$0.0535</td>
+                <td class="num">$128</td>
+                <td class="num">$1,540</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;">Combining <strong>75% prompt caching + Hybrid 20/80 routing</strong> drops the exact same 2,400-task/month coding workload from <strong>$5,555/mo</strong> (uncached Flagship) down to <strong>$922/mo</strong>—an <strong>83.4% total bill reduction</strong> ($55,596/year saved) without sacrificing flagship reasoning on the hardest steps.</p>
+      </section>
+
+      <section id="context-hygiene" class="card prose-card">
+        <h2>4. Four Additional Engineering Levers That Cut Token Burn Immediately</h2>
+        <ol>
+          <li><strong>Trim Tool Output Bloat at the Wrapper Layer:</strong> Never dump a raw 18,000-token HTML page or full 400-line test log back into agent history. Return structured summaries or line-numbered snippets capped at 1,500–2,500 tokens—cutting <code>G</code> (context growth per step) directly slashes quadratic growth.</li>
+          <li><strong>Compaction Checkpoints Every 8–10 Steps:</strong> For long-running tasks, summarize settled tool outputs into a tight state ledger block so step 12 doesn't re-pay to carry dead search attempts from step 2.</li>
+          <li><strong>Deterministic Guardrails Before Retries:</strong> A 30% failure/retry rate inflates your effective cost per resolved task by 30%. Validate tool arguments with local JSON schemas before executing expensive external calls, and cap infinite retry loops at 2–3 attempts.</li>
+          <li><strong>Compare Single-Turn vs Agentic Spend:</strong> Use our <a href="../llm-cost-calculator.html">2026 LLM API Cost &amp; Caching Calculator</a> for high-volume non-agentic endpoints (classification, embeddings, chat) separately from multi-step agent loops so FinOps dashboards flag loop runaway immediately.</li>
+        </ol>
+      </section>
+
+      <section id="api-vs-gpu" class="card prose-card">
+        <h2>5. Serverless LLM API vs Dedicated Cloud GPU Break-Even</h2>
+        <p>Teams seeing a $2,000–$4,000/mo API invoice often ask whether renting H100, A100, or L40S GPUs is cheaper. Remember the utilization trap:</p>
+        <ul>
+          <li>A single dedicated H100 node running 24/7 costs roughly <strong>$1,800–$2,600/month</strong> (plus storage, egress, and engineering maintenance) whether your agents run at 3 AM or sit idle.</li>
+          <li>Serverless APIs charge $0 during idle hours and give you native 90% prompt caching across frontier models with zero vLLM/TensorRT ops burden.</li>
+          <li><strong>Rule of thumb:</strong> Optimize caching and hybrid routing first. Self-hosting on dedicated GPUs usually only wins once steady API spend passes <strong>$6,000–$10,000/month</strong> at &gt;45% continuous utilization on open-weight models. Model exact GPU cluster vs API break-even in our <a href="../cloud-gpu-cost-calculator.html">Cloud GPU &amp; AI Inference Cost Calculator</a>.</li>
+        </ul>
+      </section>
+
+      <section class="cta-banner" aria-label="Bottom AI FinOps Calculators Callout">
+        <div>
+          <h3>Calculate Your Exact 2026 AI Engineering Stack Cost</h3>
+          <p>Run custom token rates, prompt-cache hit ratios, hybrid routing savings, and GPU cluster break-even—and export clean CSV reports for finance reviews.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-light" href="../ai-agent-token-budget-calculator.html">AI Agent Calculator &rarr;</a>
+          <a class="btn btn-outline-light" href="../llm-cost-calculator.html">LLM API Calculator &rarr;</a>
+          <a class="btn btn-outline-light" href="../cloud-gpu-cost-calculator.html">Cloud GPU Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="faq" class="card guide" style="margin-top:0;">
+        <h2 style="margin-top:0;">Frequently Asked Questions (2026 AI Agent Costs)</h2>
+        <div class="faq-item">
+          <h3>Why do multi-step AI agents consume so many more input tokens than output tokens?</h3>
+          <p>Every tool call appends its response to the message history and re-sends the full conversation on the next turn. By step 14 to 20, input tokens outnumber output tokens by <strong>25:1 to 37:1</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What prompt-cache hit rate should production agents target in 2026?</h3>
+          <p>Well-engineered append-only agent loops reliably hit <strong>75% to 85%</strong> prompt-cache coverage, trimming total API spend by <strong>55% to 65%</strong> at a 90% cache read discount. If your hit rate sits below 40%, audit your system prompt for volatile timestamps or shifting tool schemas.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do you implement Hybrid 20/80 routing without breaking agent state?</h3>
+          <p>Use an orchestrator-worker pattern: the Flagship model writes a structured plan or evaluates edge-case failures (20% of calls), while isolated sub-agents on a Fast Balanced or Mini tier execute file reads, web parsing, SQL formatting, and log extraction (80% of calls) and return concise summaries.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How should retry and failure overhead be budgeted?</h3>
+          <p>Never budget on happy-path token counts alone. Track <code>Total API Spend / Successfully Resolved Tasks</code>—equivalent to multiplying per-run cost by <code>(1 + Retry%)</code>. Early production agents typically run 10%–20% retry overhead from timeouts, malformed tool JSON, and escalated re-runs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When does renting dedicated Cloud GPUs beat serverless LLM APIs?</h3>
+          <p>Only when you have predictable high utilization (&gt;45% round-the-clock), open-weight models meet your accuracy bar, and monthly serverless spend exceeds $6,000–$10,000. Verify exact hourly and spot cluster break-even using our <a href="../cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator</a>.</p>
+        </div>
+        <div class="notice">
+          <strong>Benchmark Note:</strong> Token rates reflect representative 2026 frontier/fast API tiers ($5/$25 Flagship, $3/$15 Workhorse, $1.25/$5 Fast, $0.25/$1.50 Mini). All rates in Marsh Ledger calculators are fully editable so you can plug in live vendor pricing or enterprise volume discounts.
+        </div>
+      </section>
+
+      <section class="cross-section" aria-label="Related AI and Cloud Calculators">
+        <h2>Related AI &amp; Cloud FinOps Calculators</h2>
+        <div class="cross-grid">
+          <a class="cross-link" href="../ai-agent-token-budget-calculator.html">AI Agent Token Budget Calc<small>Multi-step loops, caching &amp; 20/80 routing</small></a>
+          <a class="cross-link" href="../llm-cost-calculator.html">2026 LLM API Cost Calculator<small>Single-turn &amp; custom token pricing</small></a>
+          <a class="cross-link" href="../cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100/A100/L40S vs serverless break-even</small></a>
+          <a class="cross-link" href="../cloud-hosting-cost-comparator.html">AWS vs Vercel vs Hetzner TCO<small>12-month hosting &amp; egress comparator</small></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent engineering guides &amp; client-side calculators.</div>
+      <div class="foot-links">
+        <a href="../index.html">Hub</a>
+        <a href="../books/index.html">Books</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

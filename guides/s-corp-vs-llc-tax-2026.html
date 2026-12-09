@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 US LLC vs S-Corp Tax Break-Even Guide ($75K to $300K Profit) — Marsh Ledger</title>
+  <meta name="description" content="Complete 2026 LLC vs S-Corp tax break-even analysis from $75K to $300K net profit: exact worked tables with the $176,100 Social Security cap, reasonable W-2 salary rules, 20% QBI interaction, and CPA/payroll overhead." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/s-corp-vs-llc-tax-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="2026 US LLC vs S-Corp Tax Break-Even Guide ($75K to $300K Profit)" />
+  <meta property="og:description" content="Exact 2026 worked math comparing Schedule C LLC vs Form 2553 S-Corp across $75K–$300K profit, including the $176,100 SS cap, QBI deduction trade-off, and payroll/CPA costs." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/s-corp-vs-llc-tax-2026.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "2026 US LLC vs S-Corp Tax Break-Even Guide ($75K to $300K Profit)",
+        "description": "Worked 2026 US tax comparison for solo founders, consultants, and agency owners evaluating Form 2553 S-Corp election vs Schedule C LLC across $75,000 to $300,000 in annual net profit.",
+        "author": {
+          "@type": "Organization",
+          "name": "Marsh Ledger"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Marsh Ledger"
+        },
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": "https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/s-corp-vs-llc-tax-2026.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the exact LLC vs S-Corp break-even net profit in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For most solo US business owners paying $3,500 to $4,200 per year in S-Corp payroll software, Form 1120-S CPA preparation, and state franchise fees, the practical break-even profit sits between $80,000 and $95,000. Below $75,000, compliance overhead and a smaller 20% QBI deduction typically erase the self-employment tax savings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 2026 $176,100 Social Security wage cap affect S-Corp savings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Social Security tax (12.4%) stops once net self-employment earnings (92.35% of Schedule C profit) exceed $176,100—which happens at roughly $190,688 in LLC net profit. Above that threshold, a default LLC only pays 2.9% Medicare plus 0.9% Additional Medicare on incremental profit, causing gross FICA savings from an S-Corp to peak around $175,000 to $220,000 in profit unless outside W-2 wages or QBI W-2 limits apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does an S-Corp reduce my 20% QBI (Section 199A) deduction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for owners below the Section 199A taxable income phase-in threshold. W-2 wages paid to an S-Corp shareholder-employee do not qualify as QBI—only the remaining K-1 pass-through profit does. At a 22% to 24% marginal bracket, losing 20% QBI on a $70,000 to $95,000 salary adds $2,700 to $4,300 in federal income tax drag, though high-earning non-SSTB owners above the threshold actually need S-Corp W-2 wages to unlock the 50% W-2 QBI limitation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the IRS define a reasonable W-2 salary for a solo S-Corp owner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The IRS evaluates reasonable compensation using comparable market wages for the roles you perform (delivery, sales, administration), hours worked, gross revenue generated directly by your personal services, and industry benchmarks. Paying $20,000 on $200,000 of solo consulting profit invites IRS reclassification, back FICA taxes, and penalties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the deadline to file Form 2553 for S-Corp tax treatment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For calendar-year LLCs, IRS Form 2553 must be filed no later than two months and 15 days after the start of the tax year (typically March 15) to take effect for that year, or within 75 days of forming a new entity. Late elections may still qualify for relief under Revenue Procedure 2013-30 if reasonable cause is documented."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .article-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .cta-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin: 24px 0 28px;
+      border: 1px solid #047857;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-banner h2, .cta-banner h3 {
+      color: #ffffff;
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .cta-banner p {
+      color: #cbd5e1;
+      margin: 0;
+      font-size: 14.5px;
+      max-width: 540px;
+    }
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-light {
+      background: #ffffff;
+      color: #064e3b;
+      font-weight: 800;
+    }
+    .btn-light:hover {
+      background: #ecfdf5;
+      color: #064e3b;
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .prose-card {
+      margin-bottom: 24px;
+    }
+    .prose-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .prose-card h3 {
+      margin: 20px 0 8px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .prose-card p, .prose-card li {
+      color: #334155;
+      font-size: 15.2px;
+      line-height: 1.7;
+    }
+    .prose-card ul, .prose-card ol {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+    }
+    .prose-card li { margin-bottom: 6px; }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      color: #0f172a;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .neg { color: #b91c1c; font-weight: 700; }
+    .pos { color: var(--accent-dark); font-weight: 700; }
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 0;
+    }
+    .toc-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .mini-link {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="../us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp Calc</a>
+        <a href="../us-quarterly-tax-calculator-2026.html">US 1099 Tax Calc</a>
+        <a href="s-corp-vs-llc-tax-2026.html" class="active">Tax Guide</a>
+        <a href="ai-agent-cost-guide-2026.html">AI Cost Guide</a>
+        <a href="../books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="article-shell">
+      <section class="hero" style="padding-bottom:20px;">
+        <span class="badge">US Business Tax Guide &middot; Updated 2026 &middot; Form 2553 &amp; Schedule C</span>
+        <h1>2026 US LLC vs S-Corp Tax Break-Even Guide ($75K to $300K Profit)</h1>
+        <p class="lead">Most social-media tax advice claims an S-Corp automatically saves $10,000+ a year. Once you account for the <strong>2026 $176,100 Social Security wage cap</strong>, reasonable W-2 compensation, the <strong>20% QBI (§199A) trade-off</strong>, and $3,500–$4,800 in annual payroll/CPA overhead, the real break-even math looks very different.</p>
+        <div class="toc-bar" aria-label="Guide sections">
+          <a class="toc-link" href="#worked-table">1. $75K–$300K Worked Table</a>
+          <a class="toc-link" href="#ss-cap">2. The $176,100 SS Cap</a>
+          <a class="toc-link" href="#reasonable-salary">3. Reasonable W-2 Salary</a>
+          <a class="toc-link" href="#qbi-trap">4. QBI (§199A) Interaction</a>
+          <a class="toc-link" href="#overhead">5. Real CPA &amp; Payroll Overhead</a>
+          <a class="toc-link" href="#faq">6. 2026 FAQs</a>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-label="Interactive S-Corp Calculator Callout">
+        <div>
+          <h2>Run Your Exact Profit, Salary &amp; State Tax Numbers</h2>
+          <p>Plug your own 2026 net profit, filing status, reasonable W-2 salary, outside W-2 income, and CPA quotes directly into our live client-side model.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-light" href="../us-llc-vs-s-corp-tax-calculator.html">Open LLC vs S-Corp Calculator &rarr;</a>
+          <a class="btn btn-outline-light" href="../us-quarterly-tax-calculator-2026.html">2026 Quarterly Tax Calc</a>
+        </div>
+      </section>
+
+      <section id="worked-table" class="card prose-card">
+        <h2>1. Worked 2026 LLC vs S-Corp Table ($75,000 to $300,000 Profit)</h2>
+        <p>Every figure below uses the exact same 2026 tax engine behind our <a href="../us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp Tax Savings Calculator</a>: <strong>Single filer</strong>, 5.0% effective state tax, $176,100 Social Security wage base, 15.3% SE tax on 92.35% of Schedule C profit, 0.9% Additional Medicare over $200,000, realistic solo-owner W-2 salaries (42%–60% of profit), and real payroll/1120-S compliance overhead ($3,500–$4,800/yr).</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Net Profit</th>
+                <th class="num">W-2 Salary</th>
+                <th class="num">K-1 Dist.</th>
+                <th class="num">Gross FICA Saved</th>
+                <th class="num">QBI Tax Drag</th>
+                <th class="num">S-Corp Overhead</th>
+                <th class="num">Net Annual Savings</th>
+                <th>Model Scenario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$75,000</strong></td>
+                <td class="num">$45,000</td>
+                <td class="num">$23,058</td>
+                <td class="num">$3,712</td>
+                <td class="num">$544</td>
+                <td class="num">$3,500</td>
+                <td class="num neg">-$250 <span class="tag warn">Stay LLC</span></td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=75000&amp;w2Salary=45000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=3500&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>$100,000</strong></td>
+                <td class="num">$50,000</td>
+                <td class="num">$42,675</td>
+                <td class="num">$6,480</td>
+                <td class="num">$1,461</td>
+                <td class="num">$3,500</td>
+                <td class="num pos">+$1,531</td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=100000&amp;w2Salary=50000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=3500&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>$125,000</strong></td>
+                <td class="num">$60,000</td>
+                <td class="num">$56,610</td>
+                <td class="num">$8,482</td>
+                <td class="num">$2,025</td>
+                <td class="num">$3,800</td>
+                <td class="num pos">+$2,635</td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=125000&amp;w2Salary=60000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=3800&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>$150,000</strong></td>
+                <td class="num">$70,000</td>
+                <td class="num">$70,645</td>
+                <td class="num">$10,484</td>
+                <td class="num">$2,707</td>
+                <td class="num">$4,000</td>
+                <td class="num pos">+$3,715</td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=150000&amp;w2Salary=70000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=4000&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>$175,000</strong></td>
+                <td class="num">$80,000</td>
+                <td class="num">$84,880</td>
+                <td class="num">$12,487</td>
+                <td class="num">$3,515</td>
+                <td class="num">$4,000</td>
+                <td class="num pos">+$4,860 <span class="tag win">Peak Zone</span></td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=175000&amp;w2Salary=80000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=4000&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>$220,000</strong></td>
+                <td class="num">$95,000</td>
+                <td class="num">$113,533</td>
+                <td class="num">$13,222</td>
+                <td class="num">$4,267</td>
+                <td class="num">$4,200</td>
+                <td class="num pos">+$4,634</td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=220000&amp;w2Salary=95000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=4200&amp;qbiOn=yes&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>$300,000*</strong></td>
+                <td class="num">$125,000</td>
+                <td class="num">$160,638</td>
+                <td class="num">$11,439</td>
+                <td class="num">$322 (SSTB)</td>
+                <td class="num">$4,800</td>
+                <td class="num pos">+$6,271*</td>
+                <td><a class="mini-link" href="../us-llc-vs-s-corp-tax-calculator.html?netProfit=300000&amp;w2Salary=125000&amp;filingStatus=single&amp;statePct=5&amp;scorpOverhead=4800&amp;qbiOn=no&amp;ssCap=176100&amp;otherW2=0">Load &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:10px;"><em>*At $300,000 Single profit, SSTB (Specified Service Trade or Business) owners—consultants, agencies, medical/legal/finance soloists—are phased out of the 20% QBI deduction, so QBI drag drops to near zero and S-Corp saves <strong>+$6,271/yr</strong> (and <strong>+$8,323/yr</strong> at $220,000 with QBI phased out). Married Filing Jointly (MFJ) owners keeping full QBI save <strong>+$5,379/yr</strong> at $150K, <strong>+$5,658/yr</strong> at $220K, and <strong>+$1,706/yr</strong> at $300K.</em></p>
+      </section>
+
+      <section id="ss-cap" class="card prose-card">
+        <h2>2. Why S-Corp Savings Peak Around $175K–$220K (The $176,100 Social Security Cap)</h2>
+        <p>A default single-member LLC pays self-employment (SE) tax on <strong>92.35%</strong> of net Schedule C profit:</p>
+        <div class="formula-box">
+          SE Tax = 12.4% Social Security (capped at $176,100) + 2.9% Medicare (uncapped) + 0.9% Additional Medicare (&gt;$200K Single / $250K MFJ)
+        </div>
+        <p>Because the 92.35% multiplier applies first, a default LLC hits the $176,100 Social Security ceiling at exactly <strong>$190,688 in net profit</strong> (<code>$176,100 / 0.9235</code>). Every dollar of LLC profit above $190,688 is already exempt from the 12.4% Social Security tax—it only pays 2.9% Medicare (plus 0.9% Additional Medicare once SE earnings pass $200,000 Single or $250,000 MFJ).</p>
+        <ul>
+          <li><strong>Below $80,000 profit:</strong> Your K-1 distribution is too small to out-earn $3,500–$4,200 in payroll software, Form 1120-S tax prep, and lost QBI deduction. Stay a default LLC.</li>
+          <li><strong>$100,000 to $190,000 profit (Sweet Spot):</strong> Every dollar shifted from SE-taxed profit into a K-1 distribution saves the full <strong>15.3%</strong> (on the 92.35% base, ~14.13% effective) before QBI drag.</li>
+          <li><strong>Above $190,688 profit:</strong> Incremental profit above the cap only saves <strong>2.9% to 3.8%</strong> Medicare tax—and if you have an outside W-2 day job already paying $150,000+, an S-Corp can actually trigger <em>extra</em> employer-side Social Security tax (which is non-refundable, unlike employee excess SS withholding).</li>
+        </ul>
+      </section>
+
+      <section id="reasonable-salary" class="card prose-card">
+        <h2>3. IRS Reasonable W-2 Salary Rules (Avoid the Audit Trap)</h2>
+        <p>The IRS does not publish a fixed percentage like "40% salary / 60% distribution." Instead, examiners test whether your W-2 wages match what a comparable business would pay an unrelated employee to perform your exact duties:</p>
+        <ol>
+          <li><strong>Time &amp; Role Allocation:</strong> Break down your annual hours across executive management, billable delivery (engineering, design, advisory), sales, and bookkeeping—then benchmark each slice against Bureau of Labor Statistics (BLS) or regional salary data.</li>
+          <li><strong>Source of Revenue:</strong> If 100% of company revenue comes from your personal billable hours (solo consultant or freelancer) with zero staff and minimal capital equipment, the IRS expects a higher W-2 ratio (often 45%–60% up to market cap) than a productized SaaS or agency with employees generating leverage.</li>
+          <li><strong>Document Annually:</strong> Save a 1-page Reasonable Compensation memo in your corporate minutes every January before setting your payroll run.</li>
+        </ol>
+      </section>
+
+      <section id="qbi-trap" class="card prose-card">
+        <h2>4. The Hidden 20% QBI (§199A) Trade-Off — And When It Flips</h2>
+        <p>One of the biggest errors in back-of-the-envelope S-Corp calculators is ignoring IRC Section 199A. Under QBI rules, <strong>W-2 wages paid to you as an S-Corp officer are excluded from Qualified Business Income</strong>—only your residual K-1 net income gets the 20% deduction.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Scenario ($220K Profit, $95K W-2, $4.2K Overhead)</th>
+                <th class="num">Gross FICA Saved</th>
+                <th class="num">QBI Fed Tax Drag</th>
+                <th class="num">Net Annual S-Corp Savings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Single — Full 20% QBI Eligible (Non-SSTB below cap)</td>
+                <td class="num">$13,222</td>
+                <td class="num neg">$4,267</td>
+                <td class="num pos">+$4,634 / yr</td>
+              </tr>
+              <tr>
+                <td>Married Filing Jointly — Full 20% QBI Eligible</td>
+                <td class="num">$13,193</td>
+                <td class="num neg">$3,216</td>
+                <td class="num pos">+$5,658 / yr</td>
+              </tr>
+              <tr class="row-best">
+                <td>Single — SSTB Phased Out (No QBI Available)</td>
+                <td class="num">$13,222</td>
+                <td class="num">$579</td>
+                <td class="num pos">+$8,323 / yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Crucial High-Earner Exception (Non-SSTB above the §199A Wage Threshold):</strong> Once taxable income exceeds the Section 199A wage-limit phase-in, a default Schedule C LLC with zero W-2 payroll loses its 20% QBI deduction completely because it has $0 in W-2 wages! Electing S-Corp and paying yourself a $100,000+ W-2 salary creates the 50% W-2 wage floor required to <em>unlock</em> tens of thousands in QBI deductions. Always verify this threshold with a CPA once profit crosses $220K Single / $420K MFJ.</p>
+      </section>
+
+      <section id="overhead" class="card prose-card">
+        <h2>5. Real Annual S-Corp Compliance Overhead ($3,200–$5,500/yr)</h2>
+        <p>Electing S-Corp via Form 2553 turns a simple Schedule C attachment into a separate corporate tax return with strict quarterly payroll filings. Budget realistically before filing:</p>
+        <ul>
+          <li><strong>Separate Form 1120-S CPA Preparation:</strong> $1,800 – $3,000/yr (plus Schedule K-1 issuance).</li>
+          <li><strong>Payroll Software &amp; Quarterly 941/940 Filings:</strong> $600 – $900/yr (Gusto, Rippling, ADP, or QuickBooks Payroll).</li>
+          <li><strong>Employer FUTA / SUTA Unemployment Insurance:</strong> $250 – $650/yr (varies by state wage base).</li>
+          <li><strong>State Entity / Franchise Taxes:</strong> $0 in Texas/Wyoming up to $800 minimum + 1.5% net income tax in California, or NYC's 8.85% General Corporation Tax (which does <em>not</em> recognize federal S-Corp status—a notorious NYC trap!).</li>
+        </ul>
+      </section>
+
+      <section class="cta-banner" aria-label="Bottom Tax Tools Callout">
+        <div>
+          <h3>Ready to Test Your 2026 Tax &amp; Quarterly Reserves?</h3>
+          <p>Compare exact LLC vs S-Corp savings, then calculate your quarterly Form 1040-ES IRS payment dates so you never face an underpayment penalty.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-light" href="../us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp Calculator &rarr;</a>
+          <a class="btn btn-outline-light" href="../us-quarterly-tax-calculator-2026.html">2026 Quarterly Tax Calc &rarr;</a>
+        </div>
+      </section>
+
+      <section id="faq" class="card guide" style="margin-top:0;">
+        <h2 style="margin-top:0;">Frequently Asked Questions (2026 LLC vs S-Corp)</h2>
+        <div class="faq-item">
+          <h3>What is the exact LLC vs S-Corp break-even net profit in 2026?</h3>
+          <p>With $3,500–$4,200 in annual payroll and Form 1120-S CPA overhead, practical break-even sits between <strong>$80,000 and $95,000</strong> in consistent net profit. At $75,000 profit ($45K W-2, $3,500 overhead), an S-Corp loses roughly $250/year versus staying a default LLC.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the 2026 $176,100 Social Security cap change S-Corp math?</h3>
+          <p>Because Schedule C SE tax applies to 92.35% of profit, Social Security tax (12.4%) maxes out at $190,688 in LLC profit. Above that level, S-Corp FICA savings come solely from 2.9%–3.8% Medicare taxes rather than the full 15.3%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does S-Corp election interact with quarterly estimated taxes?</h3>
+          <p>With an S-Corp, you withhold federal and state income tax plus FICA directly on your W-2 paychecks—which the IRS treats as paid evenly across all four quarters—and only pay Form 1040-ES quarterly estimates on remaining K-1 profit (or adjust your Q4 W-2 withholding). Model your exact quarterly schedule in our <a href="../us-quarterly-tax-calculator-2026.html">2026 US Quarterly Estimated Tax Calculator</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I elect S-Corp status retroactively for the current tax year?</h3>
+          <p>Calendar-year LLCs must normally submit Form 2553 by March 15 (within 2 months and 15 days of year start). If you missed the deadline, IRS Revenue Procedure 2013-30 allows late S-Corp election relief up to 3 years and 75 days late if you acted consistently as an S-Corp and document reasonable cause.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if I already have a W-2 day job while running my LLC?</h3>
+          <p>Enter your day-job wages in the <em>Outside W-2 Wages</em> field of our calculator. If your W-2 job already covers most or all of the $176,100 Social Security cap, forming an S-Corp causes your S-Corp to pay duplicate 6.2% <em>employer</em> Social Security tax that cannot be refunded on your personal 1040—often making a default LLC much cheaper.</p>
+        </div>
+        <div class="notice">
+          <strong>Educational Disclaimer:</strong> Marsh Ledger provides independent financial math and educational modeling only—not legal, CPA, or tax representation. Verify current IRS thresholds and state franchise rules with a licensed CPA or Enrolled Agent before filing Form 2553.
+        </div>
+      </section>
+
+      <section class="cross-section" aria-label="Related Marsh Ledger Calculators">
+        <h2>Related Financial &amp; Tax Calculators</h2>
+        <div class="cross-grid">
+          <a class="cross-link" href="../us-llc-vs-s-corp-tax-calculator.html">2026 LLC vs S-Corp Calculator<small>Interactive savings curve &amp; CSV export</small></a>
+          <a class="cross-link" href="../us-quarterly-tax-calculator-2026.html">2026 US Quarterly Tax Calculator<small>Form 1040-ES dates &amp; 15.3% SE reserve</small></a>
+          <a class="cross-link" href="../remote-contractor-vs-employee-calculator.html">1099 Contractor vs W-2 Calculator<small>True employer FICA, FUTA &amp; benefits load</small></a>
+          <a class="cross-link" href="../freelance-rate-calculator.html">Freelance Hourly &amp; Retainer Calc<small>Back-solve rates from target net income</small></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent educational guides &amp; client-side calculators.</div>
+      <div class="foot-links">
+        <a href="../index.html">Hub</a>
+        <a href="../books/index.html">Books</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
