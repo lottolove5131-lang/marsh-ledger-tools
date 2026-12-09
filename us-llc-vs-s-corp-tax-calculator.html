@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 US LLC vs S-Corp Tax Savings Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Compare 2026 Single-Member LLC (Schedule C) vs S-Corp (Form 2553) tax burden: 15.3% SE tax up to the $176,100 Social Security cap, 2.9% Medicare + 0.9% Additional Medicare, reasonable W-2 salary, QBI impact, CPA/payroll overhead, and break-even profit." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-llc-vs-s-corp-tax-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026 US LLC vs S-Corp Tax Savings Calculator",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-llc-vs-s-corp-tax-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Calculate exact net annual tax savings and break-even profit of electing S-Corp status versus operating as a default US LLC, factoring in 15.3% SE tax ($176,100 SS wage cap), 0.9% Additional Medicare, reasonable W-2 salary, QBI deduction trade-off, and CPA/payroll costs."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "At what net profit does an S-Corp election save money over a default LLC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most solo business owners break even between $70,000 and $95,000 in annual net profit, once self-employment tax savings on K-1 distributions exceed S-Corp payroll software, Form 1120-S CPA fees, state franchise taxes, and any reduction in the 20% QBI deduction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does an S-Corp reduce the 15.3% self-employment tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A default single-member LLC pays 15.3% self-employment tax (12.4% Social Security up to the wage base plus 2.9% Medicare) on 92.35% of net profit. An S-Corp splits profit into a reasonable W-2 salary (subject to FICA payroll tax) and K-1 shareholder distributions (exempt from FICA)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does electing S-Corp affect the 20% QBI deduction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under IRC Section 199A, W-2 wages paid to an S-Corp owner do not qualify for the 20% Qualified Business Income (QBI) deduction—only the remaining K-1 pass-through profit qualifies. This partially offsets FICA savings and should always be modeled alongside payroll overhead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as a reasonable W-2 salary for an S-Corp owner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The IRS requires S-Corp shareholder-employees to pay themselves comparable market compensation for the roles they perform before taking tax-free K-1 distributions. Setting salary artificially low triggers IRS reclassification audits and back payroll penalties."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html" class="active">LLC vs S-Corp</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="kdp-royalty-acos-calculator.html">KDP ACoS</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">US Business Tax · Form 2553 &amp; Schedule C</span>
+      <h1>2026 US LLC vs S-Corp Tax Savings Calculator</h1>
+      <p class="lead">Model exact net annual tax savings and break-even profit for electing S-Corp status—accounting for the 15.3% SE tax ($176,100 Social Security cap), 2.9% + 0.9% Additional Medicare, reasonable W-2 salary, 20% QBI impact, and CPA/payroll overhead.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Business Profit &amp; Election Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Founder profit presets">
+          <button class="pill-btn" type="button" data-preset="early">Early Solo ($75K)</button>
+          <button class="pill-btn" type="button" data-preset="consult">Consultant ($120K)</button>
+          <button class="pill-btn active" type="button" data-preset="agency">Agency Owner ($220K)</button>
+          <button class="pill-btn" type="button" data-preset="scale">High-Earner ($350K)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="netProfit">Net Business Profit ($ / yr)</label>
+            <input id="netProfit" type="number" step="5000" min="10000" value="220000" />
+          </div>
+          <div class="field">
+            <label for="w2Salary">Reasonable S-Corp W-2 Salary ($)</label>
+            <input id="w2Salary" type="number" step="2500" min="10000" value="95000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="filingStatus">Filing Status</label>
+            <select id="filingStatus">
+              <option value="single" selected>Single ($200K Add'l Med)</option>
+              <option value="mfj">Married Filing Jointly ($250K)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statePct">Effective State Tax Rate (%)</label>
+            <input id="statePct" type="number" step="0.5" min="0" max="14" value="5.0" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="scorpOverhead">S-Corp CPA + Payroll + Fees ($/yr)</label>
+            <input id="scorpOverhead" type="number" step="250" min="0" value="4200" />
+          </div>
+          <div class="field">
+            <label for="qbiOn">Include 20% QBI Deduction?</label>
+            <select id="qbiOn">
+              <option value="yes" selected>Yes (model §199A trade-off)</option>
+              <option value="no">No (skip QBI / SSTB phased out)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ssCap">Social Security Wage Base ($) <small>editable</small></label>
+            <input id="ssCap" type="number" step="100" min="100000" value="176100" />
+          </div>
+          <div class="field">
+            <label for="otherW2">Outside W-2 Wages ($) <small>optional</small></label>
+            <input id="otherW2" type="number" step="5000" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Net S-Corp Tax Advantage &amp; Break-Even</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Net Annual S-Corp Savings</div>
+            <div class="kpi-val" id="netSavings">$0</div>
+            <div class="kpi-sub" id="verdictSub">After CPA, payroll &amp; QBI impact</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Break-Even Net Profit</div>
+            <div class="kpi-val" id="beProfit">$0</div>
+            <div class="kpi-sub" id="beNote">At current W-2 ratio &amp; overhead</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Gross SE / FICA Tax Saved</div>
+            <div class="kpi-val" id="ficaSaved">$0</div>
+            <div class="kpi-sub" id="k1DistSub">K-1 distribution exempt from FICA</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">QBI Tax Drag + Overhead</div>
+            <div class="kpi-val" id="dragTotal">$0</div>
+            <div class="kpi-sub" id="dragSplit">QBI impact + CPA/payroll</div>
+          </div>
+        </div>
+
+        <h3>Net Annual S-Corp Savings Curve by Business Profit</h3>
+        <div class="chart-box">
+          <svg id="savChart" viewBox="0 0 480 185" style="width:100%;height:auto;display:block;" aria-label="S-Corp savings curve"></svg>
+        </div>
+
+        <h3 style="margin-top:18px;">Side-by-Side Annual Tax Comparison</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tax / Cash Component</th>
+                <th class="num">Default LLC (Sch C)</th>
+                <th class="num">S-Corp (Form 1120-S)</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Salary Ratio Check:</strong> Your W-2 salary is <strong id="salRatioPct">0%</strong> of net profit. Many CPAs review salaries below 35%&ndash;40% carefully for IRS reasonable-compensation scrutiny, while salaries above the Social Security cap yield smaller marginal savings (Medicare only).
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>LLC vs S-Corp Tax Math Explained (2026 Rules)</h2>
+      <p>Electing S-Corporation tax treatment (IRS Form 2553) does not change your underlying LLC legal structure—it changes how profit is split between payroll wages and owner distributions.</p>
+      <ul>
+        <li><strong>Self-Employment Tax vs W-2 FICA:</strong> Under a default LLC, 92.35% of net profit faces 12.4% Social Security tax up to the $176,100 wage base, 2.9% uncapped Medicare, and 0.9% Additional Medicare above $200,000 (Single) or $250,000 (MFJ). Under an S-Corp, only your reasonable W-2 salary incurs combined 15.3% / 2.9% FICA; the remaining K-1 profit distribution avoids payroll tax.</li>
+        <li><strong>The Hidden QBI Deduction Trade-Off:</strong> Many online calculators exaggerate S-Corp savings by ignoring Section 199A. Because W-2 officer wages do not qualify for the 20% QBI deduction, shifting profit into W-2 salary shrinks your QBI deduction compared to a sole proprietor—increasing federal income tax by roughly 20% &times; W-2 salary &times; your marginal federal bracket.</li>
+        <li><strong>Compliance Overhead Matters:</strong> Running an S-Corp adds monthly payroll software ($500&ndash;$900/yr), a separate Form 1120-S corporate return ($1,500&ndash;$3,000/yr), and in states like California or New York, minimum franchise or entity-level fees ($800+). Model these explicitly before filing Form 2553.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>At what net profit does an S-Corp election save money over a default LLC?</h3>
+        <p>Depending on your state franchise fees, CPA costs, and reasonable salary, break-even typically lands between <code>$70,000</code> and <code>$95,000</code> in net annual profit. Below that mark, overhead and lost QBI deduction often erase FICA savings.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does an S-Corp reduce the 15.3% self-employment tax?</h3>
+        <p>By paying the owner a market-rate W-2 salary and taking the remainder as K-1 shareholder distributions. Payroll taxes apply only to the W-2 portion, saving 15.3% on distributions below the Social Security wage cap and 2.9%&ndash;3.8% above it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does electing S-Corp affect the 20% QBI deduction?</h3>
+        <p>Only pass-through K-1 business income counts toward the 20% QBI deduction—W-2 officer salary does not. However, for high earners above the Section 199A W-2 wage limitation threshold, paying W-2 wages inside an S-Corp can actually unlock QBI that a sole proprietor would lose.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What counts as a reasonable W-2 salary for an S-Corp owner?</h3>
+        <p>Compensation comparable to what a third-party employer would pay for the same services, experience, and hours. Document BLS wage benchmarks or industry surveys with your CPA each year.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Educational tax estimator using illustrative 2026 progressive federal brackets, $176,100 Social Security wage base (editable), and simplified state/QBI rules. Does not replace advice from a licensed CPA or tax attorney.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 12 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache savings</small></a>
+        <a class="cross-link current" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link" href="kdp-royalty-acos-calculator.html">Amazon KDP &amp; ACoS<small>Royalties, KENP &amp; max CPC</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BRACKETS = {
+      single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+      mfj:    [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]
+    };
+
+    const PRESETS = {
+      early:   { netProfit: 75000,  w2Salary: 45000,  filingStatus: 'single', statePct: 5.0, scorpOverhead: 3200, qbiOn: 'yes', ssCap: 176100, otherW2: 0 },
+      consult: { netProfit: 120000, w2Salary: 60000,  filingStatus: 'single', statePct: 5.0, scorpOverhead: 3500, qbiOn: 'yes', ssCap: 176100, otherW2: 0 },
+      agency:  { netProfit: 220000, w2Salary: 95000,  filingStatus: 'single', statePct: 5.0, scorpOverhead: 4200, qbiOn: 'yes', ssCap: 176100, otherW2: 0 },
+      scale:   { netProfit: 350000, w2Salary: 140000, filingStatus: 'mfj',    statePct: 6.0, scorpOverhead: 5500, qbiOn: 'yes', ssCap: 176100, otherW2: 0 }
+    };
+
+    const IDS = ['netProfit', 'w2Salary', 'filingStatus', 'statePct', 'scorpOverhead', 'qbiOn', 'ssCap', 'otherW2'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+
+    function progTax(income, status) {
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of BRACKETS[status]) {
+        if (income <= prev) break;
+        tax += (Math.min(income, cap) - prev) * rate;
+        prev = cap;
+      }
+      return tax;
+    }
+
+    function modelAt(profit, salary, status, stateRate, overhead, qbiOn, ssCap, otherW2) {
+      const stdDed = status === 'mfj' ? 31500 : 15750;
+      const addMedThresh = status === 'mfj' ? 250000 : 200000;
+
+      // 1) Default LLC (Schedule C)
+      const seBase = profit * 0.9235;
+      const ssRoom = Math.max(0, ssCap - otherW2);
+      const llcSS = Math.min(seBase, ssRoom) * 0.124;
+      const llcMed = seBase * 0.029;
+      const llcAddMed = Math.max(0, (otherW2 + seBase) - addMedThresh) * 0.009 - Math.max(0, otherW2 - addMedThresh) * 0.009;
+      const llcSeTax = llcSS + llcMed + llcAddMed;
+
+      const llcAgi = Math.max(0, otherW2 + profit - llcSeTax * 0.5);
+      const llcPreQbi = Math.max(0, llcAgi - stdDed);
+      const llcQbiBase = Math.max(0, profit - llcSeTax * 0.5);
+      const llcQbi = qbiOn ? Math.min(llcQbiBase * 0.20, llcPreQbi * 0.20) : 0;
+      const llcFed = progTax(Math.max(0, llcPreQbi - llcQbi), status);
+      const llcState = Math.max(0, profit - llcSeTax * 0.5) * stateRate;
+      const llcTotal = llcSeTax + llcFed + llcState;
+      const llcTakeHome = profit - llcTotal;
+
+      // 2) S-Corp (Form 1120-S)
+      const maxFeasibleW2 = Math.max(0, profit - overhead);
+      const effW2 = Math.min(salary, maxFeasibleW2);
+      const empSS = Math.min(effW2, ssRoom) * 0.062;
+      const erSS = Math.min(effW2, ssCap) * 0.062;
+      const empMed = effW2 * 0.0145;
+      const erMed = effW2 * 0.0145;
+      const erFica = erSS + erMed;
+      const scAddMed = Math.max(0, (otherW2 + effW2) - addMedThresh) * 0.009 - Math.max(0, otherW2 - addMedThresh) * 0.009;
+      const scFica = empSS + erSS + empMed + erMed + scAddMed;
+
+      const k1Dist = Math.max(0, profit - effW2 - erFica - overhead);
+      const scAgi = Math.max(0, otherW2 + effW2 + k1Dist);
+      const scPreQbi = Math.max(0, scAgi - stdDed);
+      const scQbi = qbiOn ? Math.min(k1Dist * 0.20, scPreQbi * 0.20) : 0;
+      const scFed = progTax(Math.max(0, scPreQbi - scQbi), status);
+      const scState = Math.max(0, effW2 + k1Dist) * stateRate;
+      const scTotalBurden = scFica + scFed + scState + overhead;
+      const scTakeHome = profit - scTotalBurden;
+
+      const netSavings = llcTotal - scTotalBurden;
+      const ficaSaved = llcSeTax - scFica;
+      const qbiFedDiff = Math.max(0, scFed - llcFed);
+
+      return {
+        profit, effW2, k1Dist,
+        llcSeTax, llcAddMed, llcQbi, llcFed, llcState, llcTotal, llcTakeHome,
+        scFica, erFica, scAddMed, scQbi, scFed, scState, overhead, scTotalBurden, scTakeHome,
+        netSavings, ficaSaved, qbiFedDiff
+      };
+    }
+
+    function drawChart(ratio, status, stateRate, overhead, qbiOn, ssCap, otherW2, curProfit, beProfit) {
+      const svg = $('savChart');
+      const W = 480, H = 185, padL = 56, padR = 18, padT = 18, padB = 28;
+      const maxP = Math.max(360000, Math.ceil(curProfit / 50000) * 50000 + 50000);
+      const minP = 40000;
+      const pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const p = minP + ((maxP - minP) * i) / 24;
+        const w = Math.max(25000, Math.min(p - overhead, p * ratio));
+        const m = modelAt(p, w, status, stateRate, overhead, qbiOn, ssCap, otherW2);
+        pts.push({ p, s: m.netSavings });
+      }
+      const minS = Math.min(-4000, ...pts.map((x) => x.s));
+      const maxS = Math.max(4000, ...pts.map((x) => x.s));
+      const xOf = (p) => padL + ((p - minP) / (maxP - minP)) * (W - padL - padR);
+      const yOf = (s) => padT + ((maxS - s) / (maxS - minS)) * (H - padT - padB);
+      const yZero = yOf(0);
+
+      const pathD = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${xOf(pt.p).toFixed(1)},${yOf(pt.s).toFixed(1)}`).join(' ');
+      const curM = modelAt(curProfit, Math.min(curProfit - overhead, Number($('w2Salary').value) || 0), status, stateRate, overhead, qbiOn, ssCap, otherW2);
+      const cx = xOf(Math.min(maxP, Math.max(minP, curProfit)));
+      const cy = yOf(curM.netSavings);
+
+      let beMarker = '';
+      if (beProfit && beProfit >= minP && beProfit <= maxP) {
+        const bx = xOf(beProfit);
+        beMarker = `<line x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${H - padB}" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1.5" />` +
+                   `<circle cx="${bx.toFixed(1)}" cy="${yZero.toFixed(1)}" r="4" fill="#d97706" />` +
+                   `<text x="${Math.min(W - 95, bx + 5).toFixed(1)}" y="${padT + 12}" font-size="10" font-weight="700" fill="#b45309">BE ~${fmtUsd(beProfit)}</text>`;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#cbd5e1" stroke-width="1" />
+        <path d="${pathD}" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" />
+        ${beMarker}
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#2563eb" stroke="#fff" stroke-width="1.8" />
+        <text x="${padL - 6}" y="${yOf(maxS) + 4}" text-anchor="end" font-size="10" fill="#64748b">${fmtUsd(maxS)}</text>
+        <text x="${padL - 6}" y="${yZero + 4}" text-anchor="end" font-size="10" font-weight="700" fill="#334155">$0</text>
+        <text x="${padL - 6}" y="${yOf(minS) + 3}" text-anchor="end" font-size="10" fill="#64748b">${fmtUsd(minS)}</text>
+        <text x="${padL}" y="${H - 8}" font-size="10" fill="#64748b">$40K</text>
+        <text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">Annual Net Profit ($)</text>
+        <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="10" fill="#64748b">$${Math.round(maxP / 1000)}K</text>
+      `;
+    }
+
+    function calc() {
+      const profit = Math.max(1000, Number($('netProfit').value) || 0);
+      const salary = Math.max(0, Number($('w2Salary').value) || 0);
+      const status = $('filingStatus').value;
+      const stateRate = Math.max(0, (Number($('statePct').value) || 0) / 100);
+      const overhead = Math.max(0, Number($('scorpOverhead').value) || 0);
+      const qbiOn = $('qbiOn').value === 'yes';
+      const ssCap = Math.max(50000, Number($('ssCap').value) || 176100);
+      const otherW2 = Math.max(0, Number($('otherW2').value) || 0);
+
+      const d = modelAt(profit, salary, status, stateRate, overhead, qbiOn, ssCap, otherW2);
+      const salRatio = profit > 0 ? Math.min(0.95, Math.max(0.25, salary / profit)) : 0.45;
+
+      // Scan break-even profit at current salary ratio
+      let beProfit = null;
+      for (let p = 25000; p <= 500000; p += 1000) {
+        const testM = modelAt(p, p * salRatio, status, stateRate, overhead, qbiOn, ssCap, otherW2);
+        if (testM.netSavings > 0) { beProfit = p; break; }
+      }
+
+      $('netSavings').textContent = (d.netSavings >= 0 ? '+' : '') + fmtUsd(d.netSavings);
+      $('verdictSub').textContent = d.netSavings >= 0
+        ? 'S-Corp saves ' + fmtUsd(d.netSavings / 12) + '/mo net after all costs'
+        : 'Stay LLC — S-Corp costs ' + fmtUsd(Math.abs(d.netSavings)) + '/yr more';
+      $('beProfit').textContent = beProfit ? fmtUsd(beProfit) : '>$500K';
+      $('beNote').textContent = 'At ' + Math.round((d.effW2 / profit) * 100) + '% W-2 ratio & ' + fmtUsd(overhead) + ' overhead';
+      $('ficaSaved').textContent = fmtUsd(d.ficaSaved);
+      $('k1DistSub').textContent = fmtUsd(d.k1Dist) + ' K-1 distribution (FICA-free)';
+      $('dragTotal').textContent = fmtUsd(d.qbiFedDiff + overhead);
+      $('dragSplit').textContent = fmtUsd(d.qbiFedDiff) + ' QBI fed diff + ' + fmtUsd(overhead) + ' overhead';
+      $('salRatioPct').textContent = ((d.effW2 / profit) * 100).toFixed(0) + '%';
+
+      const rows = [
+        ['W-2 Officer Salary', '$0', fmtUsd(d.effW2)],
+        ['K-1 Pass-Through Distribution', 'N/A', fmtUsd(d.k1Dist)],
+        ['SE Tax / Combined FICA (incl. 0.9% Add\'l Med)', fmtUsd(d.llcSeTax), fmtUsd(d.scFica)],
+        ['20% QBI Deduction (Section 199A)', fmtUsd(d.llcQbi), fmtUsd(d.scQbi)],
+        ['Federal Income Tax', fmtUsd(d.llcFed), fmtUsd(d.scFed)],
+        ['Estimated State Income Tax', fmtUsd(d.llcState), fmtUsd(d.scState)],
+        ['S-Corp Payroll, CPA &amp; Entity Fees', '$0', fmtUsd(d.overhead)],
+        ['Total Annual Tax + Compliance Burden', fmtUsd(d.llcTotal), fmtUsd(d.scTotalBurden)],
+        ['Net Annual Take-Home Cash', fmtUsd(d.llcTakeHome), fmtUsd(d.scTakeHome)]
+      ];
+      $('compRows').innerHTML = rows.map((r, idx) => {
+        const cls = idx === rows.length - 1 ? ' class="row-best"' : '';
+        return `<tr${cls}><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`;
+      }).join('');
+
+      drawChart(salRatio, status, stateRate, overhead, qbiOn, ssCap, otherW2, profit, beProfit);
+      return { ...d, beProfit };
+    }
+
+    IDS.forEach((id) => {
+      const ev = $(id).tagName === 'SELECT' ? 'change' : 'input';
+      $(id).addEventListener(ev, () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const txt = `2026 US LLC vs S-Corp Estimate — Profit ${fmtUsd(d.profit)}, W-2 ${fmtUsd(d.effW2)}, K-1 ${fmtUsd(d.k1Dist)}: LLC Total Tax ${fmtUsd(d.llcTotal)} vs S-Corp Total Burden ${fmtUsd(d.scTotalBurden)} → Net Savings ${fmtUsd(d.netSavings)}/yr (FICA saved ${fmtUsd(d.ficaSaved)}, Break-Even ~${d.beProfit ? fmtUsd(d.beProfit) : '>$500K'}).`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const lines = [
+        'Metric,LLC_ScheduleC_USD,SCorp_1120S_USD',
+        `Net_Business_Profit,${d.profit.toFixed(2)},${d.profit.toFixed(2)}`,
+        `W2_Salary,0.00,${d.effW2.toFixed(2)}`,
+        `K1_Distribution,0.00,${d.k1Dist.toFixed(2)}`,
+        `SE_or_FICA_Tax,${d.llcSeTax.toFixed(2)},${d.scFica.toFixed(2)}`,
+        `QBI_Deduction,${d.llcQbi.toFixed(2)},${d.scQbi.toFixed(2)}`,
+        `Federal_Income_Tax,${d.llcFed.toFixed(2)},${d.scFed.toFixed(2)}`,
+        `State_Income_Tax,${d.llcState.toFixed(2)},${d.scState.toFixed(2)}`,
+        `Compliance_Overhead,0.00,${d.overhead.toFixed(2)}`,
+        `Total_Annual_Burden,${d.llcTotal.toFixed(2)},${d.scTotalBurden.toFixed(2)}`,
+        `Net_Take_Home,${d.llcTakeHome.toFixed(2)},${d.scTakeHome.toFixed(2)}`
+      ];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'us-llc-vs-scorp-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('netProfit')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>

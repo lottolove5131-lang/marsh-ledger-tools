@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud Hosting Cost Comparator: AWS vs Vercel vs Hetzner/VPS (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Compare 2026 12-month cloud hosting TCO across AWS, Vercel Pro, Hetzner/VPS, and Cloudflare/Edge stacks: egress bandwidth GB, serverless/container compute hours, managed DB storage, team seats, and DevOps labor." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/cloud-hosting-cost-comparator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cloud Hosting Cost Comparator: AWS vs Vercel vs Hetzner/VPS (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/cloud-hosting-cost-comparator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Compare monthly and 12-month Total Cost of Ownership (TCO) across AWS, Vercel Pro, Hetzner/VPS, and Cloudflare Edge stacks including bandwidth egress, compute hours, managed DB storage, seats, and self-management engineering time."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is bandwidth egress the biggest surprise cost on AWS and Vercel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hyperscalers and managed PaaS platforms charge $0.08 to $0.15 per GB of outbound data transfer once free tiers are exceeded, whereas bare-metal and European VPS providers like Hetzner bundle 20 TB of traffic per node and charge roughly $0.001 per extra GB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Vercel Pro beat a self-managed Hetzner VPS on Total Cost of Ownership?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you include developer maintenance time (patching, CI/CD pipelines, TLS renewals, backup monitoring), Vercel Pro often wins on loaded TCO for small teams under 1 to 2 TB/month of egress—especially when engineering time costs $75 to $150/hour."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can SaaS teams keep AWS or Vercel costs under control at scale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Offload large static assets and media to zero-egress object storage (such as Cloudflare R2), enable aggressive CDN caching, right-size RDS instances, or move heavy background workers to fixed-cost VPS nodes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="cloud-hosting-cost-comparator.html" class="active">Cloud Hosting</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="kdp-royalty-acos-calculator.html">KDP ACoS</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Cloud FinOps · 12-Month TCO Modeling</span>
+      <h1>Cloud Hosting Cost Comparator: AWS vs Vercel vs Hetzner/VPS (2026)</h1>
+      <p class="lead">Compare pure cloud invoices and fully loaded 12-month TCO across AWS, Vercel Pro, Hetzner/VPS, and Cloudflare Edge stacks—factoring in egress GB, compute hours, managed database storage, team seats, and DevOps hours.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Infrastructure &amp; Team Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Hosting workload presets">
+          <button class="pill-btn" type="button" data-preset="mvp">Indie SaaS MVP</button>
+          <button class="pill-btn active" type="button" data-preset="growth">Growth B2B App</button>
+          <button class="pill-btn" type="button" data-preset="media">High-Egress API</button>
+          <button class="pill-btn" type="button" data-preset="scale">Scale Team</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="egressGb">Monthly Traffic Egress (GB)</label>
+            <input id="egressGb" type="number" step="100" min="0" value="2500" />
+          </div>
+          <div class="field">
+            <label for="computeHrs">Compute (vCPU-hours / mo)</label>
+            <input id="computeHrs" type="number" step="100" min="10" value="1800" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="dbGb">Managed DB Storage (GB)</label>
+            <input id="dbGb" type="number" step="10" min="0" value="100" />
+          </div>
+          <div class="field">
+            <label for="storageGb">Object / Block Storage (GB)</label>
+            <input id="storageGb" type="number" step="50" min="0" value="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="seats">Developer / Team Seats</label>
+            <input id="seats" type="number" step="1" min="1" max="100" value="5" />
+          </div>
+          <div class="field">
+            <label for="awsEgress">AWS Egress ($ / GB) <small>editable</small></label>
+            <input id="awsEgress" type="number" step="0.01" min="0.01" value="0.09" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="vpsOpsHrs">VPS Ops Maintenance (hrs / mo)</label>
+            <input id="vpsOpsHrs" type="number" step="1" min="0" max="80" value="4" />
+          </div>
+          <div class="field">
+            <label for="engRate">Engineer Time Value ($ / hr) <small>0 = pure bill</small></label>
+            <input id="engRate" type="number" step="10" min="0" value="75" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>12-Month Cloud Bill &amp; Loaded TCO</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Lowest 12-Mo Pure Bill</div>
+            <div class="kpi-val" id="winInfra">$0</div>
+            <div class="kpi-sub" id="winInfraName">Winner (vendor invoice only)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Lowest 12-Mo Loaded TCO</div>
+            <div class="kpi-val" id="winTco">$0</div>
+            <div class="kpi-sub" id="winTcoName">Includes DevOps time cost</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">AWS 12-Month Invoice</div>
+            <div class="kpi-val" id="awsYr">$0</div>
+            <div class="kpi-sub" id="awsMo">$0 / month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Vercel Pro 12-Month Invoice</div>
+            <div class="kpi-val" id="vercelYr">$0</div>
+            <div class="kpi-sub" id="vercelMo">$0 / month</div>
+          </div>
+        </div>
+
+        <h3>12-Month Cumulative Pure Cloud Bill</h3>
+        <div class="chart-box">
+          <svg id="tcoChart" viewBox="0 0 480 185" style="width:100%;height:auto;display:block;" aria-label="12-month cloud cost comparison chart"></svg>
+        </div>
+
+        <h3 style="margin-top:18px;">Monthly Pure Invoice Comparison</h3>
+        <div class="bar-list" id="moBars"></div>
+
+        <h3 style="margin-top:18px;">Platform Cost Breakdown (Monthly &amp; 12-Month TCO)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th class="num">Compute</th>
+                <th class="num">Egress</th>
+                <th class="num">DB+Stor</th>
+                <th class="num">Seats</th>
+                <th class="num">12-Mo Bill</th>
+                <th class="num">12-Mo Loaded</th>
+              </tr>
+            </thead>
+            <tbody id="stackRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Egress Reality Check:</strong> At <strong id="egressEcho">2,500 GB/mo</strong>, outbound bandwidth accounts for <strong id="egressPctAws">0%</strong> of your AWS invoice and <strong id="egressPctVercel">0%</strong> of your Vercel bill versus virtually 0% on Hetzner's 20 TB bundled allowance.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>AWS vs Vercel vs Hetzner/VPS: Where Cloud Money Goes in 2026</h2>
+      <p>Choosing a hosting stack is a trade-off between raw unit infrastructure costs and developer velocity. A cheap VPS saves thousands in bandwidth fees, while a managed PaaS saves engineering hours on CI/CD, preview deployments, and database failover.</p>
+      <ul>
+        <li><strong>AWS (ECS/Fargate + RDS + S3):</strong> Strong enterprise compliance and ecosystem depth, but NAT Gateways, Application Load Balancers, and $0.09/GB outbound egress rapidly inflate bills once traffic crosses 1 TB/month.</li>
+        <li><strong>Vercel Pro (Serverless/Fluid + Managed Postgres):</strong> Zero-config preview branches and global edge routing at $20/seat/month. Great for small teams under 1 TB included Fast Data Transfer, but $0.15/GB egress overages and seat fees compound as teams and traffic scale.</li>
+        <li><strong>Hetzner / Bare-Metal VPS (Coolify / Docker + Postgres):</strong> Dramatic 60%&ndash;85% raw invoice savings thanks to fixed-rate dedicated vCPU pricing and 20 TB included traffic per node. Factor in realistic monthly Ops hours (backups, OS updates, monitoring) so you compare true loaded TCO rather than raw server bills alone.</li>
+        <li><strong>Cloudflare Edge Hybrid (Workers + R2 + Managed DB):</strong> Zero egress fees on R2 object storage and low per-request Worker execution make it a standout middle ground for API-heavy and media-heavy SaaS apps.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why is bandwidth egress the biggest surprise cost on AWS and Vercel?</h3>
+        <p>Cloud egress is billed per gigabyte ($0.09/GB typical on AWS, $0.15/GB overage on Vercel Pro). A viral launch or uncached API returning 5 TB/month can add $450&ndash;$600/month in bandwidth alone—while Hetzner includes 20 TB per node.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does Vercel Pro beat a self-managed Hetzner VPS on Total Cost of Ownership?</h3>
+        <p>Set Engineer Time Value above $0 to see the inflection point: if maintaining a VPS takes 4&ndash;8 hours/month of senior engineering time, managed platforms frequently cost less in total economic terms until raw cloud bills exceed ~$500&ndash;$800/month.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How can SaaS teams keep AWS or Vercel costs under control at scale?</h3>
+        <p>Serve images, PDFs, and downloads from zero-egress storage (Cloudflare R2 or Backblaze B2 + CDN), cache API responses at the edge, and isolate compute-heavy background queues onto dedicated VPS workers.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Planning comparison using representative 2026 list rates (AWS Fargate/RDS/CloudFront, Vercel Pro $20/seat + 1 TB transfer, Hetzner Cloud nodes with 20 TB transfer, Cloudflare Workers/R2 + managed Postgres). Always verify regional pricing and committed-use discounts.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 12 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache savings</small></a>
+        <a class="cross-link" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link current" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link" href="kdp-royalty-acos-calculator.html">Amazon KDP &amp; ACoS<small>Royalties, KENP &amp; max CPC</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      mvp:    { egressGb: 300,   computeHrs: 350,  dbGb: 20,  storageGb: 100,  seats: 2,  awsEgress: 0.09, vpsOpsHrs: 3, engRate: 75 },
+      growth: { egressGb: 2500,  computeHrs: 1800, dbGb: 100, storageGb: 500,  seats: 5,  awsEgress: 0.09, vpsOpsHrs: 4, engRate: 75 },
+      media:  { egressGb: 12000, computeHrs: 3600, dbGb: 250, storageGb: 2000, seats: 8,  awsEgress: 0.09, vpsOpsHrs: 6, engRate: 85 },
+      scale:  { egressGb: 6000,  computeHrs: 5000, dbGb: 500, storageGb: 1000, seats: 12, awsEgress: 0.08, vpsOpsHrs: 8, engRate: 95 }
+    };
+
+    const IDS = ['egressGb', 'computeHrs', 'dbGb', 'storageGb', 'seats', 'awsEgress', 'vpsOpsHrs', 'engRate'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    function drawChart(stacks) {
+      const svg = $('tcoChart');
+      const W = 480, H = 185, padL = 58, padR = 92, padT = 18, padB = 26;
+      const maxYr = Math.max(1200, ...stacks.map((s) => s.yrBill));
+      const xOf = (m) => padL + ((m - 1) / 11) * (W - padL - padR);
+      const yOf = (v) => padT + ((maxYr - v) / maxYr) * (H - padT - padB);
+
+      const colors = { aws: '#d97706', vercel: '#2563eb', cf: '#7c3aed', hetzner: '#059669' };
+      const lines = stacks.map((s) => {
+        const pts = [];
+        for (let m = 1; m <= 12; m++) {
+          pts.push(`${m === 1 ? 'M' : 'L'}${xOf(m).toFixed(1)},${yOf(s.moBill * m).toFixed(1)}`);
+        }
+        const ly = yOf(s.yrBill);
+        return `<path d="${pts.join(' ')}" fill="none" stroke="${colors[s.id]}" stroke-width="2.4" stroke-linecap="round" />` +
+               `<circle cx="${xOf(12).toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="${colors[s.id]}" />` +
+               `<text x="${(xOf(12) + 7).toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" font-size="10" font-weight="700" fill="${colors[s.id]}">${s.short} ${fmtUsd(s.yrBill)}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="${padL}" y1="${yOf(maxYr / 2).toFixed(1)}" x2="${W - padR}" y2="${yOf(maxYr / 2).toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />
+        ${lines}
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#64748b">${fmtUsd(maxYr)}</text>
+        <text x="${padL - 6}" y="${yOf(maxYr / 2) + 4}" text-anchor="end" font-size="10" fill="#64748b">${fmtUsd(maxYr / 2)}</text>
+        <text x="${padL - 6}" y="${H - padB + 4}" text-anchor="end" font-size="10" fill="#64748b">$0</text>
+        <text x="${padL}" y="${H - 8}" font-size="10" fill="#64748b">Mo 1</text>
+        <text x="${xOf(6).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">Mo 6</text>
+        <text x="${xOf(12).toFixed(1)}" y="${H - 8}" text-anchor="end" font-size="10" fill="#64748b">Mo 12</text>
+      `;
+    }
+
+    function calc() {
+      const egress = Math.max(0, Number($('egressGb').value) || 0);
+      const computeHrs = Math.max(0, Number($('computeHrs').value) || 0);
+      const dbGb = Math.max(0, Number($('dbGb').value) || 0);
+      const storageGb = Math.max(0, Number($('storageGb').value) || 0);
+      const seats = Math.max(1, Number($('seats').value) || 1);
+      const awsEgRate = Math.max(0, Number($('awsEgress').value) || 0);
+      const vpsOpsHrs = Math.max(0, Number($('vpsOpsHrs').value) || 0);
+      const engRate = Math.max(0, Number($('engRate').value) || 0);
+
+      // 1) AWS (Fargate/ECS + ALB + RDS + S3)
+      const awsComp = 28 + computeHrs * 0.055;
+      const awsEg = Math.max(0, egress - 100) * awsEgRate;
+      const awsDbStor = (28 + dbGb * 0.28) + storageGb * 0.025;
+      const awsSeats = 0;
+      const awsMo = awsComp + awsEg + awsDbStor + awsSeats;
+      const awsOpsMo = (vpsOpsHrs * 0.4) * engRate; // AWS still requires ~40% of VPS IaC/IAM upkeep
+
+      // 2) Vercel Pro (Seats + Fluid Compute + Fast Data Transfer + Managed Postgres)
+      const verSeats = seats * 20;
+      const verComp = Math.max(0, computeHrs - 100) * 0.11;
+      const verEg = Math.max(0, egress - 1000) * 0.15;
+      const verDbStor = (19 + dbGb * 0.35) + storageGb * 0.023;
+      const verMo = verSeats + verComp + verEg + verDbStor;
+      const verOpsMo = (vpsOpsHrs * 0.15) * engRate;
+
+      // 3) Hetzner / VPS (Dedicated vCPU nodes + 20 TB bundled traffic per node + DB node)
+      const nodes = Math.max(1, Math.ceil(computeHrs / 1440));
+      const hetzComp = nodes * 24;
+      const hetzEg = Math.max(0, egress - nodes * 20000) * 0.0012;
+      const hetzDbStor = (16 + dbGb * 0.08) + storageGb * 0.05;
+      const hetzSeats = 0;
+      const hetzMo = hetzComp + hetzEg + hetzDbStor + hetzSeats;
+      const hetzOpsMo = vpsOpsHrs * engRate;
+
+      // 4) Cloudflare Edge Hybrid (Workers Paid + R2 zero-egress + Managed DB)
+      const cfComp = 5 + computeHrs * 0.028;
+      const cfEg = 0; // Zero R2/Workers egress
+      const cfDbStor = (22 + dbGb * 0.26) + storageGb * 0.015;
+      const cfSeats = 0;
+      const cfMo = cfComp + cfEg + cfDbStor + cfSeats;
+      const cfOpsMo = (vpsOpsHrs * 0.25) * engRate;
+
+      const stacks = [
+        { id: 'aws',     short: 'AWS',     name: 'AWS (ECS + RDS + S3)', comp: awsComp,  eg: awsEg,  db: awsDbStor,  seats: awsSeats,  moBill: awsMo,  yrBill: awsMo * 12,  yrTco: (awsMo + awsOpsMo) * 12 },
+        { id: 'vercel',  short: 'Vercel',  name: 'Vercel Pro + Managed DB', comp: verComp,  eg: verEg,  db: verDbStor,  seats: verSeats,  moBill: verMo,  yrBill: verMo * 12,  yrTco: (verMo + verOpsMo) * 12 },
+        { id: 'cf',      short: 'CF Edge', name: 'Cloudflare Workers + R2', comp: cfComp,   eg: cfEg,   db: cfDbStor,   seats: cfSeats,   moBill: cfMo,   yrBill: cfMo * 12,   yrTco: (cfMo + cfOpsMo) * 12 },
+        { id: 'hetzner', short: 'Hetzner', name: 'Hetzner VPS (' + nodes + 'x node)', comp: hetzComp, eg: hetzEg, db: hetzDbStor, seats: hetzSeats, moBill: hetzMo, yrBill: hetzMo * 12, yrTco: (hetzMo + hetzOpsMo) * 12 }
+      ];
+
+      const bestInfra = [...stacks].sort((a, b) => a.yrBill - b.yrBill)[0];
+      const bestTco = [...stacks].sort((a, b) => a.yrTco - b.yrTco)[0];
+
+      $('winInfra').textContent = fmtUsd(bestInfra.yrBill);
+      $('winInfraName').textContent = bestInfra.short + ' (' + fmtUsd(bestInfra.moBill) + '/mo invoice)';
+      $('winTco').textContent = fmtUsd(bestTco.yrTco);
+      $('winTcoName').textContent = bestTco.short + ' (incl. ' + fmtUsd(bestTco.yrTco - bestTco.yrBill) + '/yr ops)';
+      $('awsYr').textContent = fmtUsd(awsMo * 12);
+      $('awsMo').textContent = fmtUsd(awsMo) + ' / mo (saves ' + fmtUsd(Math.max(0, (awsMo - hetzMo) * 12)) + '/yr on VPS)';
+      $('vercelYr').textContent = fmtUsd(verMo * 12);
+      $('vercelMo').textContent = fmtUsd(verMo) + ' / mo (' + fmtUsd(verSeats) + '/mo in seats)';
+
+      $('egressEcho').textContent = Math.round(egress).toLocaleString('en-US') + ' GB/mo';
+      $('egressPctAws').textContent = awsMo > 0 ? ((awsEg / awsMo) * 100).toFixed(0) + '%' : '0%';
+      $('egressPctVercel').textContent = verMo > 0 ? ((verEg / verMo) * 100).toFixed(0) + '%' : '0%';
+
+      const maxMo = Math.max(1, ...stacks.map((s) => s.moBill));
+      $('moBars').innerHTML = stacks.map((s) => {
+        const w = Math.max(2, (s.moBill / maxMo) * 100);
+        const cls = s.id === bestInfra.id ? '' : (s.id === 'aws' ? ' warn' : ' alt');
+        return `<div class="bar-row"><span>${s.short}</span><div class="bar-track"><div class="bar-fill${cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUsd(s.moBill)}/mo</strong></div>`;
+      }).join('');
+
+      $('stackRows').innerHTML = stacks.map((s) => {
+        const isBest = s.id === bestTco.id;
+        const trCls = isBest ? ' class="row-best"' : '';
+        const tag = isBest ? ' <span class="tag win">Best TCO</span>' : (s.id === bestInfra.id ? ' <span class="tag">Lowest Bill</span>' : '');
+        return `<tr${trCls}><td>${s.name}${tag}</td><td class="num">${fmtUsd(s.comp)}</td><td class="num">${fmtUsd(s.eg)}</td><td class="num">${fmtUsd(s.db)}</td><td class="num">${fmtUsd(s.seats)}</td><td class="num">${fmtUsd(s.yrBill)}</td><td class="num">${fmtUsd(s.yrTco)}</td></tr>`;
+      }).join('');
+
+      drawChart(stacks);
+      return { egress, computeHrs, dbGb, seats, stacks, bestInfra, bestTco };
+    }
+
+    IDS.forEach((id) => {
+      $(id).addEventListener('input', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const parts = d.stacks.map((s) => `${s.short} ${fmtUsd(s.yrBill)}/yr bill (${fmtUsd(s.yrTco)}/yr loaded)`).join(' | ');
+      const txt = `Cloud Hosting 12-Mo TCO (2026) — ${d.egress}GB egress, ${d.computeHrs} vCPU-hrs, ${d.dbGb}GB DB, ${d.seats} seats: ${parts}. Best TCO: ${d.bestTco.short}.`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const lines = ['Stack,ComputeMoUSD,EgressMoUSD,DBAndStorageMoUSD,SeatsMoUSD,MonthlyBillUSD,AnnualBillUSD,AnnualLoadedTCO_USD'];
+      d.stacks.forEach((s) => {
+        lines.push(`"${s.name}",${s.comp.toFixed(2)},${s.eg.toFixed(2)},${s.db.toFixed(2)},${s.seats.toFixed(2)},${s.moBill.toFixed(2)},${s.yrBill.toFixed(2)},${s.yrTco.toFixed(2)}`);
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'cloud-hosting-tco-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('egressGb')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>

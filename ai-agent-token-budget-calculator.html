@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Agent Workflow &amp; Token Budget Calculator (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Model 2026 multi-step AI agent token budgets: runs per day, tool calls per run, compounding context growth, prompt-cache hit rates, flagship vs fast model tiers, and cost per resolved task." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-agent-token-budget-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Agent Workflow & Token Budget Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-agent-token-budget-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Calculate multi-step AI agent API spend with compounding tool-call context, prompt-caching hit rates, retry overhead, model tier comparisons, and exact cost per resolved task."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do multi-step AI agents consume far more input tokens than single-turn chat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every tool call or reasoning loop re-sends the full system prompt, prior tool schemas, and accumulated conversation history. Over 10 to 15 steps, input tokens grow quadratically unless context compaction or prompt caching is enabled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can prompt caching reduce AI agent API costs in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because agent loops repeat the same system instructions and growing conversation prefix across steps, a 65% to 85% prompt-cache hit rate at a 75% to 90% cache read discount typically cuts total agent spend by 45% to 70%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is hybrid model routing for AI agent workflows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hybrid routing uses a flagship reasoning model for planning, complex synthesis, or final verification (typically 20% of steps) while delegating repetitive tool parsing, extraction, and formatting (80% of steps) to a fast low-cost tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate cost per resolved task for an AI agent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the per-run token cost by (1 + retry and failure overhead %) so aborted loops, tool timeouts, and human-escalated retries are amortized into every successfully completed task."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html" class="active">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="kdp-royalty-acos-calculator.html">KDP ACoS</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">AI Engineering · Agentic Token Economics</span>
+      <h1>AI Agent Workflow &amp; Token Budget Calculator (2026)</h1>
+      <p class="lead">Model true multi-step agent costs including compounding tool-call context, prompt-cache hit rates, retry overhead, and flagship vs fast model routing—down to the exact cost per resolved task.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Agent Loop &amp; Model Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Agent workflow presets">
+          <button class="pill-btn" type="button" data-preset="support">Support Triage</button>
+          <button class="pill-btn active" type="button" data-preset="coding">Coding Agent</button>
+          <button class="pill-btn" type="button" data-preset="sales">Sales Research</button>
+          <button class="pill-btn" type="button" data-preset="ops">Ops Swarm</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="runsDay">Resolved Runs / Day</label>
+            <input id="runsDay" type="number" step="10" min="1" value="80" />
+          </div>
+          <div class="field">
+            <label for="daysMo">Active Days / Month</label>
+            <input id="daysMo" type="number" step="1" min="1" max="31" value="30" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="stepsPerRun">Tool Calls / Steps per Run</label>
+            <input id="stepsPerRun" type="number" step="1" min="1" max="100" value="14" />
+          </div>
+          <div class="field">
+            <label for="retryPct">Retry / Failure Overhead (%)</label>
+            <input id="retryPct" type="number" step="1" min="0" max="200" value="15" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="baseInputTok">Initial Prompt + Tool Schemas (tok)</label>
+            <input id="baseInputTok" type="number" step="500" min="100" value="8000" />
+          </div>
+          <div class="field">
+            <label for="growthTok">Context Growth / Tool Step (tok)</label>
+            <input id="growthTok" type="number" step="250" min="0" value="2500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="outputTok">Output Tokens / Step</label>
+            <input id="outputTok" type="number" step="50" min="10" value="900" />
+          </div>
+          <div class="field">
+            <label for="modelTier">Primary Model Tier</label>
+            <select id="modelTier">
+              <option value="flagship">Flagship Reasoning ($5 / $25)</option>
+              <option value="workhorse" selected>Frontier Workhorse ($3 / $15)</option>
+              <option value="fast">Fast Balanced ($1.25 / $5)</option>
+              <option value="mini">Ultra-Fast Mini ($0.25 / $1.50)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="inRate">Input Rate ($ / 1M tok) <small>editable</small></label>
+            <input id="inRate" type="number" step="0.05" min="0.01" value="3.00" />
+          </div>
+          <div class="field">
+            <label for="outRate">Output Rate ($ / 1M tok) <small>editable</small></label>
+            <input id="outRate" type="number" step="0.10" min="0.01" value="15.00" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="cacheHitPct">Prompt-Cache Hit Rate (%)</label>
+            <input id="cacheHitPct" type="number" step="5" min="0" max="98" value="75" />
+          </div>
+          <div class="field">
+            <label for="cacheDiscPct">Cache Read Discount (%)</label>
+            <input id="cacheDiscPct" type="number" step="5" min="0" max="95" value="90" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Agent Token Budget &amp; Unit Cost</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Agent Spend</div>
+            <div class="kpi-val" id="moCost">$0</div>
+            <div class="kpi-sub" id="yrCost">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Cost / Resolved Task</div>
+            <div class="kpi-val" id="costPerTask">$0.000</div>
+            <div class="kpi-sub" id="tokPerRun">0K total tok / run</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Prompt-Cache Savings</div>
+            <div class="kpi-val" id="cacheSave">$0/mo</div>
+            <div class="kpi-sub" id="cachePct">0% cut vs uncached</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Hybrid 20/80 Routing</div>
+            <div class="kpi-val" id="hybridCost">$0/mo</div>
+            <div class="kpi-sub" id="hybridSub">20% Flagship + 80% Fast</div>
+          </div>
+        </div>
+
+        <h3>Monthly Spend Across Model Tiers</h3>
+        <div class="bar-list" id="tierBars"></div>
+
+        <h3 style="margin-top:20px;">2026 Model Tier Comparison (Same Workflow &amp; Cache)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Model Tier</th>
+                <th class="num">In / Out ($/1M)</th>
+                <th class="num">Cost / Task</th>
+                <th class="num">Monthly</th>
+                <th class="num">Annual</th>
+              </tr>
+            </thead>
+            <tbody id="tierRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Compounding Context Insight:</strong> Across <span id="stepEcho">14</span> steps, your agent processes <strong id="inOutRatio">0x</strong> more input tokens than output tokens—making prompt caching and context pruning the highest-leverage cost controls.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How Multi-Step AI Agent Token Math Works in 2026</h2>
+      <p>Single-prompt LLM estimators routinely underpredict production agent bills by 5&times; to 15&times;. In an agentic tool-use loop, every turn re-sends the system prompt, JSON tool definitions, and every prior tool result back into the model context window.</p>
+      <ul>
+        <li><strong>Quadratic Context Accumulation:</strong> For a workflow with <em>S</em> steps, initial context <em>B</em>, and average tool-output growth <em>G</em> per step, cumulative input tokens per run equal <code>S &times; B + (S &times; (S - 1) / 2) &times; G</code>. Doubling step count from 8 to 16 nearly quadruples accumulated history tokens.</li>
+        <li><strong>Prompt Caching as a Multiplier:</strong> Because the prefix of step <em>k</em> matches step <em>k-1</em>, well-structured agents achieve 65%&ndash;85% cache hit rates. With 75%&ndash;90% cache read discounts across major 2026 providers, caching often saves more money than switching prompts alone.</li>
+        <li><strong>Hybrid Model Routing (20/80 Split):</strong> Most enterprise engineering teams route architecture planning, ambiguity resolution, and final review to a Flagship tier (~20% of steps) while executing web scraping cleanup, schema extraction, and unit-test retries on a Fast or Mini tier (~80% of steps).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why do multi-step AI agents consume far more input tokens than single-turn chat?</h3>
+        <p>Every tool call re-transmits the full system instructions, tool schemas, and growing scratchpad history. Without periodic summarization or context compaction, step 14 sends dozens of kilobytes of prior tool responses just to generate a short JSON action.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much can prompt caching reduce AI agent API costs in 2026?</h3>
+        <p>With stable system prompts placed at the front of the message array, production agents commonly see 65%&ndash;85% cache hits, trimming total monthly API bills by 45%&ndash;70% depending on the input-to-output ratio.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is hybrid model routing for AI agent workflows?</h3>
+        <p>Hybrid routing pairs a high-intelligence flagship model for planning and complex judgment (20% of volume) with a fast model for deterministic tool execution and formatting (80% of volume), capturing most flagship accuracy at a fraction of the cost.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you calculate cost per resolved task for an AI agent?</h3>
+        <p>Amortize failed runs, rate-limit retries, and loop guardrails into resolved tasks: <code>Cost per Resolved Task = Base Run Cost &times; (1 + Retry Overhead %)</code>. Compare this unit cost directly against human handling time or customer LTV.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Reference model tier rates are illustrative 2026 industry benchmarks. Override the Input and Output $/1M token fields with your exact vendor contract or provider rate card.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 12 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link current" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache savings</small></a>
+        <a class="cross-link" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link" href="kdp-royalty-acos-calculator.html">Amazon KDP &amp; ACoS<small>Royalties, KENP &amp; max CPC</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TIERS = [
+      { id: 'flagship',  name: 'Flagship Reasoning', inRate: 5.00, outRate: 25.00 },
+      { id: 'workhorse', name: 'Frontier Workhorse', inRate: 3.00, outRate: 15.00 },
+      { id: 'fast',      name: 'Fast Balanced',      inRate: 1.25, outRate: 5.00  },
+      { id: 'mini',      name: 'Ultra-Fast Mini',    inRate: 0.25, outRate: 1.50  }
+    ];
+
+    const PRESETS = {
+      support: { runsDay: 250,  daysMo: 30, stepsPerRun: 5,  retryPct: 12, baseInputTok: 2400, growthTok: 1200, outputTok: 450, modelTier: 'fast',      inRate: 1.25, outRate: 5.00,  cacheHitPct: 65, cacheDiscPct: 90 },
+      coding:  { runsDay: 80,   daysMo: 30, stepsPerRun: 14, retryPct: 15, baseInputTok: 8000, growthTok: 2500, outputTok: 900, modelTier: 'workhorse', inRate: 3.00, outRate: 15.00, cacheHitPct: 75, cacheDiscPct: 90 },
+      sales:   { runsDay: 600,  daysMo: 22, stepsPerRun: 4,  retryPct: 8,  baseInputTok: 1800, growthTok: 900,  outputTok: 600, modelTier: 'fast',      inRate: 1.25, outRate: 5.00,  cacheHitPct: 50, cacheDiscPct: 90 },
+      ops:     { runsDay: 1500, daysMo: 30, stepsPerRun: 8,  retryPct: 10, baseInputTok: 3500, growthTok: 1500, outputTok: 500, modelTier: 'mini',      inRate: 0.25, outRate: 1.50,  cacheHitPct: 70, cacheDiscPct: 90 }
+    };
+
+    const IDS = ['runsDay', 'daysMo', 'stepsPerRun', 'retryPct', 'baseInputTok', 'growthTok', 'outputTok', 'modelTier', 'inRate', 'outRate', 'cacheHitPct', 'cacheDiscPct'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtCents = (n) => n < 0.01 ? '$' + n.toFixed(4) : '$' + n.toFixed(3);
+
+    function runCost(inTokRun, outTokRun, inR, outR, cacheHit, cacheDisc, retryMult) {
+      const uncachedIn = inTokRun * (1 - cacheHit);
+      const cachedIn = inTokRun * cacheHit;
+      const inCost = ((uncachedIn * inR) + (cachedIn * inR * (1 - cacheDisc))) / 1e6;
+      const outCost = (outTokRun * outR) / 1e6;
+      return (inCost + outCost) * retryMult;
+    }
+
+    function calc() {
+      const runsDay = Math.max(1, Number($('runsDay').value) || 1);
+      const daysMo = Math.min(31, Math.max(1, Number($('daysMo').value) || 1));
+      const steps = Math.min(200, Math.max(1, Number($('stepsPerRun').value) || 1));
+      const retryMult = 1 + Math.max(0, Number($('retryPct').value) || 0) / 100;
+      const baseIn = Math.max(0, Number($('baseInputTok').value) || 0);
+      const growth = Math.max(0, Number($('growthTok').value) || 0);
+      const outStep = Math.max(0, Number($('outputTok').value) || 0);
+      const selTier = $('modelTier').value;
+      const inR = Math.max(0.001, Number($('inRate').value) || 0.01);
+      const outR = Math.max(0.001, Number($('outRate').value) || 0.01);
+      const cacheHit = Math.min(0.99, Math.max(0, (Number($('cacheHitPct').value) || 0) / 100));
+      const cacheDisc = Math.min(0.99, Math.max(0, (Number($('cacheDiscPct').value) || 0) / 100));
+
+      const resolvedMo = runsDay * daysMo;
+      const inTokRun = steps * baseIn + (steps * (steps - 1) / 2) * growth;
+      const outTokRun = steps * outStep;
+      const totalTokRun = inTokRun + outTokRun;
+
+      const taskCost = runCost(inTokRun, outTokRun, inR, outR, cacheHit, cacheDisc, retryMult);
+      const taskNoCache = runCost(inTokRun, outTokRun, inR, outR, 0, 0, retryMult);
+      const moCost = taskCost * resolvedMo;
+      const moNoCache = taskNoCache * resolvedMo;
+      const moCacheSave = Math.max(0, moNoCache - moCost);
+      const cacheSavePct = moNoCache > 0 ? (moCacheSave / moNoCache) * 100 : 0;
+
+      const flagT = TIERS[0];
+      const fastT = TIERS[2];
+      const hybridIn = flagT.inRate * 0.2 + fastT.inRate * 0.8;
+      const hybridOut = flagT.outRate * 0.2 + fastT.outRate * 0.8;
+      const hybridTask = runCost(inTokRun, outTokRun, hybridIn, hybridOut, cacheHit, cacheDisc, retryMult);
+      const hybridMo = hybridTask * resolvedMo;
+      const flagMo = runCost(inTokRun, outTokRun, flagT.inRate, flagT.outRate, cacheHit, cacheDisc, retryMult) * resolvedMo;
+
+      $('moCost').textContent = fmtUsd(moCost);
+      $('yrCost').textContent = fmtUsd(moCost * 12) + ' / year';
+      $('costPerTask').textContent = fmtCents(taskCost);
+      $('tokPerRun').textContent = Math.round(totalTokRun / 1000).toLocaleString('en-US') + 'K tok / run (' + resolvedMo.toLocaleString('en-US') + ' tasks/mo)';
+      $('cacheSave').textContent = fmtUsd(moCacheSave) + '/mo';
+      $('cachePct').textContent = cacheSavePct.toFixed(1) + '% saved vs uncached (' + fmtUsd(moNoCache) + '/mo)';
+      $('hybridCost').textContent = fmtUsd(hybridMo) + '/mo';
+      $('hybridSub').textContent = 'Saves ' + fmtUsd(Math.max(0, flagMo - hybridMo)) + '/mo vs pure Flagship';
+
+      $('stepEcho').textContent = String(steps);
+      const ratio = outTokRun > 0 ? (inTokRun / outTokRun) : 0;
+      $('inOutRatio').textContent = ratio.toFixed(1) + 'x';
+
+      const rowsData = TIERS.map((t) => {
+        const useIn = t.id === selTier ? inR : t.inRate;
+        const useOut = t.id === selTier ? outR : t.outRate;
+        const cTask = runCost(inTokRun, outTokRun, useIn, useOut, cacheHit, cacheDisc, retryMult);
+        return { ...t, useIn, useOut, cTask, mo: cTask * resolvedMo, yr: cTask * resolvedMo * 12 };
+      });
+      rowsData.push({ id: 'hybrid', name: 'Hybrid 20% Flagship / 80% Fast', useIn: hybridIn, useOut: hybridOut, cTask: hybridTask, mo: hybridMo, yr: hybridMo * 12 });
+
+      const maxMo = Math.max(1, ...rowsData.map((r) => r.mo));
+      $('tierBars').innerHTML = rowsData.map((r) => {
+        const w = Math.max(2, (r.mo / maxMo) * 100);
+        const cls = r.id === selTier ? '' : (r.id === 'hybrid' ? ' alt' : (r.id === 'flagship' ? ' warn' : ' alt'));
+        return `<div class="bar-row"><span>${r.name.replace(' / 80% Fast', '')}</span><div class="bar-track"><div class="bar-fill${cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUsd(r.mo)}</strong></div>`;
+      }).join('');
+
+      $('tierRows').innerHTML = rowsData.map((r) => {
+        const isSel = r.id === selTier;
+        const trCls = isSel ? ' class="row-best"' : '';
+        const tag = isSel ? ' <span class="tag win">Selected</span>' : (r.id === 'hybrid' ? ' <span class="tag">Recommended</span>' : '');
+        return `<tr${trCls}><td>${r.name}${tag}</td><td class="num">$${r.useIn.toFixed(2)} / $${r.useOut.toFixed(2)}</td><td class="num">${fmtCents(r.cTask)}</td><td class="num">${fmtUsd(r.mo)}</td><td class="num">${fmtUsd(r.yr)}</td></tr>`;
+      }).join('');
+
+      return { resolvedMo, steps, inTokRun, outTokRun, taskCost, moCost, moCacheSave, hybridMo, rowsData };
+    }
+
+    $('modelTier').addEventListener('change', () => {
+      const t = TIERS.find((x) => x.id === $('modelTier').value);
+      if (t) {
+        $('inRate').value = t.inRate.toFixed(2);
+        $('outRate').value = t.outRate.toFixed(2);
+      }
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+      calc();
+    });
+
+    IDS.filter((id) => id !== 'modelTier').forEach((id) => {
+      $(id).addEventListener('input', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const txt = `AI Agent Token Budget (2026) — ${d.resolvedMo.toLocaleString('en-US')} tasks/mo, ${d.steps} steps/run (${Math.round((d.inTokRun + d.outTokRun) / 1000)}K tok/run): Primary Spend ${fmtUsd(d.moCost)}/mo (${fmtUsd(d.moCost * 12)}/yr), Cost/Task ${fmtCents(d.taskCost)}, Prompt-Cache Savings ${fmtUsd(d.moCacheSave)}/mo, Hybrid 20/80 Routing ${fmtUsd(d.hybridMo)}/mo.`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const lines = ['Model_Tier,InputRateUSD_1M,OutputRateUSD_1M,CostPerTaskUSD,MonthlyUSD,AnnualUSD'];
+      d.rowsData.forEach((r) => {
+        lines.push(`"${r.name}",${r.useIn.toFixed(2)},${r.useOut.toFixed(2)},${r.cTask.toFixed(4)},${r.mo.toFixed(2)},${r.yr.toFixed(2)}`);
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'ai-agent-token-budget-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('runsDay')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>

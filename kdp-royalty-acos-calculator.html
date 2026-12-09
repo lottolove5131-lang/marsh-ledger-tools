@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amazon KDP Royalty, Kindle Unlimited KENP &amp; Ad Break-Even ACoS Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate Amazon KDP eBook 70% vs 35% royalties with delivery fees, paperback printing costs, Kindle Unlimited KENP payouts (~$0.0042/page), target profit per sale, Break-Even ACoS, and Max CPC for Amazon Ads." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/kdp-royalty-acos-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Amazon KDP Royalty, Kindle Unlimited KENP & Ad Break-Even ACoS Calculator",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/kdp-royalty-acos-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Compute Amazon KDP eBook (70% vs 35%) royalties, paperback print cost deductions, Kindle Unlimited KENP earnings, monthly income splits, and exact Amazon Ads Break-Even ACoS and Max CPC."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate Break-Even ACoS for Amazon KDP Ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide your net KDP royalty per unit by the book's retail list price, then multiply by 100. For example, a $4.99 eBook earning $3.23 net royalty has a Break-Even ACoS of 64.7%. Spending below that percentage on Amazon Ads yields direct profit on each ad-driven sale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the 35% KDP eBook royalty better than the 70% royalty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 70% option only applies to eBooks priced between $2.99 and $9.99 and deducts a $0.15 per MB delivery fee. Books priced below $2.99 or above $9.99—or heavily illustrated books with huge file sizes where delivery fees exceed 35% of list price—earn more on the 35% royalty plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Kindle Unlimited pay per KENP page read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The KDP Select Global Fund payout fluctuates monthly, historically averaging between $0.0040 and $0.0045 per KENP page read in the US marketplace. At $0.0042 per page, a 360-page book read to completion earns approximately $1.51."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert Break-Even ACoS into a safe Max CPC bid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply your net royalty (minus target profit per sale) by your Amazon Ads conversion rate. If your paperback nets $4.15, you want $1.20 profit, and your ads convert at 10%, your target Max CPC is ($4.15 - $1.20) x 0.10 = $0.30 per click."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="saas-unit-economics-calculator.html">SaaS LTV:CAC</a>
+        <a href="kdp-royalty-acos-calculator.html" class="active">KDP ACoS</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Self-Publishing · Amazon KDP &amp; PPC Economics</span>
+      <h1>Amazon KDP Royalty, Kindle Unlimited KENP &amp; Ad Break-Even ACoS Calculator</h1>
+      <p class="lead">Model exact eBook (70% vs 35% + delivery fee), paperback printing costs, Kindle Unlimited KENP page-read payouts, and profitable Amazon Ads Break-Even ACoS &amp; Max CPC bids.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Book Pricing, Print &amp; Ad Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Publishing book presets">
+          <button class="pill-btn active" type="button" data-preset="fiction">Fiction + KU ($4.99)</button>
+          <button class="pill-btn" type="button" data-preset="nonfic">Non-Fiction ($19.99 PB)</button>
+          <button class="pill-btn" type="button" data-preset="funnel">$0.99 Series Funnel</button>
+          <button class="pill-btn" type="button" data-preset="color">Color Workbook</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ebookPrice">eBook List Price ($)</label>
+            <input id="ebookPrice" type="number" step="0.50" min="0.99" value="4.99" />
+          </div>
+          <div class="field">
+            <label for="fileMb">eBook File Size (MB) <small>$0.15/MB on 70%</small></label>
+            <input id="fileMb" type="number" step="0.5" min="0.1" value="2.5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="pbPrice">Paperback List Price ($)</label>
+            <input id="pbPrice" type="number" step="0.50" min="4.99" value="14.99" />
+          </div>
+          <div class="field">
+            <label for="pbPages">Paperback Page Count</label>
+            <input id="pbPages" type="number" step="10" min="24" max="828" value="320" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="pbInk">Paperback Interior Type</label>
+            <select id="pbInk">
+              <option value="bw" selected>Black &amp; White ($1.00 + $0.012/pg)</option>
+              <option value="std_color">Standard Color ($1.00 + $0.0255/pg)</option>
+              <option value="prem_color">Premium Color ($1.00 + $0.065/pg)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kenpPages">Book Length (KENP Pages)</label>
+            <input id="kenpPages" type="number" step="20" min="0" value="360" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="kenpRate">KENP Payout ($ / page) <small>editable</small></label>
+            <input id="kenpRate" type="number" step="0.0001" min="0.001" value="0.0042" />
+          </div>
+          <div class="field">
+            <label for="targetProfit">Target Net Profit / Ad Sale ($)</label>
+            <input id="targetProfit" type="number" step="0.25" min="0" value="1.20" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="adCvr">Amazon Ads Conversion Rate (%)</label>
+            <input id="adCvr" type="number" step="1" min="1" max="50" value="10" />
+          </div>
+          <div class="field">
+            <label for="moEbookSales">Monthly eBook Units</label>
+            <input id="moEbookSales" type="number" step="25" min="0" value="300" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="moPbSales">Monthly Paperback Units</label>
+            <input id="moPbSales" type="number" step="20" min="0" value="120" />
+          </div>
+          <div class="field">
+            <label for="moKenpReads">Monthly KENP Pages Read</label>
+            <input id="moKenpReads" type="number" step="10000" min="0" value="180000" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>KDP Royalties &amp; Amazon Ads Guardrails</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Total Monthly KDP Royalties</div>
+            <div class="kpi-val" id="moTotal">$0</div>
+            <div class="kpi-sub" id="yrTotal">$0 / year before ad spend</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">eBook Royalty &amp; BE ACoS</div>
+            <div class="kpi-val" id="ebRoy">$0.00</div>
+            <div class="kpi-sub" id="ebAcos">Break-Even ACoS: 0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Paperback Royalty &amp; BE ACoS</div>
+            <div class="kpi-val" id="pbRoy">$0.00</div>
+            <div class="kpi-sub" id="pbPrint">Print cost: $0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Full KU Read (KENP)</div>
+            <div class="kpi-val" id="kuFull">$0.00</div>
+            <div class="kpi-sub" id="kuMo">$0 / mo from KENP reads</div>
+          </div>
+        </div>
+
+        <h3>Monthly Royalty Revenue Mix</h3>
+        <div class="bar-list" id="revBars"></div>
+
+        <h3 style="margin-top:20px;">Format Royalty, Break-Even ACoS &amp; Max CPC Matrix</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Format / Tier</th>
+                <th class="num">Fee / Print</th>
+                <th class="num">Net Royalty</th>
+                <th class="num">BE ACoS</th>
+                <th class="num">Target ACoS</th>
+                <th class="num">BE Max CPC</th>
+                <th class="num">Target CPC</th>
+              </tr>
+            </thead>
+            <tbody id="fmtRows"></tbody>
+          </table>
+        </div>
+
+        <div class="notice" id="tierNotice">
+          <strong>Royalty Tier Note:</strong> eBooks priced between $2.99 and $9.99 qualify for 70% royalty (minus $0.15/MB delivery). Books outside that range automatically default to the 35% tier.
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Mastering KDP Margins, KENP &amp; Amazon Ads ACoS</h2>
+      <p>Profitable self-publishing hinges on knowing your exact unit margin before bidding on Amazon Advertising keywords. Bidding $0.55/click on a $4.99 eBook with a 10% conversion rate loses money on every direct sale unless Kindle Unlimited page reads or series read-through make up the gap.</p>
+      <ul>
+        <li><strong>eBook 70% vs 35% Math:</strong> For $2.99&ndash;$9.99 titles, KDP pays <code>0.70 &times; (List Price - $0.15 &times; File MB)</code>. For heavily illustrated guides or photo books above 15&ndash;25 MB, check the 35% row in the table above—it carries zero delivery fee and can actually pay more per sale.</li>
+        <li><strong>Paperback Print Deduction:</strong> On Amazon.com, standard 60% paperback royalties equal <code>0.60 &times; List Price - Print Cost</code>. Because printing is a flat dollar deduction, raising a paperback from $12.99 to $15.99 boosts net royalty dramatically and opens substantial headroom for Amazon Ads.</li>
+        <li><strong>Break-Even ACoS &amp; Target CPC:</strong> <code>Break-Even ACoS = Net Royalty &divide; List Price</code>. To keep your target profit per sale, lower your campaign ceiling to <code>Target ACoS = (Net Royalty - Target Profit) &divide; List Price</code> and cap keyword bids near <code>(Net Royalty - Target Profit) &times; Conversion Rate</code>.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do you calculate Break-Even ACoS for Amazon KDP Ads?</h3>
+        <p>Divide net royalty by the retail price. If your $14.99 paperback nets $4.15 after print costs, your Break-Even ACoS is <code>$4.15 &divide; $14.99 = 27.7%</code>. Keep ACoS under 27.7% to profit on direct ad orders.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When is the 35% KDP eBook royalty better than the 70% royalty?</h3>
+        <p>Whenever your eBook is priced below $2.99 (such as a $0.99 Book 1 loss-leader), above $9.99 (premium reference guides), or exceeds ~20 MB in file size where $0.15/MB delivery fees swallow the 70% payout.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does Kindle Unlimited pay per KENP page read?</h3>
+        <p>The KDP Select per-page rate shifts each month with the global fund but typically lands near <code>$0.0040&ndash;$0.0045</code>. You can edit the KENP rate box anytime to match the latest monthly KDP dashboard payout.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I convert Break-Even ACoS into a safe Max CPC bid?</h3>
+        <p>Multiply net unit royalty by your ad conversion rate (orders &divide; clicks). Higher-converting product pages (12%&ndash;15% CVR) let you safely outbid competitors on high-intent keywords.</p>
+      </div>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimator using standard Amazon.com US KDP regular-trim printing formulas and illustrative $0.0042 KENP rate. Large-trim paperbacks, hardcovers, Expanded Distribution (40%), and non-US marketplaces carry different print fees and VAT adjustments.</div>
+    </section>
+
+    <section class="cross-section" aria-label="All Marsh Ledger Calculators">
+      <h2>Explore All 12 Marsh Ledger Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache savings</small></a>
+        <a class="cross-link" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link current" href="kdp-royalty-acos-calculator.html">Amazon KDP &amp; ACoS<small>Royalties, KENP &amp; max CPC</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Token &amp; prompt caching math</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100 / A100 / L40S vs API</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wise vs SWIFT<small>Cross-border invoice FX fees</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="saas-unit-economics-calculator.html">SaaS LTV:CAC &amp; Burn<small>Payback &amp; Magic Number</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback weeks &amp; cash curve</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      fiction: { ebookPrice: 4.99, fileMb: 2.5,  pbPrice: 14.99, pbPages: 320, pbInk: 'bw',        kenpPages: 360, kenpRate: 0.0042, targetProfit: 1.20, adCvr: 10, moEbookSales: 300, moPbSales: 120, moKenpReads: 180000 },
+      nonfic:  { ebookPrice: 9.99, fileMb: 5.0,  pbPrice: 19.99, pbPages: 260, pbInk: 'bw',        kenpPages: 220, kenpRate: 0.0042, targetProfit: 3.00, adCvr: 12, moEbookSales: 150, moPbSales: 250, moKenpReads: 40000  },
+      funnel:  { ebookPrice: 0.99, fileMb: 1.5,  pbPrice: 12.99, pbPages: 240, pbInk: 'bw',        kenpPages: 280, kenpRate: 0.0042, targetProfit: 0.00, adCvr: 14, moEbookSales: 500, moPbSales: 80,  moKenpReads: 350000 },
+      color:   { ebookPrice: 6.99, fileMb: 18.0, pbPrice: 16.99, pbPages: 110, pbInk: 'std_color', kenpPages: 120, kenpRate: 0.0042, targetProfit: 2.50, adCvr: 9,  moEbookSales: 80,  moPbSales: 300, moKenpReads: 15000  }
+    };
+
+    const IDS = ['ebookPrice', 'fileMb', 'pbPrice', 'pbPages', 'pbInk', 'kenpPages', 'kenpRate', 'targetProfit', 'adCvr', 'moEbookSales', 'moPbSales', 'moKenpReads'];
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const fmt2 = (n) => '$' + n.toFixed(2);
+
+    function pbPrintCost(pages, ink) {
+      if (ink === 'bw') return pages <= 108 ? 2.30 : 1.00 + pages * 0.012;
+      if (ink === 'std_color') return pages < 72 ? 2.84 : 1.00 + pages * 0.0255;
+      return pages <= 40 ? 3.60 : 1.00 + pages * 0.065;
+    }
+
+    function calc() {
+      const ebPrice = Math.max(0.99, Number($('ebookPrice').value) || 0.99);
+      const fileMb = Math.max(0, Number($('fileMb').value) || 0);
+      const pbPrice = Math.max(1.00, Number($('pbPrice').value) || 1.00);
+      const pbPages = Math.min(828, Math.max(24, Number($('pbPages').value) || 24));
+      const pbInk = $('pbInk').value;
+      const kenpPages = Math.max(0, Number($('kenpPages').value) || 0);
+      const kenpRate = Math.max(0.0001, Number($('kenpRate').value) || 0.0042);
+      const targetProfit = Math.max(0, Number($('targetProfit').value) || 0);
+      const cvr = Math.min(1, Math.max(0.005, (Number($('adCvr').value) || 1) / 100));
+      const moEbUnits = Math.max(0, Number($('moEbookSales').value) || 0);
+      const moPbUnits = Math.max(0, Number($('moPbSales').value) || 0);
+      const moKenp = Math.max(0, Number($('moKenpReads').value) || 0);
+
+      const eligible70 = ebPrice >= 2.99 && ebPrice <= 9.99;
+      const delivFee = fileMb * 0.15;
+      const ebRoy70 = eligible70 ? Math.max(0, (ebPrice - delivFee) * 0.70) : 0;
+      const ebRoy35 = ebPrice * 0.35;
+      const bestEbIs70 = eligible70 && ebRoy70 >= ebRoy35;
+      const activeEbRoy = bestEbIs70 ? ebRoy70 : ebRoy35;
+
+      const printC = pbPrintCost(pbPages, pbInk);
+      const pbRoy = Math.max(0, pbPrice * 0.60 - printC);
+      const kuFullRead = kenpPages * kenpRate;
+
+      const moEbRev = moEbUnits * activeEbRoy;
+      const moPbRev = moPbUnits * pbRoy;
+      const moKuRev = moKenp * kenpRate;
+      const moTotal = moEbRev + moPbRev + moKuRev;
+
+      const ebBeAcos = (activeEbRoy / ebPrice) * 100;
+      const pbBeAcos = (pbRoy / pbPrice) * 100;
+
+      $('moTotal').textContent = fmtUsd(moTotal);
+      $('yrTotal').textContent = fmtUsd(moTotal * 12) + ' / year before ad spend';
+      $('ebRoy').textContent = fmt2(activeEbRoy);
+      $('ebAcos').textContent = (bestEbIs70 ? '70% tier' : '35% tier') + ' · BE ACoS ' + ebBeAcos.toFixed(1) + '%';
+      $('pbRoy').textContent = fmt2(pbRoy);
+      $('pbPrint').textContent = 'Print ' + fmt2(printC) + ' · BE ACoS ' + pbBeAcos.toFixed(1) + '%';
+      $('kuFull').textContent = fmt2(kuFullRead);
+      $('kuMo').textContent = fmtUsd(moKuRev) + '/mo (' + Math.round(moKenp).toLocaleString('en-US') + ' pgs)';
+
+      if (!eligible70) {
+        $('tierNotice').innerHTML = `<strong>35% Tier Applied:</strong> At ${fmt2(ebPrice)}, this eBook is outside KDP's $2.99&ndash;$9.99 window for 70% royalties, so the 35% royalty (${fmt2(ebRoy35)}/sale, zero delivery fee) is active.`;
+      } else if (ebRoy35 > ebRoy70) {
+        $('tierNotice').innerHTML = `<strong>File Size Warning:</strong> Your ${fileMb.toFixed(1)} MB file incurs ${fmt2(delivFee)} in delivery fees under the 70% tier (${fmt2(ebRoy70)}), so the <strong>35% tier (${fmt2(ebRoy35)}) actually pays more</strong> per eBook sale!`;
+      } else {
+        $('tierNotice').innerHTML = `<strong>Optimal eBook Tier:</strong> 70% royalty pays ${fmt2(ebRoy70)}/sale after ${fmt2(delivFee)} delivery fee—beating the 35% tier (${fmt2(ebRoy35)}) by ${fmt2(ebRoy70 - ebRoy35)} per unit.`;
+      }
+
+      const bars = [
+        { label: 'eBook Sales', val: moEbRev, cls: '' },
+        { label: 'Paperback Sales', val: moPbRev, cls: ' alt' },
+        { label: 'Kindle Unlimited', val: moKuRev, cls: ' warn' }
+      ];
+      const maxB = Math.max(1, ...bars.map((b) => b.val));
+      $('revBars').innerHTML = bars.map((b) => {
+        const w = Math.max(2, (b.val / maxB) * 100);
+        return `<div class="bar-row"><span>${b.label}</span><div class="bar-track"><div class="bar-fill${b.cls}" style="width:${w.toFixed(1)}%"></div></div><strong style="text-align:right">${fmtUsd(b.val)}</strong></div>`;
+      }).join('');
+
+      const formats = [
+        {
+          name: 'eBook (70% Tier)' + (bestEbIs70 ? ' <span class="tag win">Best eBook</span>' : (!eligible70 ? ' <span class="tag warn">Ineligible</span>' : '')),
+          rawName: 'eBook 70%',
+          best: bestEbIs70,
+          fee: eligible70 ? fmt2(delivFee) : 'N/A',
+          roy: ebRoy70,
+          price: ebPrice,
+          valid: eligible70
+        },
+        {
+          name: 'eBook (35% Tier)' + (!bestEbIs70 ? ' <span class="tag win">Active eBook</span>' : ''),
+          rawName: 'eBook 35%',
+          best: !bestEbIs70,
+          fee: '$0.00',
+          roy: ebRoy35,
+          price: ebPrice,
+          valid: true
+        },
+        {
+          name: 'Paperback (60% US)',
+          rawName: 'Paperback 60%',
+          best: false,
+          fee: fmt2(printC),
+          roy: pbRoy,
+          price: pbPrice,
+          valid: true
+        },
+        {
+          name: 'Full KU Read (' + kenpPages + ' KENP)',
+          rawName: 'Full KU Read',
+          best: false,
+          fee: '$0.00',
+          roy: kuFullRead,
+          price: ebPrice,
+          valid: true
+        }
+      ];
+
+      $('fmtRows').innerHTML = formats.map((f) => {
+        if (!f.valid) {
+          return `<tr><td>${f.name}</td><td class="num">N/A</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>`;
+        }
+        const beA = (f.roy / f.price) * 100;
+        const tgtA = Math.max(0, ((f.roy - targetProfit) / f.price) * 100);
+        const beCpc = f.roy * cvr;
+        const tgtCpc = Math.max(0, f.roy - targetProfit) * cvr;
+        const cls = f.best ? ' class="row-best"' : '';
+        return `<tr${cls}><td>${f.name}</td><td class="num">${f.fee}</td><td class="num">${fmt2(f.roy)}</td><td class="num">${beA.toFixed(1)}%</td><td class="num">${tgtA.toFixed(1)}%</td><td class="num">${fmt2(beCpc)}</td><td class="num">${fmt2(tgtCpc)}</td></tr>`;
+      }).join('');
+
+      return { ebPrice, pbPrice, activeEbRoy, pbRoy, printC, kuFullRead, moTotal, ebBeAcos, pbBeAcos, formats, targetProfit, cvr };
+    }
+
+    IDS.forEach((id) => {
+      const ev = $(id).tagName === 'SELECT' ? 'change' : 'input';
+      $(id).addEventListener(ev, () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.entries(p).forEach(([k, v]) => { $(k).value = v; });
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calc();
+      });
+    });
+
+    $('copySummary').addEventListener('click', () => {
+      const d = calc();
+      const txt = `Amazon KDP & Ads Estimate — eBook (${fmt2(d.ebPrice)}) Net Royalty ${fmt2(d.activeEbRoy)} (BE ACoS ${d.ebBeAcos.toFixed(1)}%), Paperback (${fmt2(d.pbPrice)}, Print ${fmt2(d.printC)}) Net Royalty ${fmt2(d.pbRoy)} (BE ACoS ${d.pbBeAcos.toFixed(1)}%), Full KU Read ${fmt2(d.kuFullRead)}, Monthly Total ${fmtUsd(d.moTotal)} (${fmtUsd(d.moTotal * 12)}/yr).`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('copySummary').textContent = 'Summary Copied!';
+      setTimeout(() => ($('copySummary').textContent = 'Copy Summary'), 1600);
+    });
+
+    $('exportCsv').addEventListener('click', () => {
+      const d = calc();
+      const lines = ['Format,NetRoyaltyUSD,BreakEvenACoS_Pct,TargetACoS_Pct,BreakEvenMaxCPC_USD,TargetMaxCPC_USD'];
+      d.formats.filter((f) => f.valid).forEach((f) => {
+        const beA = (f.roy / f.price) * 100;
+        const tgtA = Math.max(0, ((f.roy - d.targetProfit) / f.price) * 100);
+        const beC = f.roy * d.cvr;
+        const tgtC = Math.max(0, f.roy - d.targetProfit) * d.cvr;
+        lines.push(`"${f.rawName}",${f.roy.toFixed(2)},${beA.toFixed(1)},${tgtA.toFixed(1)},${beC.toFixed(2)},${tgtC.toFixed(2)}`);
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'amazon-kdp-royalty-acos-2026.csv';
+      a.click();
+    });
+
+    $('copyLink').addEventListener('click', () => {
+      const sp = new URLSearchParams();
+      IDS.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + '?' + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $('copyLink').textContent = 'Link Copied!';
+      setTimeout(() => ($('copyLink').textContent = 'Copy Scenario URL'), 1600);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('ebookPrice')) {
+      IDS.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+      document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+    }
+    calc();
+  </script>
+</body>
+</html>
