@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets — Free Preview (Ch. 1–2) | Marsh Ledger</title>
+  <meta name="description" content="Read the official free 10% preview (Chapters 1–2, 4,906 words) of The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets by K. M. Halcyon. A hard-math LitRPG dungeon management novel from Marsh Ledger." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/books/sovereign-auditor.html" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets" />
+  <meta property="og:description" content="Never frame a forensic accountant unless you are prepared to be audited. Read Chapters 1–2 free (9.4% official preview of the 52,027-word Volume 1)." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/books/sovereign-auditor.html" />
+  <meta property="og:image" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/books/cover_thumb.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets",
+    "alternateName": "The Sovereign Auditor, Book 1: The Ledger of Broken Guilds",
+    "author": {
+      "@type": "Person",
+      "name": "K. M. Halcyon"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Marsh Ledger"
+    },
+    "bookFormat": "https://schema.org/EBook",
+    "bookEdition": "First Complete Edition (Volume 1)",
+    "inLanguage": "en",
+    "genre": [
+      "LitRPG",
+      "GameLit",
+      "Dungeon Core",
+      "Progression Fantasy",
+      "Economic Fantasy"
+    ],
+    "numberOfPages": 220,
+    "image": "https://lottolove5131-lang.github.io/marsh-ledger-tools/books/cover_thumb.jpg",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/books/sovereign-auditor.html",
+    "description": "Framed for embezzlement and exiled into a dying F-Rank dungeon with 16.3 hours of mana left before Core Shatter, forensic auditor Corvus Vale awakens [Ledger of True Value] and launches a hostile takeover against the guild cartel that tried to bury him.",
+    "isPartOf": {
+      "@type": "BookSeries",
+      "name": "The Sovereign Auditor",
+      "position": 1
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/PreOrder"
+    }
+  }
+  </script>
+  <style>
+    .book-hero {
+      background: linear-gradient(135deg, #0b1320 0%, #122234 55%, #0c1f1c 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 34px;
+      margin: 26px 0 28px;
+      border: 1px solid #1e3a34;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .book-hero { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 22px; }
+      .cover-col { max-width: 240px; margin: 0 auto; }
+    }
+    .cover-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      background: #09101a;
+    }
+    .cover-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .book-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f4d379;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .book-hero h1 {
+      color: #ffffff;
+      font-size: clamp(26px, 3.4vw, 38px);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .book-subtitle {
+      font-size: clamp(16px, 2vw, 20px);
+      color: #f4d379;
+      font-weight: 600;
+      margin: 0 0 12px;
+      font-style: italic;
+    }
+    .book-byline {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin: 0 0 18px;
+    }
+    .book-byline strong { color: #ffffff; }
+    .book-blurb p {
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.68;
+      margin: 0 0 12px;
+    }
+    .book-blurb .hook-line {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0 22px;
+    }
+    @media (max-width: 680px) {
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .spec-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .spec-box .k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .spec-box .v {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a63a, #b88720);
+      color: #0b1320;
+      font-weight: 800;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #e2b94e, #c8972b);
+      color: #0b1320;
+    }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .hl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .hl-card .hl-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    .hl-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .hl-card p { margin: 0; font-size: 13.8px; color: var(--muted); line-height: 1.55; }
+
+    .ledger-snapshot {
+      margin: 0 0 32px;
+    }
+    .ledger-snapshot .delta-pos { color: var(--accent-dark); font-weight: 700; }
+    .ledger-snapshot .delta-neg { color: #b91c1c; font-weight: 700; }
+
+    /* Reader Shell */
+    .reader-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin: 28px 0 32px;
+    }
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ch-tab {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ch-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .reader-body {
+      padding: 36px 28px 44px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      .reader-body { padding: 24px 16px 32px; }
+    }
+    .reader-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: 18px;
+      line-height: 1.78;
+      color: #1e293b;
+    }
+    .reader-inner h2.ch-heading {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+    .ch-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .reader-inner p {
+      margin: 0 0 1.05em;
+    }
+    .reader-inner code.inline-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .sys-box-wrap {
+      margin: 22px 0;
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #1e3a34;
+      background: #0b1520;
+      box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.25);
+    }
+    .sys-box {
+      margin: 0;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d1fae5;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .chapter-panel { display: none; }
+    .chapter-panel.active { display: block; }
+    .chapter-nav-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    /* Reader Themes */
+    .reader-body.theme-sepia { background: #fbf5e6; }
+    .reader-body.theme-sepia .reader-inner { color: #3b2f20; }
+    .reader-body.theme-sepia .reader-inner h2.ch-heading { color: #261c11; }
+    .reader-body.theme-sepia .ch-meta { color: #786248; border-bottom-color: #e6d7b8; }
+
+    .reader-body.theme-night { background: #0f172a; }
+    .reader-body.theme-night .reader-inner { color: #e2e8f0; }
+    .reader-body.theme-night .reader-inner h2.ch-heading { color: #f8fafc; }
+    .reader-body.theme-night .ch-meta { color: #94a3b8; border-bottom-color: #1e293b; }
+    .reader-body.theme-night .reader-inner code.inline-tag {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(110, 231, 183, 0.3);
+    }
+    .reader-body.theme-night .chapter-nav-bottom { border-top-color: #1e293b; }
+
+    .end-preview-box {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1px solid #a7f3d0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: #0f172a;
+    }
+    .reader-body.theme-night .end-preview-box {
+      background: linear-gradient(135deg, #0c2620 0%, #102038 100%);
+      border-color: #1e4d40;
+      color: #f1f5f9;
+    }
+    .end-preview-box h3 { margin: 0 0 6px; font-size: 17px; }
+    .end-preview-box p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="sovereign-auditor.html" class="active">Books: Sovereign Auditor</a>
+        <a href="../kdp-royalty-acos-calculator.html">KDP ACoS</a>
+        <a href="../ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="../us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="../cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="book-hero" aria-label="Book Showcase">
+      <div class="cover-col">
+        <div class="cover-frame">
+          <img src="cover_thumb.jpg" alt="Book cover of The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets by K. M. Halcyon" width="600" height="960" />
+        </div>
+      </div>
+
+      <div>
+        <span class="book-badge">Marsh Ledger Fiction · Hard-Math LitRPG · Book 1 Complete</span>
+        <h1>The Sovereign Auditor</h1>
+        <p class="book-subtitle">I Rebuilt a Bankrupt Dungeon with Spreadsheets</p>
+        <p class="book-byline">By <strong>K. M. Halcyon</strong> &middot; Series: <strong>The Sovereign Auditor (Book 1)</strong> &middot; Imprint: <strong>Marsh Ledger</strong></p>
+
+        <div class="book-blurb">
+          <p class="hook-line">Never frame a forensic accountant unless you are prepared to be audited.</p>
+          <p>Corvus Vale spent nine years balancing Oakhaven's ugliest municipal ledgers—until he uncovered a 4,200-Gold Crown subsidy fraud run by High Steward Malrik Thorne. Framed for the theft, collared with an Imperial Blood-Debt Lien, and dropped down an iron chute into <strong>Vault-44</strong>, Corvus inherits a dying F-Rank dungeon with a <strong>1,200-Mana-Unit foreclosure lien</strong> due in 72 hours—and only <strong>16.3 hours of mana left</strong> before Core Shatter kills everyone inside.</p>
+          <p>Armed with Strength 6, zero combat spells, three sticks of white chalk, and a newly awakened Unique Skill—<strong>[Ledger of True Value]</strong>—Corvus slashes bleeding overhead, audits worthless monster loot tables, weaponizes contract law against an S-Rank mercenary raid, and launches a hostile takeover against the guild cartel that tried to bury him.</p>
+        </div>
+
+        <div class="spec-strip">
+          <div class="spec-box">
+            <div class="k">Volume 1 Length</div>
+            <div class="v">52,027 Words</div>
+          </div>
+          <div class="spec-box">
+            <div class="k">Complete Arc</div>
+            <div class="v">20 Chapters</div>
+          </div>
+          <div class="spec-box">
+            <div class="k">Kindle Edition</div>
+            <div class="v">$4.99 USD &middot; KU</div>
+          </div>
+          <div class="spec-box">
+            <div class="k">Free Sample</div>
+            <div class="v">Ch. 1–2 (9.4%)</div>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#reader">Read Chapters 1–2 Free &darr;</a>
+          <a class="btn btn-ghost-dark" href="#highlights">Dungeon Economics Math</a>
+          <a class="btn btn-ghost-dark" href="../kdp-royalty-acos-calculator.html">KDP Royalty Calculator &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" aria-label="Book Highlights">
+      <div class="highlights-grid">
+        <article class="hl-card">
+          <div class="hl-kicker">Hard-Math Economic LitRPG</div>
+          <h3>Every Ledger Reconciles</h3>
+          <p>No hand-waved numbers. Every Mana Unit, statutory tax exemption, drop-rate trim, bond coupon, and arena penalty ties cleanly to Vault-44's running Trial Balance.</p>
+        </article>
+        <article class="hl-card">
+          <div class="hl-kicker">Brains Over Brawn</div>
+          <h3>Weaponized Contract Law</h3>
+          <p>Strength 6, zero fireballs. Corvus wins using forensic appraisal, statutory reclassification, degreaser gel, gravity traps, and auditing an S-Rank kill-squad's bounced escrow mid-raid.</p>
+        </article>
+        <article class="hl-card">
+          <div class="hl-kicker">Found-Family Dungeon Crew</div>
+          <h3>Unlikely Co-Workers</h3>
+          <p>Bramble the cynical brass-lantern sprite, Grit the one-armed bank vault-golem who writes on shale, and a pedantic Level 7 ghost architect chained to stolen guild plumbing.</p>
+        </article>
+        <article class="hl-card">
+          <div class="hl-kicker">Complete Volume 1</div>
+          <h3>Clean Progression Fantasy</h3>
+          <p>Full Oakhaven turnaround arc across 20 chapters (52,027 words), dry deadpan humor, zero harem, no mindless murderhobo, and a sharp hook into Book 2: <em>The Crown's Balance Sheet</em>.</p>
+        </article>
+      </div>
+
+      <div class="card ledger-snapshot">
+        <h2>Vault-44 Emergency Turnaround Ledger (Chapters 1 &rarr; 2 Preview)</h2>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:14px;">Exact operating numbers from the opening two chapters before Corvus even negotiates with Floor 2's Level 7 Wraith-Scribe:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Vault-44 Line Item</th>
+                <th class="num">Ch. 1 Baseline</th>
+                <th class="num">After Ch. 2 Audit</th>
+                <th class="num">Daily Impact</th>
+                <th>Statutory Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Structural Stabilization (3 Floors)</td>
+                <td class="num">-60.00 MU/d</td>
+                <td class="num">-32.00 MU/d</td>
+                <td class="num delta-pos">+28.00 MU/d</td>
+                <td>Imperial Structural Dormancy Statute 14-B</td>
+              </tr>
+              <tr>
+                <td>4&times; Floor 1 Dart-Walls (68% Corroded)</td>
+                <td class="num">-24.00 MU/d</td>
+                <td class="num">0.00 MU/d</td>
+                <td class="num delta-pos">+24.00 MU/d</td>
+                <td>Reclassified: Decorative Wall-Masonry</td>
+              </tr>
+              <tr>
+                <td>Grit (Lv. 4 Rusted Vault-Golem)</td>
+                <td class="num">-18.00 MU/d</td>
+                <td class="num">-7.00 MU/d</td>
+                <td class="num delta-pos">+11.00 MU/d</td>
+                <td>Standby Gate-Custodian (Low-Draw)</td>
+              </tr>
+              <tr>
+                <td>3&times; Floor 1 Moss-Slimes</td>
+                <td class="num">-9.00 MU/d</td>
+                <td class="num">-3.00 MU/d</td>
+                <td class="num delta-pos">+6.00 MU/d</td>
+                <td>Non-Combatant Sanitation Sump Units</td>
+              </tr>
+              <tr>
+                <td>Unresolved Bleed (F2 Wraith + Illegal Siphon)</td>
+                <td class="num delta-neg">-60.00 MU/d</td>
+                <td class="num delta-neg">-60.00 MU/d</td>
+                <td class="num">Target: Ch. 3+</td>
+                <td>25 MU Wraith + 35 MU Stolen Leyline Tap</td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>Net Daily Burn / Shatter Runway</strong></td>
+                <td class="num"><strong>-135.00 MU/d (16.3h)</strong></td>
+                <td class="num"><strong>-66.00 MU/d (30.9h)</strong></td>
+                <td class="num delta-pos"><strong>+69.00 MU/d Saved</strong></td>
+                <td><strong>Runway Nearly Doubled in 75 Minutes</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reader" class="reader-card" aria-label="Official Free Sample Reader">
+      <div class="reader-toolbar">
+        <div class="chapter-tabs" role="tablist" aria-label="Preview Chapters">
+          <button type="button" class="ch-tab active" data-ch="ch1" role="tab" aria-selected="true">Chapter 1: The Receivership Exile</button>
+          <button type="button" class="ch-tab" data-ch="ch2" role="tab" aria-selected="false">Chapter 2: Emergency Cost Cutting</button>
+        </div>
+        <div class="reader-controls" aria-label="Reader Display Controls">
+          <button type="button" class="ctrl-btn" id="fontDown" title="Decrease font size">A-</button>
+          <button type="button" class="ctrl-btn" id="fontUp" title="Increase font size">A+</button>
+          <button type="button" class="ctrl-btn active" data-theme="paper">Paper</button>
+          <button type="button" class="ctrl-btn" data-theme="sepia">Sepia</button>
+          <button type="button" class="ctrl-btn" data-theme="night">Night</button>
+        </div>
+      </div>
+
+      <div class="reader-body" id="readerBody">
+        <div class="reader-inner" id="readerInner">
+          <article id="panel-ch1" class="chapter-panel active" aria-labelledby="h-ch1">
+            <h2 id="h-ch1" class="ch-heading">Chapter 1: The Receivership Exile</h2>
+            <div class="ch-meta">The Sovereign Auditor &middot; Book 1 Official Free Preview &middot; Part 1 of 2 (2,442 words)</div>
+            <p>The iron collar around Corvus Vale's throat had been forged by an idiot, or worse, by a foundry that billed Oakhaven for silver-inlaid rune-wire and delivered tin.</p>
+          <p>Corvus knew this because a rough seam scraped his throat every time he swallowed, and because three weeks ago he had flagged that exact invoice from the Ironscale Guild Consortium for a forty-two percent markup. The invoice vanished from his desk the next morning. Two days later, so did his clerk's seal and his freedom.</p>
+          <p>"Hold still, Vale," High Steward Malrik Thorne said pleasantly, dabbing his chin with scented linen two paces back from the iron grate of Vault-44. Even in Oakhaven's damp lower ward, he smelled of cedar oil and fresh gold. "You're making the bailiff's wrist cramp."</p>
+          <p>"He isn't a bailiff," Corvus said, holding his chin level while a broad-shouldered Gilded Spear enforcer cranked a brass key into the collar's backplate. The lock snapped shut with a dull thud that jarred Corvus's molars. "Municipal bailiffs wear slate wool and carry an Imperial scale-rod. Your man wears oiled brigandine with an unpolished guild clasp, and his warrant lacks a third countersignature."</p>
+          <p>Thorne chuckled—the practiced laugh of a man who owned half the clerks on four tax committees. "Always the details, Corvus. We pulled you from the Municipal Delinquency Desk to audit Eastern Ward subsidies because we wanted thoroughness. We simply didn't expect you to embezzle four thousand, two hundred Gold Crowns while doing it."</p>
+          <p>"Four thousand, two hundred Gold Crowns weighs seventy-eight pounds," Corvus replied dryly, nudging his brass-rimmed spectacles up with ink-stained fingers. The left lens bore a hairline crack from the arrest squad at dawn. "My wardrobe fits in one trunk, I eat boiled turnips four nights a week, and my boots are resoled twice. Had I stolen forty-two hundred gold, I would have bought a fresh lens."</p>
+          <p>"Hoarders always look frugal," Thorne murmured. He gestured toward the open iron grille behind Corvus, where wet limestone stairs vanished into sour dark. "Still, the Magistrates are merciful. Rather than hang a civil servant at the harbor gallows, they approved my petition under the Receivership Exile Clause. Welcome to property management."</p>
+          <p>Corvus glanced back at the stone lintel. Seepage had nearly eaten away the chiseled numerals, leaving <code class="inline-tag">VAULT-44</code> and, scraped below it in delver's chalk, a skull beside <em>THE SUNKEN MAW — DEAD AIR</em>.</p>
+          <p>"Vault-44," Corvus said. "F-Rank. Third-quarter delinquency roll. Imperial Mana Exchange lien of twelve hundred Mana Units."</p>
+          <p>"And seventy-two hours before mandatory foreclosure," Thorne added. "With that Blood-Debt Collar on your windpipe, you have three days to settle twelve hundred Mana Units in liquid core reserve—twelve Gold Crowns at Exchange parity—or let default execute on your neck. When you fail, the city writes off my missing subsidies against your forfeited estate."</p>
+          <p>"Your missing subsidies," Corvus said softly. "Routed through three shell apothecaries in the Tallow District on backdated harvest vouchers. I left a duplicate audit sheaf in a lockbox."</p>
+          <p>Thorne's poise slipped for half a heartbeat. "My men searched your rooms, your locker, and your cousin's cellar. Three expired rent receipts and a tin of peppermints."</p>
+          <p>"I didn't say it was in my rooms," Corvus lied without blinking.</p>
+          <p>Thorne studied his pale face and patched dark wool coat, then smoothed his velvet cuffs. "An exiled debtor's testimony is inadmissible until his lien clears, and nobody walks out of Vault-44." He nodded to the enforcer. "Put him in his office."</p>
+          <p>A gauntleted palm slammed between Corvus's shoulder blades.</p>
+          <p>With a Strength of six and thirty-one years hauling ledger boxes instead of swords, Corvus went down seven slick limestone steps on his hip and elbows before his boots caught the landing and pitched him flat onto cold stone. Above him, the iron grille groaned shut, followed by a padlock snap and the hiss of a crimson foreclosure seal.</p>
+          <p>"Seventy-two hours, Vale!" Thorne called down. "Keep the books tidy!"</p>
+          <p>Footsteps faded. Damp, mineral silence dropped over the stairs.</p>
+          <p>Corvus took quick inventory—wrists intact, spectacles intact, right knee scraped raw, tin-lined collar humming against his pulse—then pushed himself up as a sharp blue-gray window snapped open across his vision.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[IMPERIAL MANA EXCHANGE — RECEIVERSHIP TRANSFER NOTICE]
+================================================================
+Bound Asset     : Vault-44 ("The Sunken Maw") [Rank: F]
+Assigned Debtor : Corvus Vale (Lv. 1 — Exiled Forensic Auditor)
+Collar Statute  : Receivership Exile Clause §409-C
+
+STATS: STR 6 | AGI 7 | VIT 6 | INT 19 | WIS 16 | LCK 4
+
+OUTSTANDING LIEN       : 1,200 MU (12.00 GC Parity)
+FORECLOSURE COUNTDOWN  : 72:00:00
+CURRENT CORE RESERVE   : 142 MU
+NET DAILY BURN         : -135 MU / day
+CORE COLLAPSE FLOOR    : 50 MU (Fatal Core Shatter)
+
+[ACTION REQUIRED]: Acknowledge Summary Liability &amp; Assume Control
+                   [ ACCEPT ]
+================================================================</code></pre></div>
+          <p>Corvus did not tap <code class="inline-tag">[ACCEPT]</code>. He ran the division in two seconds: one hundred and forty-two Mana Units minus the fifty-unit shatter floor left ninety-two burnable units. At negative one hundred and thirty-five per day—five point six two five per hour—that came to sixteen point three five hours.</p>
+          <p>"Sixteen point three hours," Corvus told the damp stone, genuinely offended. "Thorne quoted seventy-two hours. The Exchange leads with seventy-two hours. Nobody even calculated the runway cliff."</p>
+          <p>"Oh, marvelous," a tired, tinny voice rasped ahead. "One who can divide. The last receiver missed the fifty-unit floor until hour fourteen and spent two hours hitting the ceiling with a shovel."</p>
+          <p>At the lower arch stood a foot-tall tarnished brass lantern on skinny articulated legs, a soot-smudged porcelain mask with drooping brows fixed to its shutter. Behind the glass, a sickly amber flame guttered.</p>
+          <p>"Core Sprite Forty-Four-B?" Corvus asked.</p>
+          <p>"Bramble," the lantern sighed, brass knees creaking. "Acting Custodian and soon-to-be scrap metal. Welcome to The Sunken Maw, boss. Watch the puddles; mortar's weeping, and if you brush the third pillar, the dart-wall misfires."</p>
+          <p>"Before I walk another foot," Corvus said, descending into the corridor where limestone sweat dripped onto his collar and the air tasted of wet copper and stale ozone, "why does the System only display one summary line for net burn?"</p>
+          <p>Bramble clacked its shutter. "Standard Receivership boilerplate. You tap Accept, the Collar binds to the Core Stone, and we wait sixteen hours to turn into gravel. We're going to be dust by Tuesday, boss. Save your breath and sit near the warm stone."</p>
+          <p>"I don't sign unaudited summary statements."</p>
+          <p>Bramble's flame blinked. "Beg pardon?"</p>
+          <p>"Nine years at the Municipal Delinquency Desk," Corvus said, marching toward the amber glow ahead. "Whenever a treasurer hands you one net figure without an itemized schedule, someone is hiding waste, double-billing upkeep, or stealing out the back door. Where's the Core?"</p>
+          <p>"Past the big fellow," Bramble hurried after him, brass feet ticking briskly on wet flags. "Mind Grit—his left elbow's seizing up."</p>
+          <p>The vestibule opened in rough gray blocks: dead moss-sconces, a dry lichen-choked cistern, and four pitted panels oozing rust from dark pinholes. Before the central arch stood seven feet of iron misery—hunched beneath the vaulting, missing its left forearm below the elbow, with a massive rectangular strongbox door welded rough-seam onto the stump. An arc of amber mana twitched across its shoulder; the door-arm jerked two inches with a shriek of dry metal and clanged down.</p>
+          <p>"Grit," Bramble said glumly. "Level Four Rusted Vault-Golem. Used to guard a bank annex before the Guilds dumped him here. Don't meet his visor; his script reads eye contact as assault."</p>
+          <p>Glowing veins pulsed across Grit's chest-plate, smelling of scorched tallow. "He's running hot."</p>
+          <p>"Combat-alert overdrive," Bramble agreed. "Previous receiver cranked him to max readiness three months back and forgot the reset phrase. Cooks his joints and hasn't swung at anyone in forty-seven days."</p>
+          <p>Corvus sidestepped the shuddering construct, eyes on Grit's iron boots. The strongbox arm clicked twice—<em>tink-clack</em>—and held still.</p>
+          <p>Beyond lay the Core Chamber: an octagonal vault where a fist-sized amber crystal hovered above a cracked plinth, gold wisps bleeding from its fractures like smoke from a bad flue.</p>
+          <p><code class="inline-tag">[ACTION REQUIRED]: Acknowledge Summary Liability &amp; Assume Control — [ ACCEPT ]</code></p>
+          <p>Corvus crossed his arms and glared at the crystal like an uncooperative junior clerk. "No."</p>
+          <p>Bramble froze by his boot. "Boss, stall past ten minutes and the Collar counts it as willful refusal of custody and snaps your neck."</p>
+          <p>"Let it try." Right on cue, the tin-lined iron tightened a notch, biting against his collarbone. Corvus kept his voice crisp and flat. "Under Oakhaven Municipal Receivership Code, Section Twelve, Subparagraph Four, and Imperial Mana Exchange Transparency Ordinance Eighty-Eight, no court-appointed Receiver may be compelled to assume fiduciary liability for a distressed mana-producing asset without disclosure of the underlying Trial Balance."</p>
+          <p>The collar pinched harder, forcing a thin wheeze past his teeth.</p>
+          <p>"I formally contest this unaudited warrant," Corvus stated clearly. "Deliver a line-by-line General Ledger detailing all Mana Unit inflows, structural overheads, entity sustainment, trap draws, and statutory taxes—with hourly parity—or record procedural default by the Exchange."</p>
+          <p>Bramble clapped its brass hands over its porcelain mask. "Boss, you can't cite municipal code at the Dungeon System! It's an arcane engine, not a magistrate!"</p>
+          <p>"An arcane engine runs on rules," Corvus rasped as gray spots crept around his cracked lens. "And rules despise a procedural defect."</p>
+          <p>For two brutal heartbeats, the iron squeezed tighter.</p>
+          <p>Then—<em>chime</em>.</p>
+          <p>Not a foreclosure buzz, but a crisp silver ring like a brass scale snapping level. The collar went slack. The blue-gray prompt split down its center and reassembled in clean gold-trimmed ink.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[PROCEDURAL OBJECTION SUSTAINED — IMPERIAL EXCHANGE ORDINANCE §88]
+================================================================
+Summary Warrant rejected for insufficient itemization.
+Evaluating Receiver cognitive profile &amp; statutory mastery...
+
+CONGRATULATIONS!
+You have awakened a Unique Class Skill:
+&gt;&gt;&gt; [LEDGER OF TRUE VALUE — Lv. 1] &lt;&lt;&lt;
+
+Sub-Skill Unlocked: [Forensic Appraisal]
+  - Inspects true operating costs, hidden mana leaks, item
+    market valuations, and exact entity/drop-table parameters.
+
+Full Itemized Trial Balance generated for Vault-44 ("The Sunken Maw").
+================================================================</code></pre></div>
+          <p>Bramble lowered its brass hands, its flame jumping two inches higher. "What in the seven hells did you just do?"</p>
+          <p>"Forced discovery," Corvus said, rubbing the red ring on his neck as a second gold-trimmed table unfolded before his eyes. They were still sixteen hours from death, yes—but now he had <em>numbers</em>.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[VAULT-44: ITEMIZED DAILY TRIAL BALANCE — 72:00:00 REMAINING]
+================================================================
+RESERVE &amp; SOLVENCY SNAPSHOT
+  Current Core Reserve   :   142.00 MU
+  Core Collapse Floor    :    50.00 MU  (Fatal Shatter)
+  Burnable Runway Margin :    92.00 MU
+  Outstanding Core Lien  : 1,200.00 MU  (12.00 GC Parity)
+
+REVENUE SCHEDULE (PASSIVE)
+  Ambient Leyline Trickle (Registered) ...........  +45.00 MU/day
+  [!] AUDIT FLAG: Intake variance — see Sub-Note A
+TOTAL PASSIVE REVENUE ............................  +45.00 MU/day
+
+EXPENSE SCHEDULE (DAILY BURN)
+  1. Structural Stabilization (3 Floors, Full) ...  -60.00 MU/day
+  2. Active Trap Array (4x Dart-Walls, F1) .......  -24.00 MU/day
+  3. Sentinel Upkeep — Grit (Lv. 4, Overdrive) ...  -18.00 MU/day
+  4. Fauna Spawn — 14x Tallow-Gnawer Rats (F1) ...  -14.00 MU/day
+  5. Fauna Spawn — 3x Moss-Slimes (F1, Combat) ...   -9.00 MU/day
+  6. Entity Sustainment — Unbound Wraith (F2) ....  -25.00 MU/day
+  7. Imperial Base Property Tax (F-Rank Flat) ....  -30.00 MU/day
+TOTAL DAILY BURN ................................. -180.00 MU/day
+
+================================================================
+NET DAILY MARGIN       : -135.00 MU / day (-5.625 MU / hr)
+PROJECTED CORE SHATTER : 16.3 HOURS (at current burn rate)
+================================================================</code></pre></div>
+          <p>Corvus stared at the columns in quiet outrage. "This isn't a dungeon. It's a municipal bonfire with a stone roof."</p>
+          <p>Bramble hopped onto the plinth's rim. "You can see every line? Even the Imperial tax?"</p>
+          <p>"Every copper bit," Corvus said, pacing the crystal. "Forty-five in, one hundred eighty out. Sixty for three-floor stabilization when nobody's walked past Floor One in months. Twenty-four for dart-walls shooting damp air. Eighteen roasting Grit's joints. Fourteen for rats. Nine for combat-billed slimes. Thirty for Imperial tax."</p>
+          <p>He tapped line six. "And twenty-five Mana Units a day for an <em>Unbound Wraith</em> on Floor Two."</p>
+          <p>Bramble's lantern handle clattered. "Floor Two—the Cracked Ossuary. Level Seven Wraith-Scribe. Previous owner bound him as a boss to draw mid-tier parties. Then the stairs caved in, delvers stopped coming, and he spends all day cursing the masonry while drinking twenty-five Mana Units from our core."</p>
+          <p>"Over half our passive revenue," Corvus said coldly, "for zero combat resonance."</p>
+          <p>"He's Level Seven and furious, boss. You've got six Strength and cracked glasses."</p>
+          <p>"I don't intend to punch him," Corvus replied. "I intend to read his contract."</p>
+          <p>Then his gaze locked onto the blinking crimson flag beneath revenue: <code class="inline-tag">[!] AUDIT FLAG: Intake variance — see Sub-Note A</code>.</p>
+          <p>He triggered <code class="inline-tag">[Forensic Appraisal]</code>.</p>
+          <p>A brisk chill swept behind his eyes. Translucent gold drafting lines overlaid the stone, exposing Vault-44's bedrock leyline surging upward beneath the plinth—not a forty-five-unit trickle, but <em>eighty</em> Mana Units a day rising straight from bedrock. Tracing the vein down into Floor Two, Corvus saw a metallic wedge biting straight into the Ossuary's central pillar, routing a thick blue-white stream up an unregistered shaft toward Oakhaven's surface streets.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[FORENSIC APPRAISAL — SUB-NOTE A: REVENUE LEAKAGE]
+================================================================
+Gross Natural Leyline Yield (Vault-44) :  +80.00 MU / day
+Registered Core Intake                 :  +45.00 MU / day
+UNACCOUNTED EXTERNAL DRAW              :  -35.00 MU / day
+
+Source Vector  : Floor 2 (The Cracked Ossuary) — Central Pillar
+Leak Signature : Artificial Metallic Conduit (Non-Dungeon Asset)
+Destination    : Surface-ward Shaft (Private External Tap)
+Status         : UNREGISTERED / ILLEGAL SIPHON
+================================================================</code></pre></div>
+          <p>Corvus lowered his hand. His cracked left lens caught the sickly amber gleam of the dying Core.</p>
+          <p>Thirty-five Mana Units a day—thirty-five Silver Marks every twenty-four hours—quietly bled out of Vault-44's vein to starve the dungeon into foreclosure while someone on the surface pocketed pure mana. And parked beside that illegal pipe sat a twenty-five-Mana-a-day wraith keeping casual eyes off Floor Two.</p>
+          <p>"Bramble," Corvus said softly. "Do we have any chalk?"</p>
+          <p>"Stub in the niche behind the plinth, boss. Why?"</p>
+          <p>Corvus retrieved a thumb-length piece of white limestone chalk from the dust and tapped <code class="inline-tag">[ACCEPT]</code> on the itemized Receivership Transfer without blinking.</p>
+          <p>The Blood-Debt Collar hummed once—warm, steady, bound. Reserve: <code class="inline-tag">142 MU</code>. Lien: <code class="inline-tag">1,200 MU</code>. Foreclosure clock ticking steadily down from <code class="inline-tag">72:00:00</code>.</p>
+          <p>"Because," Corvus said, turning toward the vestibule with chalk poised between his ink-stained knuckles, "we have sixteen point three hours before Core Shatter. Someone on the surface drilled an illegal leyline siphon into our basement, and I have a strong suspicion whose sigil is stamped on the brass. First, we gut Floor One's burn rate so we survive tonight. Then we go downstairs, audit that ghost, and take back our stolen mana."</p>
+          <p>Bramble's little amber flame steadied inside its tarnished brass cage for the first time in months. "Boss, you're completely insane."</p>
+          <p>"No," Corvus said, striding toward the nearest misfiring dart-wall. "I'm an auditor. And somebody just locked me inside their crime scene."</p>
+            <div class="chapter-nav-bottom">
+              <span style="font-size:13px; color:#64748b;">Official 9.4% Free Sample &middot; Chapter 1 of 2</span>
+              <button type="button" class="btn" id="nextToCh2">Continue to Chapter 2: Emergency Cost Cutting &rarr;</button>
+            </div>
+          </article>
+
+          <article id="panel-ch2" class="chapter-panel" aria-labelledby="h-ch2">
+            <h2 id="h-ch2" class="ch-heading">Chapter 2: Emergency Cost Cutting</h2>
+            <div class="ch-meta">The Sovereign Auditor &middot; Book 1 Official Free Preview &middot; Part 2 of 2 (2,464 words)</div>
+            <p>An hour and fifteen minutes into his receivership, Corvus Vale had lost seven Mana Units, ruined both knees of his trousers, and concluded that Vault-44's previous managers deserved hanging for arithmetic treason.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[CLOCK: 70:45:00 | CORE RESERVE: 135 MU | COLLAPSE FLOOR: 50 MU]
+[PASSIVE DRIFT: -7 MU since 72:00:00 (-5.625 MU/hr)]</code></pre></div>
+          <p>"One hundred and thirty-five," Corvus murmured, tapping the third pitted wall-panel with his chalk stub. "Eighty-five burnable units above collapse. Fifteen hours and six minutes left."</p>
+          <p>Bramble waddled behind him, brass joints ticking across damp limestone. "Told you, boss. You can't talk a dungeon out of eating mana. Pull those dart-walls out with a crowbar and the Core just spends extra mana regenerating them."</p>
+          <p>"Which is why we aren't using a crowbar." Corvus leaned close to the rusted pinholes and triggered <code class="inline-tag">[Forensic Appraisal]</code>.</p>
+          <p>Gold drafting lines bloomed across the stone. Inside the wall sat a pressurized rune-bellows fed by a copper channel straight from the Core. Two dozen corroded iron needles sat jammed behind lichen-cemented pressure plates, yet the Core faithfully pumped six Mana Units per wall—twenty-four a day—to hold all four manifolds at hair-trigger pressure.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[FORENSIC APPRAISAL — FLOOR 1 TRAP ARRAY (4x DART-WALLS)]
+  Registry Tag    : Active Defensive Munitions (Tier 1)
+  Condition       : 68% Corroded / 3 of 4 Triggers Jammed
+  Daily Upkeep    : 24.00 MU / day (6.00 MU each)
+  Last Delver Hit : 149 days ago (ROI: 0.00%)</code></pre></div>
+          <p>"A hundred and forty-nine days," Corvus said, offended. "Three thousand, five hundred and seventy-six Mana Units burned over five months to threaten an empty hallway."</p>
+          <p>"What can you do?" Bramble asked, amber flame dipping. "Demolishing registered traps takes a Rank-C Architect's sigil."</p>
+          <p>"I'm not demolishing them." Corvus drew a brisk chalk rectangle around the clogged ports and struck two diagonal retirement slashes through the center. "I'm reclassifying their operational status."</p>
+          <p>He focused on the glowing System ledger, citing Exchange Real-Estate Schedule Four, Section Nine: any fixed defensive installation over fifty percent obstructed with zero combat activations across ninety days qualified for immediate reclassification from <em>Active Munitions</em> to <em>Decommissioned Decorative Wall-Masonry — Unpowered</em>.</p>
+          <p>For three seconds, the vestibule held still. Then a crisp silver chime rang across Corvus's ears.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[LEDGER OF TRUE VALUE — Lv. 1: SUB-SKILL UNLOCKED]
+================================================================
+Trigger: Completed physical asset audit of Floor 1.
+New Sub-Skill: &gt;&gt;&gt; [LINE-ITEM RECLASSIFICATION] &lt;&lt;&lt;
+  - Legally re-tags bound dungeon assets into lower statutory
+    maintenance or tax brackets, subject to physical compliance.
+
+[RECLASSIFICATION EXECUTED — 4x FLOOR 1 DART-WALLS]
+  Old Bracket   : Active Defensive Munitions     (24.00 MU/day)
+  New Bracket   : Decorative Wall-Masonry (Off)   (0.00 MU/day)
+  DAILY SAVINGS : +24.00 MU / day
+================================================================</code></pre></div>
+          <p>Inside all four walls, a simultaneous <em>clunk-hiss</em> vented dead pressure. The copper glow winked dark.</p>
+          <p>Bramble skidded to a halt on wet stone, porcelain mask gaping between Corvus and the dead panels. "You just turned them off? Without paying a demolition fee?"</p>
+          <p>"They're still standing there," Corvus said, dusting chalk from his knuckles. "Just decorative holes now. Twenty-four Mana Units saved. Next."</p>
+          <p>He turned toward the central arch, where seven feet of rusted iron stood vibrating in combat readiness.</p>
+          <p>"Boss, no," Bramble hissed, tugging at his patched coat. "Leave Grit alone. The last receiver touched his shoulder bolt and got bounced off the cistern like wet laundry."</p>
+          <p>Corvus halted six feet before the hunched construct, keeping his chin politely tilted away from Grit's visor slit, and triggered <code class="inline-tag">[Forensic Appraisal]</code>.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[FORENSIC APPRAISAL — GRIT (Lv. 4 RUSTED VAULT-GOLEM)]
+  Registry Tag : Active Combat Sentinel (Overdrive Alert)
+  Daily Upkeep : 18.00 MU / day
+  Diagnostics  : Excessive mana-voltage frying shoulder actuators;
+                 welded strongbox-door arm misaligned by 11 degrees.
+  Compliance   : Eligible for Standby Gate-Custodian (7.00 MU/day).</code></pre></div>
+          <p>Eighteen Mana Units a day to roast the poor construct alive. Jagged amber sparks spat from Grit's left shoulder seam, where some long-dead bank smith had welded a thick iron strongbox door onto a severed arm. Every surge made Grit's heavy shoulders flinch.</p>
+          <p>"He's in pain," Corvus said quietly.</p>
+          <p>"Golems don't feel pain, boss. Just high-draw feedback rattling his gears."</p>
+          <p>"Semantics." Corvus picked up a flat palm-sized shard of dark shale near the cistern and laid it on the flags three feet before Grit's boots alongside a nub of chalk. Then he stepped back and looked calmly toward the iron visor—not a challenge, merely a supervisor conducting a shift handover.</p>
+          <p>Grit locked rigid. Amber light flared behind the slit. The massive strongbox door began rising with a shriek of dry metal—</p>
+          <p>"Hold," Corvus ordered cleanly, tapping his Blood-Debt Collar so administrative authority pulsed across the room. "Receiver's standing order. You are relieved from Continuous Combat-Alert Overdrive. Reclassifying bracket: Standby Gate-Custodian, Low-Draw Maintenance Duty."</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[RECLASSIFICATION EXECUTED — GRIT (Lv. 4 VAULT-GOLEM)]
+  Old Bracket   : Active Combat Sentinel (Overdrive)  (18.00 MU/day)
+  New Bracket   : Standby Gate-Custodian (Low-Draw)    (7.00 MU/day)
+  DAILY SAVINGS : +11.00 MU / day</code></pre></div>
+          <p>The searing glare across Grit's chest dropped instantly to soft ember-gold. The scorched-tallow stench faded. Grit stood frozen for two seconds, waiting for the next jagged shock to wrench his elbow.</p>
+          <p>None came.</p>
+          <p>Smoothly, without a single screech of metal, Grit lowered his strongbox-door arm. His four-fingered iron right hand flexed open and shut. Then the seven-foot construct bent one creaking knee, plucked the shale slab and tiny chalk stub from the floor, scratched five stiff block letters across the stone, and held it up toward Corvus.</p>
+          <p><code class="inline-tag">THANK.</code></p>
+          <p>Bramble's shutter dropped an inch. "Paint me copper. I didn't know he could spell."</p>
+          <p>"Former bank vault-golem," Corvus said, nodding briskly. "Likely watched clerks stamp coin bags. Grit—your shift is gate security and heavy lifting only. Nobody burns your joints on my watch. Keep the slate."</p>
+          <p>Grit tilted his iron head three degrees, tapped his strongbox arm twice against his chest—<em>clack-clack</em>—and tucked the shale slab neatly behind the rusted wheel-lock handle.</p>
+          <p>"Thirty-five Mana Units cut in ten minutes," Corvus said, striding toward the eastern corridor past empty alcoves and sealed utility doors. "Now for our biggest bleed: structural stabilization."</p>
+          <p>"Slow down, boss!" Bramble hurried after him, flame bobbing. "Turn off stabilization and twenty thousand tons of Oakhaven's lower ward flattens us into turnip mash!"</p>
+          <p>"I'm not turning it off." Corvus paused before the iron-banded timber doors blocking Floor One's western wing—four collapsed supply bays and two flooded barracks still drawing full ambient pressurization, damp-proofing, and lantern-moss sustainment as if a hundred delvers marched through every afternoon.</p>
+          <p>With <code class="inline-tag">[Forensic Appraisal]</code> sweeping the stone ribs across all three floors, Corvus checked the statutory tolerances. Sixty Mana Units a day paid for <em>Full Commercial Occupancy Stabilization</em>. Yet any dungeon below fifteen percent daily foot-traffic could invoke <strong>Imperial Structural Dormancy Statute 14-B</strong>: sealing unused auxiliary galleries behind chalked boundary seals, cutting moss-light to safety minimums, and focusing reinforcement strictly on load-bearing primary halls and core pillars.</p>
+          <p>"Load-bearing stays at one hundred percent," Corvus explained while scratching crisp statutory dormancy marks across the closed wing doors. "Cosmetic masonry repair and empty hallway lighting drop to zero. Even at thirty-two Mana Units a day, the ceiling won't budge a tenth of an inch."</p>
+          <p>He filed the change through <code class="inline-tag">[Line-Item Reclassification]</code>.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[RECLASSIFICATION EXECUTED — STRUCTURAL STABILIZATION (STATUTE 14-B)]
+  Old Bracket   : Full 3-Floor Commercial Occupancy  (60.00 MU/day)
+  New Bracket   : Dormant Primary Load-Bearing Only  (32.00 MU/day)
+  DAILY SAVINGS : +28.00 MU / day</code></pre></div>
+          <p>A low hum rolled under Corvus's boots as auxiliary vents snapped shut across the empty side wings. Green moss-sconces in unused alcoves winked out, leaving only the main vestibule, Core Chamber, and central stairwell dimly lit. The air turned two degrees colder—and noticeably cleaner.</p>
+          <p>"Sixty-three Mana Units saved," Corvus murmured. "One last Floor One item before we head downstairs."</p>
+          <p>He returned to the dry stone cistern. Huddled inside three damp puddles along its cracked rim sat three melon-sized blobs of olive-green jelly, each pulsing dimly with core mana. One slowly absorbed a dead beetle, paused five seconds, and wobbled sluggishly toward a patch of wall-lichen.</p>
+          <p>"Our fearsome Floor One combat squad," Corvus observed flatly. "Three Moss-Slimes. Nine Mana Units a day."</p>
+          <p>"Classic entry-level fauna!" Bramble protested weakly. "Delvers love poking 'em with copper spears!"</p>
+          <p>"Not when zero delvers exist." Corvus grabbed a splintered mop-handle beside the cistern and gently nudged the nearest olive blob over the rusted drainage grate below the dry spout. The slime squelched contentedly, stretched across the iron bars, and began digesting a crust of algae and rat leavings clogging the drain.</p>
+          <p>He prodded the other two onto the grate—neither showed the faintest desire to bite his boots—and triggered <code class="inline-tag">[Line-Item Reclassification]</code>: <em>Non-Combatant Sanitation Sump Units (Passive Organic Waste Disposal)</em>, fed by seepage and fauna debris rather than full Core sustainment.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>[RECLASSIFICATION EXECUTED — 3x FLOOR 1 MOSS-SLIMES]
+  Old Bracket   : Active Floor-1 Combatants          (9.00 MU/day)
+  New Bracket   : Non-Combatant Sanitation Sump      (3.00 MU/day)
+  DAILY SAVINGS : +6.00 MU / day</code></pre></div>
+          <p>The three slimes dimmed to a frugal flicker and settled happily over the iron bars like fat green sponges scrubbing centuries of lime-sludge.</p>
+          <p>Corvus wiped chalk from his hands and opened the revised Trial Balance.</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[VAULT-44: REVISED DAILY TRIAL BALANCE — 70:45:00 REMAINING]
+================================================================
+Current Core Reserve   :   135.00 MU (Collapse Floor: 50.00 MU)
+Burnable Runway Margin :    85.00 MU
+Outstanding Core Lien  : 1,200.00 MU
+
+PASSIVE REVENUE        :   +45.00 MU / day (Unchanged)
+
+REVISED EXPENSE SCHEDULE (DAILY BURN)
+  1. Structural Stabilization (Statute 14-B) .....  -32.00 MU/day
+  2. Active Trap Array (4x Dart-Walls — OFF) .....    0.00 MU/day
+  3. Sentinel Upkeep — Grit (Standby Custodian) ..   -7.00 MU/day
+  4. Fauna Spawn — 14x Tallow-Gnawer Rats (F1) ...  -14.00 MU/day
+  5. Fauna Spawn — 3x Moss-Slimes (Sanitation) ...   -3.00 MU/day
+  6. Entity Sustainment — Unbound Wraith (F2) ....  -25.00 MU/day
+  7. Imperial Base Property Tax (F-Rank Flat) ....  -30.00 MU/day
+----------------------------------------------------------------
+TOTAL DAILY BURN       :  -111.00 MU / day (SAVED: 69.00 MU/day!)
+NET DAILY MARGIN       :   -66.00 MU / day (-2.75 MU / hr)
+NEW PROJECTED SHATTER  :  30.9 HOURS (Up from 16.3 hours!)
+================================================================</code></pre></div>
+          <p>Bramble let out a rattling whistle that vibrated its brass shutter. "Sixty-nine Mana Units cut without shedding a drop of blood. Boss... my flame hasn't felt this steady in two winters."</p>
+          <p>"Don't celebrate yet," Corvus said coolly. "Burn dropped from one hundred eighty to one hundred eleven, cutting net bleed from negative one hundred thirty-five to negative sixty-six. We still die in thirty-one hours—and we still owe twelve hundred Mana Units in seventy hours and forty-five minutes."</p>
+          <p>He turned toward the dark, rubble-choked arch at the back of the vestibule, where broad stone steps plunged downward beneath a fractured lintel: <em>FLOOR 2 — THE CRACKED OSSUARY</em>.</p>
+          <p>"Why keep the fourteen rats?" Bramble asked as they approached.</p>
+          <p>"Because they're our only mobile fauna left on Floor One, and if we eventually charge delvers entry tolls, they'll need something alive to fight," Corvus replied. "Right now, our real bleed sits downstairs: a twenty-five-Mana ghost and a thirty-five-Mana stolen leyline tap. Fix both and we cut sixty units off our deficit in one stroke."</p>
+          <p>Half the stairwell arch was wedged shut with fallen limestone slabs from an old ceiling shift. Corvus beckoned Grit forward.</p>
+          <p>Silent and smooth without mana-surges roasting his elbow, the seven-foot golem studied the jammed slabs, slid the thick iron lip of his strongbox-door arm cleanly beneath the keystone block, and heaved four hundred pounds of limestone sideways onto the vestibule floor.</p>
+          <p>Clearing the fractured stairwell without triggering a secondary collapse took nearly four painstaking hours—Corvus verifying every load-bearing arch with <code class="inline-tag">[Forensic Appraisal]</code> and chalking safe clearance lines while Grit levered stones aside one by one.</p>
+          <p>By the time Grit lifted the last broken lintel clear and they stepped onto the frigid flags of Floor Two, the air had plunged another ten degrees.</p>
+          <p>The Cracked Ossuary smelled of dry chalk, stale parchment, and limestone dust. Arched wall niches packed with human-sized bone-racks flanked the gallery—except somebody had reorganized them by tensile thickness like timber stock in a carpenter's yard. Crisp white plumb-lines ran down every pillar beside sharp, furious marginalia:</p>
+          <p><em>Arch Span 3B: mortar mix 18% too sandy. Collapse risk within decade.</em></p>
+          <p><em>Keystone 4mm off-center—who licensed these bricklayers?</em></p>
+          <p>"Charming," Corvus muttered, stepping around a chalk floor-grid. "Bramble, raise your flame slightly. Grit, shield forward, slow pace. No swinging unless I say."</p>
+          <p><em>Clack-clack,</em> Grit answered softly, angling his strongbox door ahead of Corvus's coat.</p>
+          <p>A tight, rhythmic metallic hum pulsed from the central rotunda ahead—pressurized brass plumbing vibrating against deep stone.</p>
+          <p>They rounded the final bone-lined colonnade and stopped cold.</p>
+          <p>At the heart of the Ossuary stood a thick octagonal pillar of dark veined granite—Vault-44's primary leyline shaft rising toward the Core above. Floating six inches off the floor beside it was a translucent ink-blue shade wearing tattered scholar's drafting sleeves, a glowing spectral compass dangling from its left hand and a spectral T-square braced across its right arm.</p>
+          <p>Level Seven. <em>Unbound Wraith-Scribe</em>.</p>
+          <p>Yet the ghost was not pacing freely. A heavy iron-and-brass manacle clamped its left wrist, chained by three feet of rune-etched links to a gleaming, freshly bolted <strong>brass Siphon Conduit</strong> driven straight into the granite pillar like a parasite's beak.</p>
+          <p>Bright blue-white mana surged steadily out of the stone into the brass valve box and vanished upward through a narrow drilled bore-shaft toward Oakhaven's surface streets.</p>
+          <p>Corvus's <code class="inline-tag">[Forensic Appraisal]</code> flared crimson across the humming brass collar:</p>
+          <div class="sys-box-wrap"><pre class="sys-box"><code>================================================================
+[FORENSIC APPRAISAL — ILLEGAL LEYLINE SIPHON CONDUIT]
+================================================================
+Asset Type   : Unregistered Commercial Mana-Tap (Brass/Arcane)
+Current Draw : -35.00 MU / day (Diverted from Vault-44 Core)
+Mounting Age : ~420 Days (Active Continuous Theft)
+Anchor Rider : Linked to Wraith-Scribe Manacle (Signature Masking)
+================================================================</code></pre></div>
+          <p>The ink-blue ghost slowly turned in midair, hollow slate eyes narrowing with venomous exasperation at a skinny man in cracked spectacles, a brass lantern, and a one-armed bank golem.</p>
+          <p>"If you are another illiterate hedge-mage sent to tell me to 'wail louder at the stairs,'" the wraith snapped in a crisp, pedantic baritone that rattled the bone-racks, "I swear by the Third Principle of Load-Bearing Vaults, I will drive this T-square straight through your kneecaps."</p>
+          <p>Corvus barely heard the threat. Ignoring the freezing mist swirling around the wraith's sleeves, he stepped two paces closer to the pillar and squinted through his cracked left lens at the foundry stamp pressed cleanly into the brass siphon's main valve collar.</p>
+          <p>A crossed spear balanced over a merchant's coin-scale. Beneath it, two engraved initials: <strong>M. T.</strong></p>
+          <p>High Steward Malrik Thorne's personal guild sigil.</p>
+          <p>Corvus straightened slowly, adjusting his spectacles with ink-stained fingers while the humming pipe bled thirty-five Silver Marks a day straight up into the pocket of the man who had framed him.</p>
+          <p>"Not a hedge-mage," Corvus told the furious Level Seven ghost, holding up his stub of white chalk. "I'm the new Receiver. And I believe we share a grievance against the idiot who bolted cheap plumbing to your wrist."</p>
+
+            <div class="end-preview-box">
+              <h3>End of Official Free Preview (Chapters 1–2 &middot; 4,906 Words)</h3>
+              <p>You have reached the end of the official 9.4% free sample of <strong>The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets</strong> (Book 1 Complete: 20 Chapters, 52,027 words). In Chapters 3–20, Corvus audits the Level 7 Wraith-Scribe's expired indenture, dismantles High Steward Thorne's illegal leyline siphon, turns Vault-44 into Oakhaven's hottest boycott-proof franchise, and stages a courtroom-and-dungeon hostile takeover against the Gilded Spear Guild.</p>
+              <p style="margin-bottom:0; font-size:13px; opacity:0.88;"><strong>Release Status:</strong> Final audited EPUB3 complete (52,027 words). Launching exclusively on Amazon Kindle &amp; Kindle Unlimited ($4.99 USD). In compliance with Amazon KDP Select exclusivity guidelines, only this &le;10% sample (Chapters 1–2) is published on the open web.</p>
+            </div>
+
+            <div class="chapter-nav-bottom">
+              <button type="button" class="btn btn-sec" id="backToCh1">&larr; Back to Chapter 1</button>
+              <a class="btn" href="../index.html">Explore Marsh Ledger Tools &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide" style="margin-top:0;">
+      <h2 style="margin-top:0;">Mandatory Fiction Notice &amp; Edition Information</h2>
+      <div class="notice" style="margin-top:8px;">
+        <strong>Fiction Disclaimer:</strong> This work is entirely a work of fiction. All characters, guilds, dungeons, institutions, financial instruments, locations, and events portrayed herein are products of the author's imagination or are used fictitiously, and bear no relation to any real person, living or dead, or any real-world organization.
+      </div>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">
+        <strong>Title:</strong> The Sovereign Auditor: I Rebuilt a Bankrupt Dungeon with Spreadsheets (Book 1) &middot;
+        <strong>Author:</strong> K. M. Halcyon &middot;
+        <strong>Imprint:</strong> Marsh Ledger &middot;
+        <strong>Complete Volume 1:</strong> 20 Chapters / 52,027 words &middot;
+        <strong>Public Web Preview:</strong> Chapters 1–2 (4,906 words, 9.43% sample).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger &middot; K. M. Halcyon. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="../index.html">Tools Hub</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.ch-tab');
+      var panels = {
+        ch1: document.getElementById('panel-ch1'),
+        ch2: document.getElementById('panel-ch2')
+      };
+      var readerCard = document.getElementById('reader');
+      var readerBody = document.getElementById('readerBody');
+      var readerInner = document.getElementById('readerInner');
+      var fontSize = 18;
+
+      function switchChapter(id, shouldScroll) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle('active', k === id);
+        });
+        tabs.forEach(function (btn) {
+          var isAct = btn.getAttribute('data-ch') === id;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        if (shouldScroll && readerCard) {
+          readerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchChapter(btn.getAttribute('data-ch'), false);
+        });
+      });
+
+      var nextBtn = document.getElementById('nextToCh2');
+      if (nextBtn) nextBtn.addEventListener('click', function () { switchChapter('ch2', true); });
+      var backBtn = document.getElementById('backToCh1');
+      if (backBtn) backBtn.addEventListener('click', function () { switchChapter('ch1', true); });
+
+      document.getElementById('fontUp').addEventListener('click', function () {
+        fontSize = Math.min(23, fontSize + 1.5);
+        readerInner.style.fontSize = fontSize + 'px';
+      });
+      document.getElementById('fontDown').addEventListener('click', function () {
+        fontSize = Math.max(15, fontSize - 1.5);
+        readerInner.style.fontSize = fontSize + 'px';
+      });
+
+      var themeBtns = document.querySelectorAll('[data-theme]');
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-theme');
+          readerBody.classList.remove('theme-sepia', 'theme-night');
+          if (t === 'sepia') readerBody.classList.add('theme-sepia');
+          if (t === 'night') readerBody.classList.add('theme-night');
+          themeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
