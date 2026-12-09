@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube &amp; Shorts Sponsorship Rate Card Calculator (2026) — CPM, Integration Pricing &amp; Usage Rights</title>
+  <meta name="description" content="Calculate 2026 YouTube and Shorts sponsorship rates by average views, niche CPM, integration format (dedicated, 60s mid-roll, Shorts mention), paid usage rights, whitelisting, and exclusivity—with instant brand quote email copy, annual sponsor + AdSense projection, URL sharing, and CSV export." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/youtube-sponsorship-rate-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="YouTube &amp; Shorts Sponsorship Rate Card Calculator (2026)" />
+  <meta property="og:description" content="Price YouTube &amp; Shorts brand deals transparently with 2026 niche CPMs, usage rights, whitelisting, exclusivity, annual sponsor + AdSense totals, and a ready-to-send brand quote email." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/youtube-sponsorship-rate-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="YouTube &amp; Shorts Sponsorship Rate Card Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side rate card calculator for YouTube &amp; Shorts sponsorships: Low/Target/Premium pricing, effective CPM, usage rights, brand pitch email, and CSV export." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 560px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
+    .tier-card.target { background: var(--accent-soft); border-color: #a7f3d0; }
+    .tier-card .t-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .tier-card.target .t-label { color: var(--accent-dark); }
+    .tier-card .t-val { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-top: 2px; }
+    .tier-card.target .t-val { color: var(--accent-dark); }
+    .tier-card .t-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .quote-box { width: 100%; min-height: 225px; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; line-height: 1.55; resize: vertical; }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .stack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 300px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "YouTube & Shorts Sponsorship Rate Card Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/youtube-sponsorship-rate-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side YouTube and Shorts sponsorship pricing calculator modeling niche CPM, integration format, paid usage rights, whitelisting, exclusivity, annual sponsor plus AdSense revenue, brand quote email generation, and CSV export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate a fair YouTube sponsorship rate in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with your realistic 30-day average views per video (excluding viral outliers), divide by 1,000, and multiply by your niche CPM ($15-$25 for gaming/lifestyle, $35-$65+ for B2B SaaS, AI, and finance). Then apply format multipliers for a 60-second mid-roll, dedicated video, or Shorts mention, and add separate fees for paid usage rights, whitelisting, and category exclusivity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much should creators charge for paid usage rights and whitelisting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Industry standard add-ons typically price 30-day paid usage rights at 25% of the base integration fee, 90-day usage at 55%, and 365-day usage at 120%. Creator whitelisting (allowing the brand to run paid ads through the creator handle) generally adds another 20% for 30 days or 45% for 90 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are YouTube Shorts sponsorships priced differently from long-form integrations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shorts generate high impression velocity with shorter viewer attention spans and lower outbound click intent than a 60-second mid-roll integration. Creators typically price Shorts mentions at 35% to 55% of long-form CPM benchmarks, or bundle multiple Shorts plus pinned-comment links and paid usage rights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this rate card calculator store my channel analytics or brand quotes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every calculation, SVG chart, brand quote email draft, shareable URL, and CSV download executes 100% locally in your browser with zero login and zero server tracking."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="youtube-sponsorship-rate-calculator.html" class="active">Sponsor Rate</a>
+        <a href="youtube-shorts-rpm-revenue-calculator.html">Shorts RPM</a>
+        <a href="ai-content-stack-roi-calculator.html">AI Stack ROI</a>
+        <a href="shorts-repurposing-roi-calculator.html">Shorts ROI</a>
+        <a href="creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">2026 Creator Monetization · Rate Card &amp; Usage Rights · 100% Client-Side</span>
+      <h1>YouTube &amp; Shorts Sponsorship Rate Card Calculator (2026)</h1>
+      <p class="lead">Price brand integrations transparently across average views, niche CPM, format (Dedicated, 60s Mid-Roll, or Shorts Mention), paid usage rights, whitelisting, and exclusivity—complete with annual sponsor + AdSense revenue projections, a ready-to-send brand quote email, shareable scenario URLs, and CSV export.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Deal Parameters &amp; Rights Add-Ons</h2>
+        <div class="preset-bar" role="group" aria-label="Creator sponsorship presets">
+          <button type="button" class="pill-btn active" data-preset="ai_shorts">AI/Tech Shorts (50K avg)</button>
+          <button type="button" class="pill-btn" data-preset="b2b_saas">B2B SaaS Long-Form (25K avg)</button>
+          <button type="button" class="pill-btn" data-preset="lifestyle">Lifestyle (100K avg)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="avgViews">Avg Views per Sponsored Video</label>
+            <input id="avgViews" type="number" min="500" max="50000000" step="1000" value="50000" />
+          </div>
+          <div class="field">
+            <label for="niche">Channel Niche Benchmark</label>
+            <select id="niche">
+              <option value="ai_tech" selected>AI / Tech / Dev ($38 CPM)</option>
+              <option value="saas">B2B SaaS / Software ($50 CPM)</option>
+              <option value="finance">Finance / Investing ($46 CPM)</option>
+              <option value="lifestyle">Lifestyle / Productivity ($22 CPM)</option>
+              <option value="gaming">Gaming / Entertainment ($16 CPM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="baseCpm">Editable Base CPM ($ / 1K views)</label>
+            <input id="baseCpm" type="number" min="2" max="250" step="1" value="38" />
+          </div>
+          <div class="field">
+            <label for="placement">Integration Format</label>
+            <select id="placement">
+              <option value="shorts" selected>Shorts Mention (30–60s · 0.45x)</option>
+              <option value="midroll60">Mid-Roll Integration (60–90s · 1.00x)</option>
+              <option value="dedicated">Dedicated Video Review (2.20x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-label">Licensing, Ad Whitelisting &amp; Exclusivity</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="usageRights">Paid Usage Rights</label>
+            <select id="usageRights">
+              <option value="0">None — Organic Only (+0%)</option>
+              <option value="30" selected>30 Days Paid Usage (+25%)</option>
+              <option value="90">90 Days Paid Usage (+55%)</option>
+              <option value="365">365 Days / Annual (+120%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="whitelisting">Creator Whitelisting / Spark</label>
+            <select id="whitelisting">
+              <option value="0">None (+0%)</option>
+              <option value="30" selected>30 Days Whitelisting (+20%)</option>
+              <option value="90">90 Days Whitelisting (+45%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="exclusivity">Category Exclusivity</label>
+            <select id="exclusivity">
+              <option value="0" selected>None (+0%)</option>
+              <option value="30">30 Days Exclusive (+20%)</option>
+              <option value="60">60 Days Exclusive (+35%)</option>
+              <option value="90">90 Days Exclusive (+50%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dealsPerMonth">Sponsored Deals / Month</label>
+            <input id="dealsPerMonth" type="number" min="0" max="60" step="1" value="4" />
+          </div>
+        </div>
+
+        <div class="sec-label">Annual AdSense + Sponsor Blend</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="monthlyAdViews">Total Monthly Channel Views</label>
+            <input id="monthlyAdViews" type="number" min="0" max="500000000" step="10000" value="1200000" />
+          </div>
+          <div class="field">
+            <label for="adsenseRpm">AdSense RPM ($ / 1K views)</label>
+            <input id="adsenseRpm" type="number" min="0" max="80" step="0.05" value="0.14" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copyQuote" type="button">Copy Brand Quote Email</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="copyLink" type="button">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recommended Rate Card &amp; Annual Mix</h2>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="t-label">Low / Floor</div>
+            <div class="t-val" id="k-low">$0</div>
+            <div class="t-sub" id="k-low-cpm">$0.00 eff. CPM</div>
+          </div>
+          <div class="tier-card target">
+            <div class="t-label">Target Rate</div>
+            <div class="t-val" id="k-target">$0</div>
+            <div class="t-sub" id="k-target-cpm">$0.00 eff. CPM</div>
+          </div>
+          <div class="tier-card">
+            <div class="t-label">Premium / Anchor</div>
+            <div class="t-val" id="k-prem">$0</div>
+            <div class="t-sub" id="k-prem-cpm">$0.00 eff. CPM</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Annual Combined Revenue</div>
+            <div class="kpi-val" id="k-ann-tot">$0</div>
+            <div class="kpi-sub" id="k-mo-tot">$0/mo (Sponsors + AdSense)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Effective Deal CPM</div>
+            <div class="kpi-val" id="k-eff-cpm">$0.00</div>
+            <div class="kpi-sub" id="k-addon-pct">Rights &amp; add-ons: +0%</div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Annual Sponsors</span>
+            <div class="bar-track"><div class="bar-fill" id="b-spons" style="width:80%"></div></div>
+            <strong id="v-spons">$0/yr</strong>
+          </div>
+          <div class="bar-row">
+            <span>Annual AdSense</span>
+            <div class="bar-track"><div class="bar-fill alt" id="b-ads" style="width:20%"></div></div>
+            <strong id="v-ads">$0/yr</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Quote Line-Item Breakdown</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th class="num">Low</th>
+                <th class="num">Target</th>
+                <th class="num">Premium</th>
+              </tr>
+            </thead>
+            <tbody id="rateRows"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:18px;">12-Month Cumulative Creator Revenue</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="revChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>Sponsors + AdSense Combined</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>AdSense Baseline Only</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Ready-to-Send Brand Quote Email</h3>
+        <textarea id="quoteEmail" class="quote-box" readonly aria-label="Generated brand sponsorship quote email"></textarea>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Creator Sponsorship Operations Stack (2026)</div>
+      <h2 style="margin:0 0 6px;">Deliver Brand Deals Faster &amp; Capture Inbound Briefs Cleanly</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Professionalize sponsor intake, repurpose long-form integrations into bonus vertical deliverables, localize audio reads, and verify captions offline before sending final brand cuts.</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs — Voiceover &amp; Multilingual Reads</h4>
+            <p>Produce clean studio-grade voiceovers, ad-read alt takes, and localized sponsor versions without studio re-booking.</p>
+          </div>
+          <a class="btn" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip — Upsell Shorts Cutdowns</h4>
+            <p>Turn a 60-second mid-roll or dedicated review into bonus vertical Shorts &amp; Reels clips to increase deal size by 20%–40%.</p>
+          </div>
+          <a class="btn" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally — Brand Deal Intake Forms</h4>
+            <p>Collect sponsor budgets, target launch dates, talking points, and usage-rights requirements in one clean form (unlimited free forms).</p>
+          </div>
+          <a class="btn" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Build Sponsor Form Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Tools — One-Time QA Packs</h4>
+            <p>Verify deliverables locally before brand handoff: <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Caption Check Desk ($5)</a>, <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">JSON i18n QA Guard ($7.99)</a>, <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Table Check Desk ($5)</a>, plus upcoming Pack #4 <strong>AI Agent &amp; LLM Cost Auditor CLI ($7.99)</strong> (<a href="guides/llm-agent-log-auditor-guide-2026.html">read audit spec</a>).</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/" target="_blank" rel="noopener">Browse Offline Desk Packs &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you subscribe to a paid plan, at no extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>2026 YouTube &amp; Shorts Sponsorship Pricing Playbook</h2>
+      <p>Most creators underprice sponsorships by quoting a single flat fee that quietly gives away perpetual ad usage, whitelisting, and category exclusivity for free. Separating your <strong>base organic integration fee</strong> from <strong>commercial licensing add-ons</strong> protects your margin and gives brand marketers clear levers to hit their budget.</p>
+      <ul>
+        <li><strong>Anchor on Median 30-Day Views, Not Peak Outliers:</strong> Brands audit your last 8–10 uploads. Pricing on realistic average views builds repeat-booking trust and prevents awkward make-good negotiations.</li>
+        <li><strong>Never Bundle Perpetual Usage Rights by Default:</strong> If a performance marketer runs your 30-second clip as a paid YouTube or Meta ad for 90 days, your likeness is replacing an agency shoot. Always time-box paid usage to 30, 90, or 365 days.</li>
+        <li><strong>Close the Gap Between AdSense RPM and Brand Deals:</strong> On YouTube Shorts, ad-share RPM often sits between $0.05 and $0.18 per 1,000 views. Closing just 2 to 4 structured niche integrations per month frequently generates <strong>5x to 25x</strong> more annual income than Shorts ad revenue alone. Pair this rate card with our <a href="youtube-shorts-rpm-revenue-calculator.html">YouTube Shorts &amp; Affiliate RPM Calculator</a> to model your complete revenue stack.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do you calculate a fair YouTube sponsorship rate in 2026?</h3>
+        <p>Divide your average 30-day views per video by 1,000, multiply by your niche CPM benchmark ($16–$22 for gaming/lifestyle, $38–$55+ for AI, B2B SaaS, and finance), adjust for format (Shorts mention vs. 60s mid-roll vs. dedicated review), and itemize usage rights, whitelisting, and exclusivity separately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much should creators charge for paid usage rights and whitelisting?</h3>
+        <p>Standard 2026 rate cards add +25% for 30-day paid usage, +55% for 90-day usage, and +120% for 365-day usage. Whitelisting (running paid media directly through the creator account) typically adds +20% for 30 days or +45% for 90 days.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why are YouTube Shorts sponsorships priced differently from long-form integrations?</h3>
+        <p>Shorts have higher view counts per upload but shorter watch sessions and lower link-click friction than dedicated or mid-roll long-form segments. Most creators price Shorts at roughly 0.45x of long-form CPM and upsell multi-clip bundles or paid ad usage rights.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this calculator store my channel numbers or brand quote text?</h3>
+        <p>No. All math, SVG rendering, quote email templates, URL share strings, and CSV downloads run locally inside your browser with zero login and zero data transmission.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator Monetization &amp; FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="youtube-shorts-rpm-revenue-calculator.html">Shorts &amp; Affiliate RPM Calculator<small>Ad-share RPM + affiliate conversion math</small></a>
+        <a class="cross-link" href="ai-content-stack-roi-calculator.html">AI Content Stack ROI Calculator<small>Compare AI production vs outsourcing</small></a>
+        <a class="cross-link" href="shorts-repurposing-roi-calculator.html">Shorts Repurposing ROI<small>Long-form to vertical clip unit economics</small></a>
+        <a class="cross-link" href="ai-voiceover-dubbing-cost-calculator.html">AI Voiceover &amp; Dubbing Cost<small>Character billing &amp; multilingual dubbing</small></a>
+        <a class="cross-link" href="creator-funnel-cost-calculator.html">Creator SaaS Stack Audit<small>Cut redundant creator subscriptions</small></a>
+        <a class="cross-link" href="index.html">All 22 Marsh Ledger Tools<small>Browse full B2B &amp; creator calculator hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var NICHE_CPM = {
+      ai_tech: { label: "AI / Tech / Dev", cpm: 38 },
+      saas: { label: "B2B SaaS / Software", cpm: 50 },
+      finance: { label: "Finance / Investing", cpm: 46 },
+      lifestyle: { label: "Lifestyle / Productivity", cpm: 22 },
+      gaming: { label: "Gaming / Entertainment", cpm: 16 }
+    };
+
+    var PLACEMENTS = {
+      shorts: { label: "YouTube Shorts Mention (30-60s)", mult: 0.45 },
+      midroll60: { label: "Mid-Roll Integration (60-90s)", mult: 1.00 },
+      dedicated: { label: "Dedicated Video Review", mult: 2.20 }
+    };
+
+    var USAGE_PCT = { "0": 0, "30": 0.25, "90": 0.55, "365": 1.20 };
+    var WHITE_PCT = { "0": 0, "30": 0.20, "90": 0.45 };
+    var EXCL_PCT = { "0": 0, "30": 0.20, "60": 0.35, "90": 0.50 };
+
+    var FIELDS = [
+      "avgViews", "niche", "baseCpm", "placement",
+      "usageRights", "whitelisting", "exclusivity",
+      "dealsPerMonth", "monthlyAdViews", "adsenseRpm"
+    ];
+
+    var PRESETS = {
+      ai_shorts: {
+        avgViews: 50000, niche: "ai_tech", baseCpm: 38, placement: "shorts",
+        usageRights: "30", whitelisting: "30", exclusivity: "0",
+        dealsPerMonth: 4, monthlyAdViews: 1200000, adsenseRpm: 0.14
+      },
+      b2b_saas: {
+        avgViews: 25000, niche: "saas", baseCpm: 50, placement: "midroll60",
+        usageRights: "90", whitelisting: "0", exclusivity: "30",
+        dealsPerMonth: 2, monthlyAdViews: 150000, adsenseRpm: 14.50
+      },
+      lifestyle: {
+        avgViews: 100000, niche: "lifestyle", baseCpm: 22, placement: "midroll60",
+        usageRights: "30", whitelisting: "30", exclusivity: "30",
+        dealsPerMonth: 2, monthlyAdViews: 600000, adsenseRpm: 4.20
+      }
+    };
+
+    var latest = null;
+
+    function el(id) { return document.getElementById(id); }
+    function num(id) {
+      var v = parseFloat(el(id).value);
+      return isFinite(v) && v >= 0 ? v : 0;
+    }
+    function fmtUsd(v) {
+      return "$" + Math.round(v).toLocaleString("en-US");
+    }
+    function fmtUsd2(v) {
+      return "$" + v.toFixed(2);
+    }
+    function fmtCompact(v) {
+      if (v >= 1000000) return (v / 1000000).toFixed(1) + "M";
+      if (v >= 1000) return Math.round(v / 1000).toLocaleString("en-US") + "K";
+      return Math.round(v).toLocaleString("en-US");
+    }
+
+    function readInputs() {
+      return {
+        avgViews: Math.max(500, num("avgViews")),
+        niche: el("niche").value,
+        baseCpm: Math.max(1, num("baseCpm")),
+        placement: el("placement").value,
+        usageRights: el("usageRights").value,
+        whitelisting: el("whitelisting").value,
+        exclusivity: el("exclusivity").value,
+        dealsPerMonth: num("dealsPerMonth"),
+        monthlyAdViews: num("monthlyAdViews"),
+        adsenseRpm: num("adsenseRpm")
+      };
+    }
+
+    function renderSvg(moSpons, moAds) {
+      var W = 520, H = 185;
+      var padL = 58, padR = 20, padT = 18, padB = 30;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var moTotal = moSpons + moAds;
+      var maxVal = Math.max(100, moTotal * 12);
+
+      function xAt(m) { return padL + ((m - 1) / 11) * plotW; }
+      function yAt(v) { return padT + plotH - (v / maxVal) * plotH; }
+
+      var totPts = [];
+      var adsPts = [];
+      var areaPts = [];
+      for (var m = 1; m <= 12; m++) {
+        totPts.push(xAt(m).toFixed(1) + "," + yAt(moTotal * m).toFixed(1));
+        adsPts.push(xAt(m).toFixed(1) + "," + yAt(moAds * m).toFixed(1));
+      }
+      for (var a = 1; a <= 12; a++) {
+        areaPts.push(xAt(a).toFixed(1) + "," + yAt(moTotal * a).toFixed(1));
+      }
+      for (var b = 12; b >= 1; b--) {
+        areaPts.push(xAt(b).toFixed(1) + "," + yAt(moAds * b).toFixed(1));
+      }
+
+      var grid = "";
+      for (var g = 0; g <= 4; g++) {
+        var val = (maxVal / 4) * g;
+        var y = yAt(val);
+        grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#64748b">' + fmtUsd(val) + '</text>';
+      }
+
+      var xLabels = "";
+      [1, 3, 6, 9, 12].forEach(function (mo) {
+        xLabels += '<text x="' + xAt(mo).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="#64748b">M' + mo + '</text>';
+      });
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="12-month cumulative sponsorship and AdSense revenue chart">' +
+        grid + xLabels +
+        '<polygon points="' + areaPts.join(" ") + '" fill="rgba(5,150,105,0.14)" />' +
+        '<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="' + adsPts.join(" ") + '" />' +
+        '<polyline fill="none" stroke="#059669" stroke-width="2.6" points="' + totPts.join(" ") + '" />' +
+        '<circle cx="' + xAt(12).toFixed(1) + '" cy="' + yAt(moAds * 12).toFixed(1) + '" r="3.8" fill="#2563eb" />' +
+        '<circle cx="' + xAt(12).toFixed(1) + '" cy="' + yAt(moTotal * 12).toFixed(1) + '" r="4.2" fill="#059669" />' +
+        '</svg>';
+
+      el("revChart").innerHTML = svg;
+      var sponsShare = moTotal > 0 ? Math.round((moSpons / moTotal) * 100) : 0;
+      el("chartNote").textContent = "Sponsors = " + sponsShare + "% of annual revenue";
+    }
+
+    function buildQuoteEmail(d, baseFee, usageFee, whiteFee, exclFee, targetTotal, bundle3Total) {
+      var plc = PLACEMENTS[d.placement] || PLACEMENTS.midroll60;
+      var nicheMeta = NICHE_CPM[d.niche] || NICHE_CPM.ai_tech;
+      var lines = [
+        "Subject: Partnership Proposal & 2026 Rate Card — " + plc.label,
+        "",
+        "Hi [Brand Partner Name],",
+        "",
+        "Thanks for reaching out about sponsoring an upcoming upload! Based on our recent 30-day average of ~" +
+          d.avgViews.toLocaleString("en-US") + " views per video in the " + nicheMeta.label +
+          " niche, here is our transparent 2026 rate breakdown:",
+        "",
+        "Deliverable & Licensing Breakdown:",
+        "- Base Deliverable (" + plc.label + "): " + fmtUsd(baseFee)
+      ];
+      if (usageFee > 0) {
+        lines.push("- Paid Usage Rights (" + d.usageRights + " days): " + fmtUsd(usageFee));
+      } else {
+        lines.push("- Paid Usage Rights: Organic channel distribution only ($0)");
+      }
+      if (whiteFee > 0) {
+        lines.push("- Creator Whitelisting / Spark Access (" + d.whitelisting + " days): " + fmtUsd(whiteFee));
+      }
+      if (exclFee > 0) {
+        lines.push("- Category Exclusivity (" + d.exclusivity + " days): " + fmtUsd(exclFee));
+      }
+      lines.push(
+        "",
+        "Total Single Integration Quote: " + fmtUsd(targetTotal) + " (Effective CPM: " + fmtUsd2(targetTotal / (d.avgViews / 1000)) + ")",
+        "Optional 3-Video Bundle (10% Multi-Drop Discount): " + fmtUsd(bundle3Total) + " (" + fmtUsd(bundle3Total / 3) + "/integration)",
+        "",
+        "Standard terms: 50% deposit upon script brief sign-off, 50% net-15 after go-live. Includes custom tracking link, pinned comment CTA, and 1 round of factual script revisions.",
+        "",
+        "Let me know your target launch window and whether you'd like to lock in a single slot or a 3-drop package.",
+        "",
+        "Best,",
+        "[Your Channel Name]"
+      );
+      return lines.join("\n");
+    }
+
+    function calc() {
+      var d = readInputs();
+      var plc = PLACEMENTS[d.placement] || PLACEMENTS.midroll60;
+      var baseFee = (d.avgViews / 1000) * d.baseCpm * plc.mult;
+
+      var uPct = USAGE_PCT[d.usageRights] || 0;
+      var wPct = WHITE_PCT[d.whitelisting] || 0;
+      var ePct = EXCL_PCT[d.exclusivity] || 0;
+
+      var usageFee = baseFee * uPct;
+      var whiteFee = baseFee * wPct;
+      var exclFee = baseFee * ePct;
+
+      var targetTotal = baseFee + usageFee + whiteFee + exclFee;
+      var lowMult = 0.80;
+      var premMult = 1.30;
+      var lowTotal = targetTotal * lowMult;
+      var premTotal = targetTotal * premMult;
+
+      var effCpmTarget = targetTotal / (d.avgViews / 1000);
+      var effCpmLow = lowTotal / (d.avgViews / 1000);
+      var effCpmPrem = premTotal / (d.avgViews / 1000);
+      var addonPctTotal = Math.round((uPct + wPct + ePct) * 100);
+
+      var moSpons = targetTotal * d.dealsPerMonth;
+      var annSpons = moSpons * 12;
+      var moAds = (d.monthlyAdViews / 1000) * d.adsenseRpm;
+      var annAds = moAds * 12;
+      var moComb = moSpons + moAds;
+      var annComb = annSpons + annAds;
+
+      el("k-low").textContent = fmtUsd(lowTotal);
+      el("k-low-cpm").textContent = fmtUsd2(effCpmLow) + " eff. CPM";
+      el("k-target").textContent = fmtUsd(targetTotal);
+      el("k-target-cpm").textContent = fmtUsd2(effCpmTarget) + " eff. CPM";
+      el("k-prem").textContent = fmtUsd(premTotal);
+      el("k-prem-cpm").textContent = fmtUsd2(effCpmPrem) + " eff. CPM";
+
+      el("k-ann-tot").textContent = fmtUsd(annComb);
+      el("k-mo-tot").textContent = fmtUsd(moComb) + "/mo (" + fmtUsd(moSpons) + " sponsors + " + fmtUsd(moAds) + " AdSense)";
+      el("k-eff-cpm").textContent = fmtUsd2(effCpmTarget);
+      el("k-addon-pct").textContent = "Rights & add-ons: +" + addonPctTotal + "% over base";
+
+      var maxBar = Math.max(1, annSpons, annAds);
+      el("b-spons").style.width = Math.max(3, Math.round((annSpons / maxBar) * 100)) + "%";
+      el("b-ads").style.width = Math.max(3, Math.round((annAds / maxBar) * 100)) + "%";
+      el("v-spons").textContent = fmtUsd(annSpons) + "/yr";
+      el("v-ads").textContent = fmtUsd(annAds) + "/yr";
+
+      var rows = [
+        { name: "Base Integration (" + plc.label + ")", val: baseFee, cls: "" },
+        { name: "Paid Usage Rights (" + (d.usageRights === "0" ? "Organic" : d.usageRights + "d") + ")", val: usageFee, cls: "" },
+        { name: "Creator Whitelisting (" + (d.whitelisting === "0" ? "None" : d.whitelisting + "d") + ")", val: whiteFee, cls: "" },
+        { name: "Category Exclusivity (" + (d.exclusivity === "0" ? "None" : d.exclusivity + "d") + ")", val: exclFee, cls: "" },
+        { name: "Total Quote per Integration", val: targetTotal, cls: "row-best" }
+      ];
+
+      el("rateRows").innerHTML = rows.map(function (r) {
+        return '<tr class="' + r.cls + '">' +
+          '<td>' + r.name + '</td>' +
+          '<td class="num">' + fmtUsd(r.val * lowMult) + '</td>' +
+          '<td class="num">' + fmtUsd(r.val) + '</td>' +
+          '<td class="num">' + fmtUsd(r.val * premMult) + '</td>' +
+          '</tr>';
+      }).join("");
+
+      renderSvg(moSpons, moAds);
+
+      var bundle3Total = targetTotal * 3 * 0.90;
+      var emailText = buildQuoteEmail(d, baseFee, usageFee, whiteFee, exclFee, targetTotal, bundle3Total);
+      el("quoteEmail").value = emailText;
+
+      latest = {
+        inputs: d,
+        plc: plc,
+        baseFee: baseFee,
+        usageFee: usageFee,
+        whiteFee: whiteFee,
+        exclFee: exclFee,
+        lowTotal: lowTotal,
+        targetTotal: targetTotal,
+        premTotal: premTotal,
+        effCpmTarget: effCpmTarget,
+        annSpons: annSpons,
+        annAds: annAds,
+        annComb: annComb,
+        rows: rows,
+        emailText: emailText
+      };
+    }
+
+    function applyPreset(name) {
+      var p = PRESETS[name];
+      if (!p) return;
+      FIELDS.forEach(function (k) { el(k).value = p[k]; });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-preset") === name);
+      });
+      calc();
+    }
+
+    function loadFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      var loadedAny = false;
+      FIELDS.forEach(function (k) {
+        if (params.has(k)) {
+          var raw = params.get(k);
+          var node = el(k);
+          if (node.tagName === "SELECT") {
+            for (var i = 0; i < node.options.length; i++) {
+              if (node.options[i].value === raw) {
+                node.value = raw;
+                loadedAny = true;
+                break;
+              }
+            }
+          } else {
+            var v = parseFloat(raw);
+            if (isFinite(v) && v >= 0) {
+              node.value = v;
+              loadedAny = true;
+            }
+          }
+        }
+      });
+      if (loadedAny) {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+      }
+    }
+
+    function flashBtn(id, label) {
+      var btn = el(id);
+      var orig = btn.textContent;
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = orig; }, 1800);
+    }
+
+    function copyText(text, btnId, okLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          flashBtn(btnId, okLabel);
+        }, function () {
+          fallbackCopy(text, btnId, okLabel);
+        });
+      } else {
+        fallbackCopy(text, btnId, okLabel);
+      }
+    }
+
+    function fallbackCopy(text, btnId, okLabel) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      flashBtn(btnId, okLabel);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyPreset(btn.getAttribute("data-preset"));
+      });
+    });
+
+    el("niche").addEventListener("change", function () {
+      var meta = NICHE_CPM[el("niche").value];
+      if (meta) {
+        el("baseCpm").value = meta.cpm;
+      }
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      calc();
+    });
+
+    FIELDS.forEach(function (id) {
+      if (id === "niche") return;
+      var evt = el(id).tagName === "SELECT" ? "change" : "input";
+      el(id).addEventListener(evt, function () {
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        calc();
+      });
+    });
+
+    el("copyQuote").addEventListener("click", function () {
+      if (!latest) return;
+      copyText(latest.emailText, "copyQuote", "Quote Email Copied!");
+    });
+
+    el("copyLink").addEventListener("click", function () {
+      var params = new URLSearchParams();
+      FIELDS.forEach(function (k) { params.set(k, el(k).value); });
+      var url = window.location.origin + window.location.pathname + "?" + params.toString();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "?" + params.toString());
+      }
+      copyText(url, "copyLink", "URL Copied!");
+    });
+
+    el("exportCsv").addEventListener("click", function () {
+      if (!latest) return;
+      var lines = [["Component", "Low USD", "Target USD", "Premium USD"]];
+      latest.rows.forEach(function (r) {
+        lines.push([
+          '"' + r.name.replace(/"/g, '""') + '"',
+          (r.val * 0.80).toFixed(2),
+          r.val.toFixed(2),
+          (r.val * 1.30).toFixed(2)
+        ]);
+      });
+      lines.push([]);
+      lines.push(["Metric", "Value", "", ""]);
+      lines.push(["Avg Views per Video", latest.inputs.avgViews, "", ""]);
+      lines.push(["Base CPM USD", latest.inputs.baseCpm.toFixed(2), "", ""]);
+      lines.push(["Effective Target CPM USD", latest.effCpmTarget.toFixed(2), "", ""]);
+      lines.push(["Deals per Month", latest.inputs.dealsPerMonth, "", ""]);
+      lines.push(["Annual Sponsorship Revenue USD", latest.annSpons.toFixed(2), "", ""]);
+      lines.push(["Annual AdSense Revenue USD", latest.annAds.toFixed(2), "", ""]);
+      lines.push(["Annual Combined Creator Revenue USD", latest.annComb.toFixed(2), "", ""]);
+
+      var csv = lines.map(function (row) { return row.join(","); }).join("\r\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "youtube-sponsorship-rate-card-2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      flashBtn("exportCsv", "CSV Downloaded");
+    });
+
+    loadFromUrl();
+    calc();
+  })();
+  </script>
+</body>
+</html>
