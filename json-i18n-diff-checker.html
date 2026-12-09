@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JSON / i18n Key Diff &amp; Placeholder QA Checker — Marsh Ledger Tools</title>
+  <meta name="description" content="Free browser-only JSON and i18n localization QA checker. Instantly detect missing translation keys, orphan keys, broken {var}/{{var}}/%s placeholders, HTML tag mismatches, and empty values without uploading private locale files." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/json-i18n-diff-checker.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    textarea.code-box {
+      width: 100%;
+      min-height: 250px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #0f172a;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+    textarea.code-box:focus { outline: 2px solid rgba(5, 150, 105, 0.35); border-color: var(--accent); }
+    .split-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .split-inputs { grid-template-columns: 1fr; } }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    @media (max-width: 720px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    .tag.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .tag.info { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .err-banner { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 14px; display: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; word-break: break-all; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 12px 0; font-size: 13px; color: var(--muted); }
+    .opt-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: var(--ink); }
+    .upsell-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JSON / i18n Key Diff & Placeholder QA Checker",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/json-i18n-diff-checker.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Browser-only i18n JSON key diff and placeholder validator for localization teams and frontend engineers."
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="json-i18n-diff-checker.html" class="active">JSON i18n QA</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Developer Utility · 100% Client-Side · Zero File Uploads</span>
+      <h1>JSON / i18n Key Diff &amp; Placeholder QA Checker</h1>
+      <p class="lead">Compare a source locale file (e.g., <code>en.json</code>) against any target translation JSON directly in your browser. Catch missing keys, extra keys, empty strings, broken interpolation variables (<code>{name}</code>, <code>{{count}}</code>, <code>%s</code>, <code>${id}</code>), and mismatched HTML tags before release.</p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">1. Paste Source &amp; Target Locale JSON</h2>
+        <div class="preset-bar" style="margin:0;">
+          <button type="button" class="pill-btn active" id="preset-i18next">Preset: i18next / React</button>
+          <button type="button" class="pill-btn" id="preset-printf">Preset: printf / Mobile</button>
+          <button type="button" class="pill-btn" id="preset-clean">Preset: Passing Clean</button>
+        </div>
+      </div>
+
+      <div id="parse-error" class="err-banner" role="alert"></div>
+
+      <div class="split-inputs">
+        <div class="field" style="margin-bottom:0;">
+          <label for="src-json">Source Locale (Reference, e.g. en.json) <small id="src-meta"></small></label>
+          <textarea id="src-json" class="code-box" spellcheck="false" aria-label="Source JSON"></textarea>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="tgt-json">Target Locale (Translation, e.g. ko.json) <small id="tgt-meta"></small></label>
+          <textarea id="tgt-json" class="code-box" spellcheck="false" aria-label="Target JSON"></textarea>
+        </div>
+      </div>
+
+      <div class="opt-row">
+        <label><input type="checkbox" id="opt-same" checked /> Flag identical non-trivial strings (possible untranslated copy)</label>
+        <label><input type="checkbox" id="opt-html" checked /> Check inline HTML/JSX tag parity (&lt;b&gt;, &lt;0&gt;, &lt;a&gt;)</label>
+        <label><input type="checkbox" id="opt-extra" checked /> Flag extra / orphan keys in target</label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-run">Run Localization QA</button>
+        <button type="button" class="btn btn-sec" id="btn-download-report">Download QA Report (.json)</button>
+        <button type="button" class="btn btn-sec" id="btn-download-stub">Download Missing Keys Stub (.json)</button>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi primary">
+          <div class="kpi-label">Key Coverage</div>
+          <div class="kpi-val" id="kpi-cov">—</div>
+          <div class="kpi-sub" id="kpi-cov-sub">0 / 0 keys</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Missing / Empty</div>
+          <div class="kpi-val" id="kpi-miss">—</div>
+          <div class="kpi-sub">Blocks release</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Placeholder / Tag Bugs</div>
+          <div class="kpi-val" id="kpi-ph">—</div>
+          <div class="kpi-sub">Runtime crash risk</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Warnings (Extra / Same)</div>
+          <div class="kpi-val" id="kpi-warn">—</div>
+          <div class="kpi-sub">Review recommended</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+        <h2 style="margin:0;">2. QA Findings</h2>
+        <div class="preset-bar" style="margin:0;">
+          <button type="button" class="pill-btn active" data-filter="all">All Issues</button>
+          <button type="button" class="pill-btn" data-filter="error">Errors Only</button>
+          <button type="button" class="pill-btn" data-filter="warning">Warnings Only</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Flattened Key</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+
+      <div class="upsell-box">
+        <div style="flex:1 1 320px;">
+          <div class="tool-meta" style="margin-bottom:4px;">Need Multi-File CI/CD Automation Offline?</div>
+          <h3 style="margin:0 0 4px;">JSON Localization QA Guard — Offline CLI Pack ($7.99 One-Time)</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--muted);">Run deterministic checks across entire locale folders in GitHub Actions or local terminals, emit machine-readable JSON/Markdown release gates, and inspect bundled test fixtures—zero subscriptions, zero cloud uploads.</p>
+        </div>
+        <a class="btn" href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Get Offline CLI Pack on itch.io &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>What This JSON / i18n QA Checker Validates</h2>
+      <ul>
+        <li><strong>Nested key flattening:</strong> Recursively compares deeply nested objects using dot notation (e.g., <code>checkout.errors.card_declined</code>) and flags type collisions (object vs. string).</li>
+        <li><strong>Interpolation &amp; placeholder parity:</strong> Extracts <code>{{var}}</code> (i18next / Handlebars), <code>{var}</code> (ICU / FormatJS), <code>${var}</code> (JS template strings), and <code>%s</code> / <code>%1$d</code> (printf / Android / iOS) tokens and alerts when a translation drops, renames, or duplicates a runtime variable.</li>
+        <li><strong>Inline tag parity:</strong> Verifies opening and closing tags such as <code>&lt;0&gt;...&lt;/0&gt;</code> (React-i18next <code>&lt;Trans&gt;</code>) and <code>&lt;strong&gt;</code> remain balanced.</li>
+        <li><strong>100% private execution:</strong> Everything parses inside your local browser tab; no strings ever leave your machine.</li>
+      </ul>
+      <div class="notice">
+        <strong>Tip:</strong> Use the <em>Download Missing Keys Stub</em> button to generate a clean JSON patch containing only the missing keys with their source strings, ready to hand off to translators.
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>More Free Developer &amp; FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loop &amp; cache cost math</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">LLM API Cost Calculator<small>Compare flagship vs fast tiers</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link" href="index.html">All 13 Tools &amp; Offline Packs<small>Back to Marsh Ledger Hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — zero file uploads, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var PRESETS = {
+      i18next: {
+        src: {
+          app: { title: "Workspace Settings", save: "Save changes" },
+          billing: {
+            seat_summary: "You have {{count}} active seats in {{orgName}}.",
+            upgrade_cta: "Switch to <0>Annual Billing</0> to save {percent}%.",
+            invoice_note: "Receipt sent to {email}."
+          },
+          errors: {
+            network: "Connection lost. Please retry in {{seconds}}s.",
+            forbidden: "You do not have permission to edit this project."
+          }
+        },
+        tgt: {
+          app: { title: "워크스페이스 설정", save: "Save changes" },
+          billing: {
+            seat_summary: "{{orgName}}에 활성 좌석이 {{counts}}개 있습니다.",
+            upgrade_cta: "<0>연간 결제</0>로 전환하고 {percent}% 절약하세요.",
+            invoice_note: ""
+          },
+          errors: {
+            network: "연결이 끊어졌습니다. {{seconds}}초 후 다시 시도하세요.",
+            legacy_timeout: "요청 시간이 초과되었습니다."
+          }
+        }
+      },
+      printf: {
+        src: {
+          welcome_user: "Welcome back, %1$s! You have %2$d unread alerts.",
+          sync_status: "Synced ${files} files in ${ms}ms.",
+          delete_confirm: "Delete item <b>%s</b> permanently?"
+        },
+        tgt: {
+          welcome_user: "%1$s님, 다시 오신 것을 환영합니다! 읽지 않은 알림이 %2$s개 있습니다.",
+          sync_status: "${files}개 파일 동기화 완료.",
+          delete_confirm: "항목 <b>%s 항목을 영구 삭제할까요?"
+        }
+      },
+      clean: {
+        src: {
+          nav: { home: "Home", pricing: "Pricing" },
+          auth: { greeting: "Hello, {{name}}! Your code expires in {minutes} min." }
+        },
+        tgt: {
+          nav: { home: "홈", pricing: "요금제" },
+          auth: { greeting: "안녕하세요, {{name}}님! 인증 코드는 {minutes}분 후 만료됩니다." }
+        }
+      }
+    };
+
+    var srcEl = document.getElementById("src-json");
+    var tgtEl = document.getElementById("tgt-json");
+    var errEl = document.getElementById("parse-error");
+    var tbody = document.getElementById("findings-body");
+    var lastReport = null;
+    var activeFilter = "all";
+
+    function flattenJson(obj, prefix, out) {
+      if (prefix === undefined) prefix = "";
+      if (out === undefined) out = {};
+      if (obj === null || typeof obj !== "object" || Array.isArray(obj)) {
+        out[prefix || "(root)"] = obj;
+        return out;
+      }
+      var keys = Object.keys(obj);
+      if (keys.length === 0 && prefix) {
+        out[prefix] = {};
+        return out;
+      }
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var nextKey = prefix ? prefix + "." + k : k;
+        var val = obj[k];
+        if (val !== null && typeof val === "object" && !Array.isArray(val)) {
+          flattenJson(val, nextKey, out);
+        } else {
+          out[nextKey] = val;
+        }
+      }
+      return out;
+    }
+
+    function extractPlaceholders(str) {
+      if (typeof str !== "string") return [];
+      var found = [];
+      var regex = /(\{\{[^}]+\}\}|\$\{[^}]+\}|\{[a-zA-Z0-9_.,\s-]+\}|%(?:\d+\$)?[sdifuxXo])/g;
+      var m;
+      while ((m = regex.exec(str)) !== null) {
+        found.push(m[1].trim());
+      }
+      found.sort();
+      return found;
+    }
+
+    function extractTags(str) {
+      if (typeof str !== "string") return [];
+      var found = [];
+      var regex = /<\/?[a-zA-Z0-9]+(?:\s+[^>]*)?\/?>/g;
+      var m;
+      while ((m = regex.exec(str)) !== null) {
+        found.push(m[0].replace(/\s+/g, " ").trim());
+      }
+      found.sort();
+      return found;
+    }
+
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+      }
+      return true;
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function setNested(root, dotPath, value) {
+      var parts = dotPath.split(".");
+      var cur = root;
+      for (var i = 0; i < parts.length - 1; i++) {
+        if (!cur[parts[i]] || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+      cur[parts[parts.length - 1]] = value;
+    }
+
+    function runQA() {
+      errEl.style.display = "none";
+      errEl.textContent = "";
+      var srcObj, tgtObj;
+      try {
+        srcObj = JSON.parse(srcEl.value);
+      } catch (e) {
+        errEl.textContent = "Source JSON syntax error: " + e.message;
+        errEl.style.display = "block";
+        return;
+      }
+      try {
+        tgtObj = JSON.parse(tgtEl.value);
+      } catch (e) {
+        errEl.textContent = "Target JSON syntax error: " + e.message;
+        errEl.style.display = "block";
+        return;
+      }
+
+      var srcFlat = flattenJson(srcObj);
+      var tgtFlat = flattenJson(tgtObj);
+      var srcKeys = Object.keys(srcFlat);
+      var tgtKeys = Object.keys(tgtFlat);
+
+      document.getElementById("src-meta").textContent = srcKeys.length + " keys";
+      document.getElementById("tgt-meta").textContent = tgtKeys.length + " keys";
+
+      var checkSame = document.getElementById("opt-same").checked;
+      var checkHtml = document.getElementById("opt-html").checked;
+      var checkExtra = document.getElementById("opt-extra").checked;
+
+      var findings = [];
+      var missingStub = {};
+      var presentNonEmpty = 0;
+      var missCount = 0;
+      var phCount = 0;
+      var warnCount = 0;
+
+      for (var i = 0; i < srcKeys.length; i++) {
+        var k = srcKeys[i];
+        var sv = srcFlat[k];
+        if (!(k in tgtFlat)) {
+          missCount++;
+          setNested(missingStub, k, sv);
+          findings.push({ severity: "error", type: "Missing Key", key: k, detail: "Key exists in source but is absent from target." });
+          continue;
+        }
+        var tv = tgtFlat[k];
+        if (typeof sv !== typeof tv) {
+          phCount++;
+          findings.push({ severity: "error", type: "Type Mismatch", key: k, detail: "Source is " + typeof sv + " but target is " + typeof tv + "." });
+          continue;
+        }
+        if (typeof tv === "string" && tv.trim() === "" && typeof sv === "string" && sv.trim() !== "") {
+          missCount++;
+          setNested(missingStub, k, sv);
+          findings.push({ severity: "error", type: "Empty Value", key: k, detail: "Target translation string is empty." });
+          continue;
+        }
+        presentNonEmpty++;
+
+        if (typeof sv === "string" && typeof tv === "string") {
+          var sPh = extractPlaceholders(sv);
+          var tPh = extractPlaceholders(tv);
+          if (!arraysEqual(sPh, tPh)) {
+            phCount++;
+            findings.push({
+              severity: "error",
+              type: "Placeholder Mismatch",
+              key: k,
+              detail: "Expected [" + (sPh.join(", ") || "none") + "] but found [" + (tPh.join(", ") || "none") + "]."
+            });
+          }
+          if (checkHtml) {
+            var sTags = extractTags(sv);
+            var tTags = extractTags(tv);
+            if (!arraysEqual(sTags, tTags)) {
+              phCount++;
+              findings.push({
+                severity: "error",
+                type: "Tag Mismatch",
+                key: k,
+                detail: "Expected tags [" + (sTags.join(", ") || "none") + "] but found [" + (tTags.join(", ") || "none") + "]."
+              });
+            }
+          }
+          if (checkSame && sv.trim().length >= 4 && sv.trim() === tv.trim() && /[a-zA-Z]/.test(sv)) {
+            warnCount++;
+            findings.push({
+              severity: "warning",
+              type: "Identical Copy",
+              key: k,
+              detail: 'Target matches source verbatim ("' + sv.slice(0, 50) + '"). Verify if intentionally untranslated.'
+            });
+          }
+        }
+      }
+
+      if (checkExtra) {
+        for (var j = 0; j < tgtKeys.length; j++) {
+          var tk = tgtKeys[j];
+          if (!(tk in srcFlat)) {
+            warnCount++;
+            findings.push({ severity: "warning", type: "Extra / Orphan Key", key: tk, detail: "Present in target JSON but not defined in source reference." });
+          }
+        }
+      }
+
+      var cov = srcKeys.length ? (presentNonEmpty / srcKeys.length) * 100 : 100;
+      document.getElementById("kpi-cov").textContent = cov.toFixed(1) + "%";
+      document.getElementById("kpi-cov-sub").textContent = presentNonEmpty + " / " + srcKeys.length + " translated keys";
+      document.getElementById("kpi-miss").textContent = String(missCount);
+      document.getElementById("kpi-ph").textContent = String(phCount);
+      document.getElementById("kpi-warn").textContent = String(warnCount);
+
+      lastReport = {
+        generated_at: new Date().toISOString(),
+        summary: {
+          source_keys: srcKeys.length,
+          target_keys: tgtKeys.length,
+          coverage_pct: Number(cov.toFixed(2)),
+          missing_or_empty: missCount,
+          placeholder_or_tag_errors: phCount,
+          warnings: warnCount,
+          passed_release_gate: (missCount === 0 && phCount === 0)
+        },
+        findings: findings,
+        missing_stub: missingStub
+      };
+
+      renderTable();
+    }
+
+    function renderTable() {
+      if (!lastReport) return;
+      var list = lastReport.findings.filter(function (f) {
+        if (activeFilter === "all") return true;
+        return f.severity === activeFilter;
+      });
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr class="row-best"><td colspan="4">All checks passed for this filter — zero issues found.</td></tr>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var f = list[i];
+        var cls = f.severity === "error" ? "err" : "warn";
+        html += "<tr>"
+          + '<td><span class="tag ' + cls + '">' + f.severity.toUpperCase() + "</span></td>"
+          + "<td>" + escHtml(f.type) + "</td>"
+          + '<td class="mono">' + escHtml(f.key) + "</td>"
+          + "<td>" + escHtml(f.detail) + "</td>"
+          + "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    function downloadJson(filename, dataObj) {
+      var blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function loadPreset(name, btnId) {
+      srcEl.value = JSON.stringify(PRESETS[name].src, null, 2);
+      tgtEl.value = JSON.stringify(PRESETS[name].tgt, null, 2);
+      ["preset-i18next", "preset-printf", "preset-clean"].forEach(function (id) {
+        document.getElementById(id).classList.toggle("active", id === btnId);
+      });
+      runQA();
+    }
+
+    document.getElementById("preset-i18next").addEventListener("click", function () { loadPreset("i18next", "preset-i18next"); });
+    document.getElementById("preset-printf").addEventListener("click", function () { loadPreset("printf", "preset-printf"); });
+    document.getElementById("preset-clean").addEventListener("click", function () { loadPreset("clean", "preset-clean"); });
+    document.getElementById("btn-run").addEventListener("click", runQA);
+    document.getElementById("opt-same").addEventListener("change", runQA);
+    document.getElementById("opt-html").addEventListener("change", runQA);
+    document.getElementById("opt-extra").addEventListener("change", runQA);
+
+    document.getElementById("btn-download-report").addEventListener("click", function () {
+      if (!lastReport) runQA();
+      if (lastReport) downloadJson("i18n_qa_report.json", { generated_at: lastReport.generated_at, summary: lastReport.summary, findings: lastReport.findings });
+    });
+    document.getElementById("btn-download-stub").addEventListener("click", function () {
+      if (!lastReport) runQA();
+      if (lastReport) downloadJson("missing_keys_stub.json", lastReport.missing_stub);
+    });
+
+    var filterBtns = document.querySelectorAll("[data-filter]");
+    for (var i = 0; i < filterBtns.length; i++) {
+      filterBtns[i].addEventListener("click", function () {
+        activeFilter = this.getAttribute("data-filter");
+        for (var j = 0; j < filterBtns.length; j++) filterBtns[j].classList.remove("active");
+        this.classList.add("active");
+        renderTable();
+      });
+    }
+
+    loadPreset("i18next", "preset-i18next");
+  })();
+  </script>
+</body>
+</html>
