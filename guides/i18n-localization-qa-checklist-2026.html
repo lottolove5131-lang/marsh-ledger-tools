@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 JSON &amp; i18n Localization QA Checklist for React, Next.js &amp; Mobile Teams — Marsh Ledger Tools</title>
+  <meta name="description" content="Practical release-gate checklist to prevent missing translation keys, broken {{var}}/%s placeholders, orphan keys, and unclosed Trans tags in JSON locale files before shipping." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/i18n-localization-qa-checklist-2026.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="../json-i18n-diff-checker.html">JSON i18n QA</a>
+        <a href="../srt-subtitle-qa-checker.html">SRT QA</a>
+        <a href="../csv-hygiene-qa-checker.html">CSV QA</a>
+        <a href="shorts-repurposing-workflow-roi-2026.html">Shorts ROI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Frontend &amp; Localization QA Engineering · Release Gate Checklist</span>
+      <h1>JSON &amp; i18n Localization QA Checklist (2026)</h1>
+      <p class="lead">Broken interpolation variables and silently missing locale keys are among the most common production UI regressions in global SaaS apps. Use this 6-point pre-release audit before every deploy.</p>
+    </section>
+
+    <article class="card guide" style="margin-top:0;">
+      <h2>The 6 Localization Bugs That Break Production</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Failure Class</th><th>Example in Target Locale</th><th>Production Impact</th><th>Automated Check</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Translated Placeholder</strong></td><td><code>{{count}}</code> &rarr; <code>{{개수}}</code></td><td>Blank numbers or runtime throw</td><td>Extract &amp; diff placeholder sets</td></tr>
+            <tr><td><strong>Missing Nested Key</strong></td><td>Absent <code>checkout.errors.declined</code></td><td>Raw dot-path key leaks to UI</td><td>Recursive key flattening diff</td></tr>
+            <tr><td><strong>Empty String Fallback</strong></td><td><code>"save": ""</code></td><td>Invisible CTA button</td><td>Block empty target when source non-empty</td></tr>
+            <tr><td><strong>Broken Trans / HTML Tags</strong></td><td><code>&lt;0&gt;Annual&lt;/0&gt;</code> &rarr; missing <code>&lt;/0&gt;</code></td><td>React-i18next JSX render crash</td><td>Tag parity check per key</td></tr>
+            <tr><td><strong>Printf Specifier Drift</strong></td><td><code>%1$s / %2$d</code> &rarr; <code>%1$s / %2$s</code></td><td>iOS/Android crash on format</td><td>Strict printf token parity</td></tr>
+            <tr><td><strong>Orphan / Stale Keys</strong></td><td>Legacy keys left after refactor</td><td>Bloated bundles &amp; wasted translation spend</td><td>Reverse key diff vs reference</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Run a Free Browser Check or Offline CI/CD Gate</h2>
+      <p>For quick spot-checks on a single locale pair (<code>en.json</code> vs <code>ko.json</code> / <code>ja.json</code> / <code>de.json</code>) without uploading private strings to third-party servers, run our free 100% client-side <a href="../json-i18n-diff-checker.html"><strong>JSON / i18n Key Diff &amp; Placeholder QA Checker &rarr;</strong></a></p>
+
+      <div class="card" style="margin-top:18px; background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%); border-color:#a7f3d0; box-shadow:none; padding:18px;">
+        <div class="tool-meta" style="margin-bottom:4px;">Need Multi-Locale Folder Audits in CI/CD Offline?</div>
+        <h3 style="margin:0 0 6px;">JSON Localization QA Guard — Offline CLI Pack ($7.99 One-Time)</h3>
+        <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">Audit entire <code>locales/</code> directories in GitHub Actions or local terminals with machine-readable JSON &amp; Markdown release gates and bundled test fixtures. Zero subscriptions.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Get Offline CLI Pack on itch.io &rarr;</a>
+          <a class="btn btn-sec" href="../json-i18n-diff-checker.html">Try Free Browser Checker</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent engineering guides &amp; browser utilities.</div>
+      <div class="foot-links">
+        <a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
