@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSV Structure &amp; Data Hygiene QA Checker — Marsh Ledger Tools</title>
+  <meta name="description" content="Free browser-only CSV validator and hygiene checker. Instantly detect ragged rows, duplicate or blank headers, unclosed quotes, empty required columns, and mixed whitespace locally without uploading private spreadsheets." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/csv-hygiene-qa-checker.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    textarea.code-box {
+      width: 100%;
+      min-height: 240px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #0f172a;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+    textarea.code-box:focus { outline: 2px solid rgba(5, 150, 105, 0.35); border-color: var(--accent); }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    @media (max-width: 720px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    .tag.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+    .cfg-row { display: grid; grid-template-columns: 160px 1fr; gap: 12px; margin: 14px 0; }
+    @media (max-width: 640px) { .cfg-row { grid-template-columns: 1fr; } }
+    input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; background: #fff; color: var(--ink); }
+    .upsell-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSV Structure & Data Hygiene QA Checker",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/csv-hygiene-qa-checker.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free client-side CSV validator detecting ragged rows, duplicate headers, empty required cells, and whitespace drift before database import."
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="json-i18n-diff-checker.html">JSON i18n QA</a>
+        <a href="srt-subtitle-qa-checker.html">SRT Subtitle QA</a>
+        <a href="csv-hygiene-qa-checker.html" class="active">CSV Hygiene QA</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Data Hygiene Utility · 100% Client-Side · Zero File Uploads</span>
+      <h1>CSV Structure &amp; Data Hygiene QA Checker</h1>
+      <p class="lead">Inspect CSV or TSV exports locally in your browser before importing into PostgreSQL, Airtable, Stripe, or Excel. Catch ragged rows, duplicate or blank headers, unclosed quotes, empty required fields, and trailing whitespace instantly.</p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">1. Paste CSV / TSV Data</h2>
+        <div class="preset-bar" style="margin:0;">
+          <button type="button" class="pill-btn active" id="preset-dirty">Preset: Broken Export</button>
+          <button type="button" class="pill-btn" id="preset-clean">Preset: Clean Table</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label for="csv-input">Raw CSV Text <small id="csv-meta"></small></label>
+        <textarea id="csv-input" class="code-box" spellcheck="false" aria-label="CSV input"></textarea>
+      </div>
+
+      <div class="cfg-row">
+        <div class="field" style="margin-bottom:0;">
+          <label for="delim">Delimiter</label>
+          <select id="delim">
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="\t">Tab (TSV)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="req-cols">Required Columns <small>Comma-separated header names</small></label>
+          <input type="text" id="req-cols" value="order_id, email, amount_usd" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-run">Run CSV Hygiene QA</button>
+        <button type="button" class="btn btn-sec" id="btn-export">Download JSON QA Report</button>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi primary">
+          <div class="kpi-label">Data Rows</div>
+          <div class="kpi-val" id="kpi-rows">—</div>
+          <div class="kpi-sub" id="kpi-cols">0 columns</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Structural Errors</div>
+          <div class="kpi-val" id="kpi-err">—</div>
+          <div class="kpi-sub">Ragged / duplicate / quote</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Missing Required Cells</div>
+          <div class="kpi-val" id="kpi-req">—</div>
+          <div class="kpi-sub">Empty values</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Hygiene Warnings</div>
+          <div class="kpi-val" id="kpi-warn">—</div>
+          <div class="kpi-sub">Padding / blank rows</div>
+        </div>
+      </div>
+
+      <h2 style="margin: 10px 0 8px;">2. QA Findings</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Row</th>
+              <th>Rule</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+
+      <div class="upsell-box">
+        <div style="flex:1 1 320px;">
+          <div class="tool-meta" style="margin-bottom:4px;">Need Large Multi-File Offline CSV Audits (100MB+ / UTF-8 BOM)?</div>
+          <h3 style="margin:0 0 4px;">Table Check Desk (CSV QA) — Offline Pack ($5.00 One-Time)</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--muted);">Run local CLI validation across entire spreadsheet export folders, detect encoding &amp; BOM mismatches, and generate CI-ready JSON hygiene reports without uploading sensitive customer tables.</p>
+        </div>
+        <a class="btn" href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">View Table Check Desk on itch.io &rarr;</a>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>More Free QA &amp; Financial Utilities</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="json-i18n-diff-checker.html">JSON / i18n QA Checker<small>Missing keys &amp; placeholder diff</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Overlaps &amp; reading speed (CPS)</small></a>
+        <a class="cross-link" href="stripe-vs-wire-fee-calculator.html">Stripe vs Wire Fees<small>Cross-border FX &amp; payout math</small></a>
+        <a class="cross-link" href="index.html">All 15 Tools &amp; Offline Packs<small>Back to Marsh Ledger Hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — zero file uploads, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var PRESET_DIRTY = [
+      'order_id,email,amount_usd,email,notes',
+      'ORD-1001,alice@example.com,49.00,alice@example.com,"Standard plan"',
+      'ORD-1002,,120.00,bob@example.com,"Missing primary email"',
+      'ORD-1003,carol@example.com,89.00',
+      'ORD-1004, dave@example.com ,19.00,dave@example.com,"Leading/trailing spaces"'
+    ].join("\n");
+
+    var PRESET_CLEAN = [
+      'order_id,email,amount_usd,plan',
+      'ORD-2001,alex@company.io,49.00,Pro',
+      'ORD-2002,mina@studio.co,99.00,Team',
+      'ORD-2003,ken@labs.dev,19.00,Starter'
+    ].join("\n");
+
+    var csvEl = document.getElementById("csv-input");
+    var tbody = document.getElementById("findings-body");
+    var lastReport = null;
+
+    function parseCsv(text, delim) {
+      var rows = [];
+      var curRow = [];
+      var curVal = "";
+      var inQuotes = false;
+      var unclosedQuote = false;
+      var s = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (var i = 0; i < s.length; i++) {
+        var ch = s[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (s[i + 1] === '"') {
+              curVal += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            curVal += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            curRow.push(curVal);
+            curVal = "";
+          } else if (ch === "\n") {
+            curRow.push(curVal);
+            rows.push(curRow);
+            curRow = [];
+            curVal = "";
+          } else {
+            curVal += ch;
+          }
+        }
+      }
+      if (inQuotes) unclosedQuote = true;
+      if (curVal.length > 0 || curRow.length > 0) {
+        curRow.push(curVal);
+        rows.push(curRow);
+      }
+      return { rows: rows, unclosedQuote: unclosedQuote };
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function runQA() {
+      var delimVal = document.getElementById("delim").value;
+      var delim = delimVal === "\\t" ? "\t" : delimVal;
+      var reqRaw = document.getElementById("req-cols").value;
+      var reqList = reqRaw.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+
+      var parsed = parseCsv(csvEl.value.trim(), delim);
+      var rows = parsed.rows;
+      var findings = [];
+      var errCount = 0;
+      var reqCount = 0;
+      var warnCount = 0;
+
+      if (parsed.unclosedQuote) {
+        errCount++;
+        findings.push({ severity: "error", row: "EOF", rule: "Unclosed Quote", detail: "Found an unclosed double-quote field before end of file." });
+      }
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4">Paste CSV data above to run hygiene checks.</td></tr>';
+        return;
+      }
+
+      var header = rows[0];
+      var expectedCols = header.length;
+      var seenH = {};
+      var headerIdx = {};
+
+      for (var c = 0; c < header.length; c++) {
+        var h = header[c].trim();
+        if (!h) {
+          errCount++;
+          findings.push({ severity: "error", row: "Row 1", rule: "Blank Header", detail: "Column " + (c + 1) + " header name is empty." });
+        } else {
+          if (seenH[h]) {
+            errCount++;
+            findings.push({ severity: "error", row: "Row 1", rule: "Duplicate Header", detail: 'Header "' + h + '" appears more than once (col ' + seenH[h] + " and col " + (c + 1) + ")." });
+          } else {
+            seenH[h] = c + 1;
+            headerIdx[h] = c;
+          }
+        }
+      }
+
+      for (var r = 0; r < reqList.length; r++) {
+        if (!(reqList[r] in headerIdx)) {
+          warnCount++;
+          findings.push({ severity: "warning", row: "Row 1", rule: "Required Column Missing", detail: 'Configured required header "' + reqList[r] + '" was not found in Row 1.' });
+        }
+      }
+
+      var dataRows = rows.length - 1;
+      for (var i = 1; i < rows.length; i++) {
+        var row = rows[i];
+        var rowNum = "Row " + (i + 1);
+        if (row.length === 1 && row[0].trim() === "") {
+          warnCount++;
+          findings.push({ severity: "warning", row: rowNum, rule: "Blank Row", detail: "Empty line inside table body." });
+          continue;
+        }
+        if (row.length !== expectedCols) {
+          errCount++;
+          findings.push({ severity: "error", row: rowNum, rule: "Ragged Row", detail: "Expected " + expectedCols + " columns, found " + row.length + "." });
+        }
+        for (var j = 0; j < reqList.length; j++) {
+          var colName = reqList[j];
+          if (colName in headerIdx) {
+            var ci = headerIdx[colName];
+            var cell = ci < row.length ? row[ci] : "";
+            if (!cell || cell.trim() === "") {
+              reqCount++;
+              findings.push({ severity: "error", row: rowNum, rule: "Empty Required Cell", detail: 'Required column "' + colName + '" is blank.' });
+            }
+          }
+        }
+        for (var k = 0; k < row.length; k++) {
+          var v = row[k];
+          if (v && (v[0] === " " || v[v.length - 1] === " ")) {
+            warnCount++;
+            findings.push({ severity: "warning", row: rowNum, rule: "Whitespace Padding", detail: 'Column ' + (k + 1) + ' ("' + (header[k] || "?") + '") has leading/trailing spaces.' });
+          }
+        }
+      }
+
+      document.getElementById("csv-meta").textContent = dataRows + " data rows × " + expectedCols + " cols";
+      document.getElementById("kpi-rows").textContent = String(dataRows);
+      document.getElementById("kpi-cols").textContent = expectedCols + " columns";
+      document.getElementById("kpi-err").textContent = String(errCount);
+      document.getElementById("kpi-req").textContent = String(reqCount);
+      document.getElementById("kpi-warn").textContent = String(warnCount);
+
+      lastReport = {
+        generated_at: new Date().toISOString(),
+        summary: { data_rows: dataRows, columns: expectedCols, structural_errors: errCount, missing_required_cells: reqCount, warnings: warnCount, passed: errCount === 0 && reqCount === 0 },
+        findings: findings
+      };
+
+      if (findings.length === 0) {
+        tbody.innerHTML = '<tr class="row-best"><td colspan="4">All CSV hygiene checks passed — table is clean and import-ready.</td></tr>';
+      } else {
+        tbody.innerHTML = findings.map(function (f) {
+          var cls = f.severity === "error" ? "err" : "warn";
+          return "<tr>"
+            + '<td><span class="tag ' + cls + '">' + f.severity.toUpperCase() + "</span></td>"
+            + '<td class="mono">' + esc(f.row) + "</td>"
+            + "<td>" + esc(f.rule) + "</td>"
+            + "<td>" + esc(f.detail) + "</td>"
+            + "</tr>";
+        }).join("");
+      }
+    }
+
+    document.getElementById("preset-dirty").addEventListener("click", function () {
+      csvEl.value = PRESET_DIRTY;
+      this.classList.add("active");
+      document.getElementById("preset-clean").classList.remove("active");
+      runQA();
+    });
+    document.getElementById("preset-clean").addEventListener("click", function () {
+      csvEl.value = PRESET_CLEAN;
+      this.classList.add("active");
+      document.getElementById("preset-dirty").classList.remove("active");
+      runQA();
+    });
+    document.getElementById("btn-run").addEventListener("click", runQA);
+    document.getElementById("delim").addEventListener("change", runQA);
+    document.getElementById("req-cols").addEventListener("change", runQA);
+    document.getElementById("btn-export").addEventListener("click", function () {
+      if (!lastReport) runQA();
+      var blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "csv_qa_report.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    csvEl.value = PRESET_DIRTY;
+    runQA();
+  })();
+  </script>
+</body>
+</html>
