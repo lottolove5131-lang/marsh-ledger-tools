@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shorts &amp; Reels Repurposing Time &amp; Cost ROI Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate how many editing hours and agency dollars you save by repurposing long-form podcasts, webinars, and YouTube videos into vertical Shorts, Reels, and TikToks with AI clipping workflows." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/shorts-repurposing-roi-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Shorts & Reels Repurposing ROI Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/shorts-repurposing-roi-calculator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-video-voice-roi-calculator.html">AI Video ROI</a>
+        <a href="shorts-repurposing-roi-calculator.html" class="active">Shorts ROI</a>
+        <a href="srt-subtitle-qa-checker.html">SRT QA</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="freelance-rate-calculator.html">Freelance Rate</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Creator &amp; Podcast Ops · 100% Client-Side</span>
+      <h1>Long-Form to Shorts / Reels Repurposing ROI Calculator</h1>
+      <p class="lead">Compare manual Premiere/CapCut editing or freelancer clip retainers against AI auto-clipping + captioning workflows across YouTube Shorts, Instagram Reels, and TikTok.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Publishing Volume</h2>
+        <div class="preset-bar">
+          <button type="button" class="pill-btn active" id="p-pod">Weekly Podcast</button>
+          <button type="button" class="pill-btn" id="p-agency">Client Agency (5 Brands)</button>
+          <button type="button" class="pill-btn" id="p-solo">Solo YouTuber</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="eps">Long-Form Videos / Mo</label>
+            <input type="number" id="eps" value="4" min="1" max="100" />
+          </div>
+          <div class="field">
+            <label for="clips">Vertical Clips / Video</label>
+            <input type="number" id="clips" value="10" min="1" max="50" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="man-min">Manual Edit Mins / Clip</label>
+            <input type="number" id="man-min" value="45" min="5" max="240" step="5" />
+          </div>
+          <div class="field">
+            <label for="ai-min">AI Polish Mins / Clip</label>
+            <input type="number" id="ai-min" value="7" min="1" max="60" step="1" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="rate">Editor / Creator Value ($/hr)</label>
+            <input type="number" id="rate" value="40" min="10" max="250" step="5" />
+          </div>
+          <div class="field">
+            <label for="sub">AI Clipping Tool Plan ($/mo)</label>
+            <input type="number" id="sub" value="29" min="0" max="500" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Monthly Time &amp; Cash Recovery</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Net Savings</div>
+            <div class="kpi-val" id="k-mo">—</div>
+            <div class="kpi-sub" id="k-ann">$0 saved per year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Hours Recovered / Mo</div>
+            <div class="kpi-val" id="k-hrs">—</div>
+            <div class="kpi-sub" id="k-clips">0 vertical clips/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Manual Cost / Clip</div>
+            <div class="kpi-val" id="k-mu">—</div>
+            <div class="kpi-sub" id="k-mt">$0/mo manual</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">AI Workflow / Clip</div>
+            <div class="kpi-val" id="k-au">—</div>
+            <div class="kpi-sub" id="k-at">$0/mo AI + polish</div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Manual Editing</span>
+            <div class="bar-track"><div class="bar-fill warn" id="b-m" style="width:100%"></div></div>
+            <strong id="v-m">$0</strong>
+          </div>
+          <div class="bar-row">
+            <span>AI Clip + Polish</span>
+            <div class="bar-track"><div class="bar-fill" id="b-a" style="width:20%"></div></div>
+            <strong id="v-a">$0</strong>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>QA reminder:</strong> Always run exported vertical captions through a timing &amp; reading-speed check before publishing—try our free <a href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker</a> right in your browser.
+        </div>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>More Free Creator &amp; FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-video-voice-roi-calculator.html">AI Video &amp; Voice ROI<small>Studio vs AI production math</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Catch overlap &amp; CPS issues</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Automation ROI Calculator<small>Payback period &amp; cash curve</small></a>
+        <a class="cross-link" href="index.html">All 17 Marsh Ledger Tools<small>Back to Marsh Ledger Hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      pod:    { eps: 4,  clips: 10, m: 45, a: 7, rate: 40, sub: 29 },
+      agency: { eps: 20, clips: 8,  m: 40, a: 6, rate: 55, sub: 99 },
+      solo:   { eps: 8,  clips: 5,  m: 35, a: 5, rate: 30, sub: 19 }
+    };
+    function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+    function fmt2(n) { return "$" + n.toFixed(2); }
+    function num(id) { return Math.max(0, Number(document.getElementById(id).value) || 0); }
+
+    function calc() {
+      var totalClips = Math.max(1, num("eps")) * Math.max(1, num("clips"));
+      var mHrs = (totalClips * num("man-min")) / 60;
+      var aHrs = (totalClips * num("ai-min")) / 60;
+      var rate = num("rate");
+      var sub = num("sub");
+
+      var mCost = mHrs * rate;
+      var aCost = aHrs * rate + sub;
+      var moSave = mCost - aCost;
+      var hrsSave = Math.max(0, mHrs - aHrs);
+
+      document.getElementById("k-mo").textContent = fmt(moSave);
+      document.getElementById("k-ann").textContent = fmt(moSave * 12) + " saved per year";
+      document.getElementById("k-hrs").textContent = hrsSave.toFixed(1) + " hrs";
+      document.getElementById("k-clips").textContent = totalClips + " vertical clips / month";
+      document.getElementById("k-mu").textContent = fmt2(mCost / totalClips);
+      document.getElementById("k-mt").textContent = fmt(mCost) + "/mo (" + mHrs.toFixed(1) + "h)";
+      document.getElementById("k-au").textContent = fmt2(aCost / totalClips);
+      document.getElementById("k-at").textContent = fmt(aCost) + "/mo (" + aHrs.toFixed(1) + "h + tool)";
+
+      var mx = Math.max(mCost, aCost, 1);
+      document.getElementById("b-m").style.width = ((mCost / mx) * 100).toFixed(1) + "%";
+      document.getElementById("b-a").style.width = ((aCost / mx) * 100).toFixed(1) + "%";
+      document.getElementById("v-m").textContent = fmt(mCost);
+      document.getElementById("v-a").textContent = fmt(aCost);
+    }
+
+    function setP(k, id) {
+      var p = PRESETS[k];
+      document.getElementById("eps").value = p.eps;
+      document.getElementById("clips").value = p.clips;
+      document.getElementById("man-min").value = p.m;
+      document.getElementById("ai-min").value = p.a;
+      document.getElementById("rate").value = p.rate;
+      document.getElementById("sub").value = p.sub;
+      ["p-pod", "p-agency", "p-solo"].forEach(function (bid) {
+        document.getElementById(bid).classList.toggle("active", bid === id);
+      });
+      calc();
+    }
+
+    document.getElementById("p-pod").addEventListener("click", function () { setP("pod", "p-pod"); });
+    document.getElementById("p-agency").addEventListener("click", function () { setP("agency", "p-agency"); });
+    document.getElementById("p-solo").addEventListener("click", function () { setP("solo", "p-solo"); });
+    ["eps", "clips", "man-min", "ai-min", "rate", "sub"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+    calc();
+  })();
+  </script>
+</body>
+</html>

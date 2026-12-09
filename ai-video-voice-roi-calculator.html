@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Video, Avatar &amp; Voiceover ROI Calculator (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Compare traditional studio video and voiceover agency costs against AI video avatar and neural voice synthesis workflows. Calculate per-video cost, monthly savings, localization multiplier, and payback period." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-video-voice-roi-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Video, Avatar & Voiceover ROI Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-video-voice-roi-calculator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="ai-video-voice-roi-calculator.html" class="active">AI Video ROI</a>
+        <a href="shorts-repurposing-roi-calculator.html">Shorts ROI</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="automation-roi-calculator.html">Automation ROI</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">2026 Content Ops FinOps · 100% Client-Side</span>
+      <h1>AI Video, Avatar &amp; Voiceover Production ROI Calculator</h1>
+      <p class="lead">Model real monthly production spend for product explainers, training modules, and multilingual ad variations—comparing traditional camera/voice talent budgets against AI video &amp; neural voice stacks.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Production Inputs</h2>
+        <div class="preset-bar">
+          <button type="button" class="pill-btn active" id="p-saas">B2B SaaS Onboarding</button>
+          <button type="button" class="pill-btn" id="p-ecom">Multilingual E-Com Ads</button>
+          <button type="button" class="pill-btn" id="p-course">Global Training Library</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="vids">Videos / Month</label>
+            <input type="number" id="vids" value="12" min="1" max="500" />
+          </div>
+          <div class="field">
+            <label for="mins">Avg Minutes / Video</label>
+            <input type="number" id="mins" value="2.5" min="0.25" max="60" step="0.25" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="langs">Target Languages</label>
+            <input type="number" id="langs" value="3" min="1" max="30" />
+          </div>
+          <div class="field">
+            <label for="trad-cost">Traditional Cost / Video ($)</label>
+            <input type="number" id="trad-cost" value="650" min="50" max="20000" step="25" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="trad-loc">Traditional Dubbing / Lang ($)</label>
+            <input type="number" id="trad-loc" value="220" min="0" max="5000" step="10" />
+          </div>
+          <div class="field">
+            <label for="ai-sub">AI Video + Voice Stack / Mo ($)</label>
+            <input type="number" id="ai-sub" value="99" min="0" max="3000" step="10" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="edit-hrs">Human Review Hrs / Video</label>
+            <input type="number" id="edit-hrs" value="0.75" min="0" max="20" step="0.25" />
+          </div>
+          <div class="field">
+            <label for="hr-rate">Editor Hourly Rate ($)</label>
+            <input type="number" id="hr-rate" value="45" min="10" max="250" step="5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Monthly &amp; Annual Economics</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Annual Net Savings</div>
+            <div class="kpi-val" id="k-annual">—</div>
+            <div class="kpi-sub" id="k-pct">0% cost reduction</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Savings</div>
+            <div class="kpi-val" id="k-mo">—</div>
+            <div class="kpi-sub" id="k-assets">0 localized videos/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Traditional / Localized Video</div>
+            <div class="kpi-val" id="k-trad-u">—</div>
+            <div class="kpi-sub" id="k-trad-m">$0/mo total</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">AI Workflow / Localized Video</div>
+            <div class="kpi-val" id="k-ai-u">—</div>
+            <div class="kpi-sub" id="k-ai-m">$0/mo total</div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Traditional Studio</span>
+            <div class="bar-track"><div class="bar-fill warn" id="b-trad" style="width:100%"></div></div>
+            <strong id="v-trad">$0</strong>
+          </div>
+          <div class="bar-row">
+            <span>AI Stack + Review</span>
+            <div class="bar-track"><div class="bar-fill" id="b-ai" style="width:20%"></div></div>
+            <strong id="v-ai">$0</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Line Item</th><th class="num">Traditional / Mo</th><th class="num">AI Workflow / Mo</th></tr>
+            </thead>
+            <tbody id="tb-body"></tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Benchmark note:</strong> Typical 2026 AI video avatar and neural voice synthesis plans range from $22–$99/month for solo/team creators depending on minute quotas. Always include human QA &amp; script review hours for realistic TCO.
+        </div>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Video &amp; AI Engineering Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="shorts-repurposing-roi-calculator.html">Shorts Repurposing ROI<small>Long-form to vertical clips math</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Free caption overlap &amp; CPS validator</small></a>
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step agent cost modeler</small></a>
+        <a class="cross-link" href="index.html">All 17 Marsh Ledger Tools<small>Full calculators &amp; QA hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      saas:   { vids: 12, mins: 2.5, langs: 3, trad: 650, loc: 220, sub: 99,  hrs: 0.75, rate: 45 },
+      ecom:   { vids: 30, mins: 0.75, langs: 4, trad: 450, loc: 140, sub: 129, hrs: 0.5,  rate: 40 },
+      course: { vids: 20, mins: 6.0, langs: 5, trad: 900, loc: 350, sub: 199, hrs: 1.25, rate: 55 }
+    };
+    function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+    function num(id) { return Math.max(0, Number(document.getElementById(id).value) || 0); }
+
+    function calc() {
+      var vids = Math.max(1, num("vids"));
+      var mins = Math.max(0.1, num("mins"));
+      var langs = Math.max(1, num("langs"));
+      var trad = num("trad-cost");
+      var loc = num("trad-loc");
+      var sub = num("ai-sub");
+      var hrs = num("edit-hrs");
+      var rate = num("hr-rate");
+
+      var totalAssets = vids * langs;
+      var tradBase = vids * trad;
+      var tradLocTotal = vids * Math.max(0, langs - 1) * loc;
+      var tradTotal = tradBase + tradLocTotal;
+
+      var aiReview = vids * hrs * rate + vids * Math.max(0, langs - 1) * (hrs * 0.25) * rate;
+      var aiTotal = sub + aiReview;
+      var moSave = tradTotal - aiTotal;
+      var annSave = moSave * 12;
+      var pct = tradTotal > 0 ? (moSave / tradTotal) * 100 : 0;
+
+      document.getElementById("k-annual").textContent = fmt(annSave);
+      document.getElementById("k-pct").textContent = pct.toFixed(1) + "% cost reduction (" + (vids * mins * langs).toFixed(0) + " min/mo)";
+      document.getElementById("k-mo").textContent = fmt(moSave);
+      document.getElementById("k-assets").textContent = totalAssets + " localized videos / month";
+      document.getElementById("k-trad-u").textContent = fmt(tradTotal / totalAssets);
+      document.getElementById("k-trad-m").textContent = fmt(tradTotal) + "/mo total";
+      document.getElementById("k-ai-u").textContent = fmt(aiTotal / totalAssets);
+      document.getElementById("k-ai-m").textContent = fmt(aiTotal) + "/mo total";
+
+      var mx = Math.max(tradTotal, aiTotal, 1);
+      document.getElementById("b-trad").style.width = ((tradTotal / mx) * 100).toFixed(1) + "%";
+      document.getElementById("b-ai").style.width = ((aiTotal / mx) * 100).toFixed(1) + "%";
+      document.getElementById("v-trad").textContent = fmt(tradTotal);
+      document.getElementById("v-ai").textContent = fmt(aiTotal);
+
+      document.getElementById("tb-body").innerHTML =
+        "<tr><td>Primary Production (" + vids + " videos)</td><td class='num'>" + fmt(tradBase) + "</td><td class='num'>" + fmt(sub) + " (AI tools)</td></tr>" +
+        "<tr><td>Localization (" + Math.max(0, langs - 1) + " extra langs)</td><td class='num'>" + fmt(tradLocTotal) + "</td><td class='num'>$0 (included)</td></tr>" +
+        "<tr><td>Human Script / QA Review</td><td class='num'>Included</td><td class='num'>" + fmt(aiReview) + "</td></tr>" +
+        "<tr class='row-best'><td>Monthly Total</td><td class='num'>" + fmt(tradTotal) + "</td><td class='num'>" + fmt(aiTotal) + "</td></tr>";
+    }
+
+    function setPreset(k, btnId) {
+      var p = PRESETS[k];
+      document.getElementById("vids").value = p.vids;
+      document.getElementById("mins").value = p.mins;
+      document.getElementById("langs").value = p.langs;
+      document.getElementById("trad-cost").value = p.trad;
+      document.getElementById("trad-loc").value = p.loc;
+      document.getElementById("ai-sub").value = p.sub;
+      document.getElementById("edit-hrs").value = p.hrs;
+      document.getElementById("hr-rate").value = p.rate;
+      ["p-saas", "p-ecom", "p-course"].forEach(function (id) {
+        document.getElementById(id).classList.toggle("active", id === btnId);
+      });
+      calc();
+    }
+
+    document.getElementById("p-saas").addEventListener("click", function () { setPreset("saas", "p-saas"); });
+    document.getElementById("p-ecom").addEventListener("click", function () { setPreset("ecom", "p-ecom"); });
+    document.getElementById("p-course").addEventListener("click", function () { setPreset("course", "p-course"); });
+    ["vids", "mins", "langs", "trad-cost", "trad-loc", "ai-sub", "edit-hrs", "hr-rate"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+    calc();
+  })();
+  </script>
+</body>
+</html>
