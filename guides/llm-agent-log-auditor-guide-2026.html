@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Audit AI Agent JSONL Logs for Runaway Loops &amp; Prompt-Cache Leaks (2026 Guide) — Marsh Ledger Tools</title>
+  <meta name="description" content="A practical 2026 FinOps playbook for engineering leads: catch runaway multi-step AI agent loops, 0% prompt-cache leaks, and token budget regressions locally before your monthly API invoice hits." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/llm-agent-log-auditor-guide-2026.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Audit AI Agent JSONL Logs for Runaway Loops & Prompt-Cache Leaks (2026)",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": { "@type": "Organization", "name": "Marsh Ledger Tools" },
+    "publisher": { "@type": "Organization", "name": "Marsh Ledger Tools" },
+    "mainEntityOfPage": "https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/llm-agent-log-auditor-guide-2026.html"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="../ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="../llm-cost-calculator.html">LLM API</a>
+        <a href="../cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="../creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="ai-agent-cost-guide-2026.html">Agent Cost Guide</a>
+        <a href="llm-agent-log-auditor-guide-2026.html" class="active">Log Audit Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="badge">2026 AI FinOps Release Gate · Zero Cloud Upload</span>
+      <h1>Auditing AI Agent JSONL Logs for Runaway Loops &amp; Prompt-Cache Leaks</h1>
+      <p class="lead">Why multi-step coding and tool-calling agents blow past monthly API budgets by 4x–12x, and how to put a deterministic offline CI/CD cost gate in front of every prompt change.</p>
+    </section>
+
+    <article class="card guide">
+      <h2>1. The 3 Silent Cost Multipliers in Production Agent Logs</h2>
+      <p>Single-turn chat logs are easy to forecast. Multi-step agent logs (MCP tool servers, coding loops, browser runners) fail nonlinearly because each retry re-sends the entire accumulated context window:</p>
+      <table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;">
+        <thead>
+          <tr style="background:#f1f5f9; text-align:left;">
+            <th style="padding:10px; border:1px solid #e2e8f0;">Failure Pattern</th>
+            <th style="padding:10px; border:1px solid #e2e8f0;">Log Signature</th>
+            <th style="padding:10px; border:1px solid #e2e8f0;">Cost Impact</th>
+            <th style="padding:10px; border:1px solid #e2e8f0;">Deterministic Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px; border:1px solid #e2e8f0;"><strong>Runaway Tool Retry Loop</strong></td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Same <code>session_id</code> / <code>trace_id</code> exceeds 12–20 turns</td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Quadratic growth (O(N&sup2;) input tokens)</td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Fail CI when turns &gt; <code>--loop-limit</code></td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid #e2e8f0;"><strong>0% Prompt-Cache Leak</strong></td>
+            <td style="padding:10px; border:1px solid #e2e8f0;"><code>input_tokens &gt; 100K</code> with <code>cached_input_tokens == 0</code></td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">2.5x–4x higher input invoice</td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Flag dynamic timestamps/UUIDs in system prefix</td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid #e2e8f0;"><strong>Unrouted Flagship Calls</strong></td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Classification/extraction turns hitting top-tier models</td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">5x–15x overspend on routine steps</td>
+            <td style="padding:10px; border:1px solid #e2e8f0;">Hybrid 20/80 routing + per-trace USD cap</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Worked 10,000-Task Monthly Budget Breakdown</h2>
+      <p>Assume a coding or support agent averages 8 turns per task, adding 3,500 tokens of tool output per turn on top of a 12,000-token system + tool schema prefix:</p>
+      <ul>
+        <li><strong>Unoptimized (0% cache, flagship everywhere):</strong> ~242K billed input tokens/task &rarr; roughly <strong>$6,050/month</strong> at $2.50/1M input + output load.</li>
+        <li><strong>With 75% Prompt Cache Hit + Loop Cap at 10 Turns:</strong> Drops effective input cost by ~58% &rarr; roughly <strong>$2,540/month</strong>.</li>
+        <li><strong>With Hybrid 20/80 Routing (fast model for tool parsing, flagship for synthesis):</strong> Drops monthly spend under <strong>$1,180/month</strong>—an <strong>80% reduction</strong> without losing task accuracy.</li>
+      </ul>
+      <p>Model your exact turn count, context growth, and cache hit rate interactively in our free browser <a href="../ai-agent-token-budget-calculator.html"><strong>AI Agent Token Budget Calculator</strong></a> or compare raw provider rates in the <a href="../llm-cost-calculator.html"><strong>LLM API Cost Calculator</strong></a>.</p>
+
+      <h2>3. Why Offline JSONL Auditing Beats Cloud Telemetry Proxies</h2>
+      <p>Many enterprise teams cannot pipe raw production agent traces—containing customer PII, proprietary diffs, or API payloads—through third-party observability SaaS. A local, zero-dependency CLI auditor solves this cleanly:</p>
+      <pre style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px;"><code># Audit local OpenAI / Anthropic / Gemini JSONL logs with a hard CI budget gate
+python llm_cost_auditor.py logs/agent_runs.jsonl --budget 25.0 --loop-limit 12 --out-json audit_report.json
+# Exit code 0 = within budget | Exit code 2 = budget or loop regression detected</code></pre>
+
+      <div class="card" style="margin-top:18px; background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%); border-color:#a7f3d0; box-shadow:none; padding:16px;">
+        <div class="tool-meta" style="margin-bottom:4px;">Recommended Offline QA &amp; Operations Stack</div>
+        <h3 style="margin:0 0 6px;">Keep Sensitive Audits Local &amp; Cut SaaS Overhead</h3>
+        <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">Grab our one-time offline QA utility packs on itch.io (zero subscriptions, zero cloud uploads), collect structured team bug/eval intake via <strong>Tally</strong> (50% off Pro for 3 months), or audit your entire creator/dev stack in our calculators.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="https://offline-desk-tools.itch.io/" target="_blank" rel="noopener">Browse Offline Desk Packs &rarr;</a>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Forms (50% Off 3 Mo) &rarr;</a>
+          <a class="btn btn-sec" href="../ai-agent-token-budget-calculator.html">Open AI Agent Calculator &rarr;</a>
+        </div>
+        <p style="margin:10px 0 0; font-size:11.5px; color:var(--muted);"><em>Disclosure: Partner referral links above (Tally) may earn Marsh Ledger Tools a commission at no extra cost to you.</em></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap" style="padding:28px 0 42px; color:var(--muted); font-size:13px;">
+    Marsh Ledger Tools · Transparent client-side engineering &amp; FinOps utilities · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a>
+  </footer>
+</body>
+</html>
