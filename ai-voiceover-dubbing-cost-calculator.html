@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Voiceover &amp; Multilingual Dubbing Cost Calculator (2026) — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate real monthly cost for AI voiceover, YouTube Shorts narration, audiobooks, and multilingual video dubbing versus studio voice actors. Free client-side calculator." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-voiceover-dubbing-cost-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Voiceover & Multilingual Dubbing Cost Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-voiceover-dubbing-cost-calculator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-voiceover-dubbing-cost-calculator.html" class="active">AI Voice Cost</a>
+        <a href="ai-video-voice-roi-calculator.html">AI Video ROI</a>
+        <a href="youtube-shorts-rpm-revenue-calculator.html">Shorts RPM</a>
+        <a href="creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">2026 Creator Audio FinOps · 100% Client-Side</span>
+      <h1>AI Voiceover &amp; Multilingual Dubbing Cost Calculator</h1>
+      <p class="lead">Estimate monthly character volume, realistic retake overhead, and studio voice actor vs. neural AI voiceover costs for Shorts, YouTube channels, SaaS tutorials, and localized ads.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Script &amp; Localization Inputs</h2>
+        <div class="preset-bar">
+          <button type="button" class="pill-btn active" id="p-shorts">Daily Shorts (30/mo)</button>
+          <button type="button" class="pill-btn" id="p-yt">Long-Form YouTube (8/mo)</button>
+          <button type="button" class="pill-btn" id="p-global">Global SaaS Dubbing (5 Langs)</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="scripts">Videos / Episodes per Month</label>
+            <input type="number" id="scripts" value="30" min="1" max="500" />
+          </div>
+          <div class="field">
+            <label for="words">Avg Words per Script</label>
+            <input type="number" id="words" value="140" min="20" max="15000" step="10" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="langs">Output Languages</label>
+            <input type="number" id="langs" value="2" min="1" max="25" />
+          </div>
+          <div class="field">
+            <label for="retake">Regeneration / Retake Factor (x)</label>
+            <input type="number" id="retake" value="1.6" min="1" max="5" step="0.1" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="human-rate">Human Voice Actor ($ / Finished Min)</label>
+            <input type="number" id="human-rate" value="65" min="10" max="500" step="5" />
+          </div>
+          <div class="field">
+            <label for="ai-plan">AI Voice Plan Cost ($ / Month)</label>
+            <input type="number" id="ai-plan" value="22" min="0" max="1000" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Monthly Audio Economics</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Savings</div>
+            <div class="kpi-val" id="k-save">—</div>
+            <div class="kpi-sub" id="k-pct">0% lower spend</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Billed Characters / Mo</div>
+            <div class="kpi-val" id="k-chars">—</div>
+            <div class="kpi-sub" id="k-mins">0 finished audio mins</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Human Studio Estimate</div>
+            <div class="kpi-val" id="k-human">—</div>
+            <div class="kpi-sub">All languages combined</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">AI Effective Cost / Video</div>
+            <div class="kpi-val" id="k-unit">—</div>
+            <div class="kpi-sub" id="k-annual">$0/yr saved</div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:16px;">
+          <strong>Recommended 2026 Creator Audio &amp; Repurposing Stack:</strong>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <a href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="noopener sponsored" style="font-weight:700;color:#2563eb;text-decoration:underline;">1. ElevenLabs — Lifelike AI Voiceover, Voice Cloning &amp; 29-Language Dubbing &rarr;</a>
+            <a href="https://opus.pro/?via=sunmi" target="_blank" rel="noopener sponsored" style="font-weight:700;color:#0f766e;text-decoration:underline;">2. OpusClip — Auto-Cut Long Videos into Captioned Vertical Shorts &rarr;</a>
+            <a href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="noopener sponsored" style="font-weight:700;color:#4f46e5;text-decoration:underline;">3. Tally — Unlimited Free Client Script &amp; Sponsor Intake Forms &rarr;</a>
+          </div>
+          <div style="margin-top:8px;font-size:12px;opacity:.75;">Disclosure: Affiliate partner links above may earn Marsh Ledger Tools a commission at zero extra cost to you.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator &amp; AI Cost Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-video-voice-roi-calculator.html">AI Video &amp; Avatar ROI<small>Full video production TCO</small></a>
+        <a class="cross-link" href="youtube-shorts-rpm-revenue-calculator.html">YouTube Shorts RPM Calculator<small>Views to real payout math</small></a>
+        <a class="cross-link" href="shorts-repurposing-roi-calculator.html">Shorts Repurposing ROI<small>Editor vs AI clipping payback</small></a>
+        <a class="cross-link" href="index.html">All 20 Marsh Ledger Tools<small>Browse full calculator hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Free client-side calculators — zero data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var P = {
+      shorts: { scripts: 30, words: 140, langs: 2, retake: 1.6, human: 65, plan: 22 },
+      yt:     { scripts: 8,  words: 1650, langs: 2, retake: 1.4, human: 55, plan: 99 },
+      global: { scripts: 12, words: 450, langs: 5, retake: 1.5, human: 80, plan: 99 }
+    };
+    function n(id) { return Math.max(0, Number(document.getElementById(id).value) || 0); }
+    function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+    function calc() {
+      var scripts = Math.max(1, n("scripts"));
+      var words = Math.max(1, n("words"));
+      var langs = Math.max(1, n("langs"));
+      var retake = Math.max(1, n("retake"));
+      var humanRate = n("human-rate");
+      var aiPlan = n("ai-plan");
+
+      var totalWords = scripts * words * langs;
+      var finishedMins = totalWords / 145;
+      var billedChars = Math.round(totalWords * 6.0 * retake);
+      var humanCost = finishedMins * humanRate;
+      var save = Math.max(0, humanCost - aiPlan);
+      var pct = humanCost > 0 ? (save / humanCost) * 100 : 0;
+
+      document.getElementById("k-save").textContent = usd(save);
+      document.getElementById("k-pct").textContent = pct.toFixed(1) + "% cost reduction";
+      document.getElementById("k-chars").textContent = (billedChars / 1000).toFixed(1) + "k";
+      document.getElementById("k-mins").textContent = finishedMins.toFixed(1) + " finished audio mins";
+      document.getElementById("k-human").textContent = usd(humanCost);
+      document.getElementById("k-unit").textContent = "$" + (aiPlan / (scripts * langs)).toFixed(2);
+      document.getElementById("k-annual").textContent = usd(save * 12) + "/yr net savings";
+    }
+    function apply(k, id) {
+      var x = P[k];
+      document.getElementById("scripts").value = x.scripts;
+      document.getElementById("words").value = x.words;
+      document.getElementById("langs").value = x.langs;
+      document.getElementById("retake").value = x.retake;
+      document.getElementById("human-rate").value = x.human;
+      document.getElementById("ai-plan").value = x.plan;
+      ["p-shorts", "p-yt", "p-global"].forEach(function (b) {
+        document.getElementById(b).classList.toggle("active", b === id);
+      });
+      calc();
+    }
+    document.getElementById("p-shorts").addEventListener("click", function () { apply("shorts", "p-shorts"); });
+    document.getElementById("p-yt").addEventListener("click", function () { apply("yt", "p-yt"); });
+    document.getElementById("p-global").addEventListener("click", function () { apply("global", "p-global"); });
+    ["scripts", "words", "langs", "retake", "human-rate", "ai-plan"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+    calc();
+  })();
+  </script>
+</body>
+</html>
