@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Static Site &amp; Markdown SEO Audit Checklist for CI/CD (2026)</title>
+  <meta name="description" content="Catch 10 critical static-site SEO and Markdown bugs before deploy: title pixel truncation, JSON-LD errors, canonical drift, and broken links in CI/CD." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/static-site-seo-audit-checklist-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="Static Site &amp; Markdown SEO Audit Checklist for CI/CD (2026)" />
+  <meta property="og:description" content="Catch 10 critical static-site SEO and Markdown bugs before deploy: title pixel truncation, JSON-LD errors, canonical drift, and broken links in CI/CD." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/static-site-seo-audit-checklist-2026.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Static Site &amp; Markdown SEO Audit Checklist for CI/CD (2026)" />
+  <meta name="twitter:description" content="Pre-deploy SEO and internal link QA checklist for Hugo, Astro, Jekyll, GitHub Pages, and Next.js static builds with GitHub Actions YAML." />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .breadcrumb a { color: var(--muted); font-weight: 600; }
+    .breadcrumb a:hover { color: var(--accent-dark); }
+    .article-shell { max-width: 900px; margin: 0 auto; }
+    .toc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 24px;
+    }
+    .toc-box strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-dark); margin-bottom: 8px; }
+    .toc-box ol { margin: 0; padding-left: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 18px; }
+    .toc-box li { font-size: 13.5px; }
+    .guide pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 15px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 14px 0 18px;
+      border: 1px solid #1e293b;
+    }
+    .guide code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+    }
+    .guide p code, .guide li code, .guide td code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .checklist li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+    }
+    .cta-dark {
+      background: linear-gradient(135deg, #0b1320 0%, #102436 58%, #072922 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-dark h3 { color: #ffffff; margin: 0 0 6px; font-size: 19px; }
+    .cta-dark p { color: #cbd5e1; margin: 0; font-size: 14px; line-height: 1.55; max-width: 560px; }
+    .cta-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5eead4; margin-bottom: 5px; }
+    .btn-bright { background: linear-gradient(135deg, #14b8a6, #10b981); color: #04201c; font-weight: 800; }
+    .btn-bright:hover { background: linear-gradient(135deg, #0d9488, #059669); color: #ffffff; }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stack-item {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Marsh Ledger Tools",
+            "item": "https://lottolove5131-lang.github.io/marsh-ledger-tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Static Site & Markdown SEO Audit Checklist (2026)",
+            "item": "https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/static-site-seo-audit-checklist-2026.html"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Static Site & Markdown SEO Audit Checklist for CI/CD (2026)",
+        "description": "Catch 10 critical static-site SEO and Markdown bugs before deploy: title pixel truncation, JSON-LD errors, canonical drift, and broken links in CI/CD.",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "author": { "@type": "Organization", "name": "Marsh Ledger Tools" },
+        "publisher": { "@type": "Organization", "name": "Marsh Ledger Tools" },
+        "mainEntityOfPage": "https://lottolove5131-lang.github.io/marsh-ledger-tools/guides/static-site-seo-audit-checklist-2026.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should static sites run an offline SEO audit inside CI/CD instead of waiting for Google Search Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search Console and cloud crawlers only report broken canonicals, invalid JSON-LD, or 404 internal links days or weeks after a bad deploy has already been crawled and de-indexed. Running a deterministic offline CLI audit in GitHub Actions blocks regressions in under two seconds before the build goes live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact Google Search title length limit in 2026: characters or pixels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search truncates desktop titles based on rendered pixel width (roughly 580 to 600 pixels in 20px Arial), not a rigid character count. Keeping titles between 30 and 60 characters—or under 68 characters when using narrow lowercase letters—prevents ellipses and search-engine rewrites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do duplicate H1 headings and canonical drift happen in Hugo, Astro, or Next.js static builds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Duplicate H1 tags usually occur when both a shared layout header (such as a site logo or hero banner) and a Markdown post body render an H1. Canonical drift happens when staging or preview URLs leak into build-time environment variables or when trailing-slash conventions differ between the canonical tag and sitemap.xml."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I audit private staging HTML and Markdown drafts without uploading them to a cloud SEO crawler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Marsh Ledger Tools' browser-only SEO Meta & JSON-LD Auditor for single-page checks with live pixel-width measurement, or run Offline Desk Pack #5 (a pure Python 3.10+ stdlib CLI) locally and in CI/CD with zero external network calls."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="../index.html">Hub</a>
+        <a href="../seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="../static-site-hosting-bandwidth-cost-calculator.html">Jamstack Cost</a>
+        <a href="../env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="static-site-seo-audit-checklist-2026.html" class="active">SEO CI Guide</a>
+        <a href="env-secret-leak-ci-checklist-2026.html">Env CI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-shell">
+    <section class="hero" style="padding-bottom:18px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Hub</a>
+        <span>/</span>
+        <span>Guides</span>
+        <span>/</span>
+        <span>Static Site &amp; Markdown SEO Audit Checklist</span>
+      </nav>
+      <span class="badge">2026 Technical SEO &middot; Jamstack &amp; CI/CD Release Gate</span>
+      <h1>Static Site &amp; Markdown SEO Audit Checklist for CI/CD (2026)</h1>
+      <p class="lead">Static generators like Hugo, Astro, Jekyll, GitHub Pages, and Next.js static export compile fast—which means one broken layout variable can ship 200 invalid JSON-LD blocks or 404 internal links in ten seconds. Here is the deterministic 10-point pre-deploy audit gate to stop SEO regressions in CI.</p>
+      <div class="meta-strip">
+        <span>Updated: December 10, 2026</span>
+        <span>&middot;</span>
+        <span>Target Stack: Hugo, Astro, Jekyll, GitHub Pages, Next.js SSG</span>
+        <span>&middot;</span>
+        <span>Reading Time: ~7 min</span>
+      </div>
+    </section>
+
+    <article class="card guide" style="margin-top:0;">
+      <div class="toc-box">
+        <strong>In This Playbook</strong>
+        <ol>
+          <li><a href="#why-ci-gate">Why Post-Deploy Crawlers Catch SEO Bugs Too Late</a></li>
+          <li><a href="#ten-errors">The 10 Static Site &amp; Markdown SEO Errors to Block in CI</a></li>
+          <li><a href="#comparison">Cloud Crawlers vs. Browser QA vs. Offline CI Gate</a></li>
+          <li><a href="#github-actions">Production GitHub Actions Pre-Deploy YAML</a></li>
+          <li><a href="#checklist">10-Point Pre-Deploy Release Checklist</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </div>
+
+      <h2 id="why-ci-gate">1. Why Post-Deploy Crawlers Catch SEO Bugs Too Late</h2>
+      <p>Traditional SEO tooling was built for monolithic CMS sites where an agency runs a cloud crawl once a month and hands developers a 400-row spreadsheet. That feedback loop breaks completely on modern Jamstack and Markdown documentation repositories.</p>
+      <p>When a developer edits a shared Astro layout, renames a Hugo content folder, or tweaks a Next.js <code>generateMetadata()</code> helper, the compiler checks TypeScript and template syntax—not search-engine hygiene. Your build passes green even if every article suddenly emits an empty <code>&lt;meta name="description"&gt;</code>, a trailing comma inside <code>application/ld+json</code>, or a staging canonical pointing to <code>preview-branch.pages.dev</code>.</p>
+      <p>By the time Google Search Console surfaces a sudden drop in rich results or crawl errors two weeks later, ranking equity has already dipped. Shifting static SEO verification left—into a fast, zero-network CLI check right after <code>npm run build</code> or <code>hugo</code>—turns technical SEO into a deterministic unit test.</p>
+
+      <div class="cta-dark">
+        <div>
+          <div class="cta-tag">Free Instant Check &middot; 100% Browser-Local</div>
+          <h3>Inspect Any Page's Title Pixels, OpenGraph &amp; JSON-LD Right Now</h3>
+          <p>Paste compiled HTML or head snippets into our browser-only auditor to measure rendered Google desktop title width (~600px), validate JSON-LD syntax, and preview SERP &amp; social cards with zero uploads.</p>
+        </div>
+        <a class="btn btn-bright" href="../seo-meta-jsonld-auditor.html">Open Tool #23: SEO Meta Auditor &rarr;</a>
+      </div>
+
+      <h2 id="ten-errors">2. The 10 Static Site &amp; Markdown SEO Errors to Block in CI</h2>
+      <p>Across hundreds of static documentation portals, indie SaaS hubs, and Markdown blogs, nearly every preventable organic traffic drop comes from the same ten defect classes. Below is the exact taxonomy, how each error slips into static generators, and the automated rule that blocks it.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Defect Class</th>
+              <th>Common Static Generator Root Cause</th>
+              <th>Crawl / Ranking Impact</th>
+              <th>Deterministic CI Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num"><strong>1</strong></td>
+              <td><strong>&lt;title&gt; 600px Truncation</strong></td>
+              <td>Auto-appending <code> | Brand Name - Subtitle</code> to long post titles</td>
+              <td>Google clips key nouns or rewrites title with H1/anchor text</td>
+              <td>Enforce 30&ndash;60 chars (max 68) &amp; check pixel width &le; 600px</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>2</strong></td>
+              <td><strong>Missing / Clipped Meta Description</strong></td>
+              <td>Optional frontmatter field omitted; template outputs blank tag</td>
+              <td>Random nav/cookie text pulled into SERP snippet; lower CTR</td>
+              <td>Require 120&ndash;160 chars; error on empty or absent tag</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>3</strong></td>
+              <td><strong>JSON-LD Syntax Errors</strong></td>
+              <td>Unescaped double quotes in Markdown title injected into script block</td>
+              <td>Silent total rejection of Article, FAQPage, or Product rich results</td>
+              <td>Run strict <code>json.loads()</code> &amp; verify <code>@context</code> on every block</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>4</strong></td>
+              <td><strong>Canonical URL Drift</strong></td>
+              <td>Relative href (<code>/post</code>), staging host, or trailing-slash mismatch</td>
+              <td>Duplicate indexing, split link equity, or accidental de-indexing</td>
+              <td>Require absolute <code>https://</code> canonical matching prod origin</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>5</strong></td>
+              <td><strong>Duplicate or Missing &lt;h1&gt;</strong></td>
+              <td>Navbar brand uses <code>&lt;h1&gt;</code> plus Markdown <code># Title</code> in body</td>
+              <td>Dilutes primary topic signal and breaks screen-reader landmarks</td>
+              <td>Fail build if HTML <code>&lt;h1&gt;</code> count != 1 or MD H1 &gt; 1</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>6</strong></td>
+              <td><strong>Markdown Frontmatter Gaps</strong></td>
+              <td>Writer creates draft <code>.md</code> missing <code>description</code> or <code>date</code></td>
+              <td>Empty meta tags, broken RSS/sitemap dates, failed social cards</td>
+              <td>Assert YAML <code>---</code> header contains required keys</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>7</strong></td>
+              <td><strong>Broken Relative Links (404)</strong></td>
+              <td>Renaming a guide slug or wrong <code>../</code> depth in nested folders</td>
+              <td>Wastes crawl budget, leaks internal PageRank, breaks user journeys</td>
+              <td>Resolve every relative <code>href</code> against compiled site root</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>8</strong></td>
+              <td><strong>Missing OpenGraph Tags</strong></td>
+              <td>Layout defines <code>&lt;title&gt;</code> but omits <code>og:title</code> / <code>og:description</code></td>
+              <td>Blank link cards on X, LinkedIn, Slack, and Discord kill referral CTR</td>
+              <td>Warn/fail in <code>--strict</code> mode when OG tags are missing</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>9</strong></td>
+              <td><strong>Images Missing alt Text</strong></td>
+              <td>Raw HTML <code>&lt;img src="..."&gt;</code> or Markdown <code>![](img.png)</code></td>
+              <td>Lost Image Search visibility &amp; WCAG accessibility regression</td>
+              <td>Flag every <code>&lt;img&gt;</code> element lacking an <code>alt</code> attribute</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>10</strong></td>
+              <td><strong>Cross-File Duplicate Titles</strong></td>
+              <td>Copy-pasted landing page template or pagination pages sharing title</td>
+              <td>Keyword cannibalization; Google suppresses near-duplicate URLs</td>
+              <td>Build site-wide title index and flag collisions across all files</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Deep Dive: The Two Sneakiest Static-Site Bugs</h3>
+      <p><strong>1. Unescaped JSON-LD interpolation:</strong> In Jinja, Liquid, Hugo Go templates, or hand-authored HTML, writing <code>"headline": "{{ .Title }}"</code> breaks the moment an author puts quotation marks inside a title (for example, <em>Why "Zero-Config" Builds Fail</em>). Most browsers ignore the parse error silently because it sits inside a <code>&lt;script type="application/ld+json"&gt;</code> tag, and your page still looks visually perfect. Always serialize structured data with your framework's JSON encoder (e.g., <code>JSON.stringify</code> or Hugo's <code>jsonify</code>) and parse the compiled output in CI.</p>
+      <p><strong>2. Relative link depth drift across subdirectories:</strong> Moving a post from <code>/guide.html</code> to <code>/guides/guide.html</code> changes every internal link from <code>calculator.html</code> to <code>../calculator.html</code>. On GitHub Pages project sites hosted under a subpath (such as <code>username.github.io/repo-name/</code>), root-relative links like <code>/about.html</code> silently resolve to the wrong root domain and 404. Checking every relative link against the local build folder catches 100% of path-depth mistakes before push.</p>
+
+      <h2 id="comparison">3. Cloud SEO Crawlers vs. Browser QA vs. Offline CI Gate</h2>
+      <p>You do not need an enterprise $199/month cloud crawler just to verify static HTML and Markdown commits. Different tools fit different stages of the release lifecycle:</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Audit Approach</th>
+              <th>When It Runs</th>
+              <th>Catches Private Drafts?</th>
+              <th>Blocks Bad PRs?</th>
+              <th class="num">Typical Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloud SEO SaaS Crawler (Ahrefs / Semrush / Sitebulb)</td>
+              <td>Weekly or post-deploy</td>
+              <td>No (requires public URL)</td>
+              <td>No</td>
+              <td class="num">$99 &ndash; $249/mo</td>
+            </tr>
+            <tr>
+              <td><a href="../seo-meta-jsonld-auditor.html">Browser SEO &amp; JSON-LD Auditor (Tool #23)</a></td>
+              <td>Authoring / spot-check</td>
+              <td>Yes (100% in-browser)</td>
+              <td>Manual check</td>
+              <td class="num">$0 (Free)</td>
+            </tr>
+            <tr class="row-best">
+              <td><a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Offline Desk Pack #5: Static Site SEO CLI</a></td>
+              <td>Every commit &amp; PR in CI</td>
+              <td>Yes (local filesystem)</td>
+              <td>Yes (<code>--strict</code> exit 2)</td>
+              <td class="num">$5.99 one-time</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:14px;">Hosting a fast static site on Cloudflare Pages, Vercel, Netlify, or GitHub Pages? Before scaling your content hub, also model your bandwidth overages past 1 TB in our free <a href="../static-site-hosting-bandwidth-cost-calculator.html"><strong>Static Site &amp; Jamstack Hosting Bandwidth Cost Calculator</strong></a>.</p>
+
+      <h2 id="github-actions">4. Production GitHub Actions Pre-Deploy Workflow YAML</h2>
+      <p>Drop the workflow below into <code>.github/workflows/seo-gate.yml</code>. It builds your static site (Hugo, Astro, Next.js export, or plain HTML), runs the offline Python 3.10+ standard-library auditor from <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener"><strong>Offline Desk Pack #5</strong></a> with zero <code>pip install</code> overhead, uploads JSON/CSV reports as build artifacts, and fails the pull request with exit code <code>2</code> if a single error or warning slips through.</p>
+
+<pre><code>name: Pre-Deploy Static SEO &amp; Link Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Replace with your static site build step (Astro / Next.js / Hugo / Jekyll)
+      # - name: Build static site
+      #   run: npm ci &amp;&amp; npm run build
+
+      - name: Set up Python 3.11 (stdlib only, zero pip dependencies)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Offline Static Site &amp; Markdown SEO Gate (--strict)
+        run: |
+          python scripts/seo_meta_auditor.py ./dist \
+            --min-title 30 \
+            --max-title 68 \
+            --min-desc 120 \
+            --max-desc 160 \
+            --required-frontmatter title,description,date \
+            --out-json reports/seo_audit.json \
+            --out-csv reports/seo_audit.csv \
+            --strict
+
+      - name: Upload SEO Audit Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: reports/seo_audit.*</code></pre>
+
+      <p>Notice what happens during a healthy run: the entire audit completes in well under a second on a 100-page repo because it uses pure Python standard-library HTML/Markdown parsing with zero headless browser startup cost. You can also run the exact same command locally as a Git pre-push hook before opening a pull request.</p>
+
+<pre><code># Local pre-push spot check on Markdown source + built HTML
+python seo_meta_auditor.py ./content --required-frontmatter title,description,date --strict
+python seo_meta_auditor.py ./public --max-title 68 --out-json seo_report.json --strict
+# Output example:
+# Files: 42 (42 HTML, 0 MD) | Links: 318 (0 broken) | Errors: 0 | Warnings: 0 | Score: 100/100 | Gate: PASS</code></pre>
+
+      <h2 id="checklist">5. 10-Point Pre-Deploy Static SEO Checklist</h2>
+      <p>Bookmark this release checklist for every new landing page, documentation section, or programmatic calculator hub:</p>
+      <ul class="checklist">
+        <li><strong>1. Title fits desktop SERP pixel width:</strong> Keep <code>&lt;title&gt;</code> between 30 and 60 characters (never above 68), front-loading the primary search phrase before any brand separator.</li>
+        <li><strong>2. Meta description drives clicks cleanly:</strong> Write 120&ndash;156 characters of concrete value with zero keyword stuffing and verify it matches the page's actual content.</li>
+        <li><strong>3. Self-referencing absolute canonical URL:</strong> Confirm <code>&lt;link rel="canonical"&gt;</code> uses <code>https://</code>, your production domain, and consistent trailing-slash formatting.</li>
+        <li><strong>4. Valid JSON-LD structured data:</strong> Parse every <code>application/ld+json</code> block (BreadcrumbList, Article/TechArticle, FAQPage, or WebApplication) and confirm <code>@context</code> is present.</li>
+        <li><strong>5. Single semantic H1 per document:</strong> Ensure navbar logos use <code>&lt;a&gt;</code> or <code>&lt;span&gt;</code>, reserving the single <code>&lt;h1&gt;</code> strictly for the page headline.</li>
+        <li><strong>6. Complete YAML frontmatter on Markdown files:</strong> Enforce <code>title</code>, <code>description</code>, and <code>date</code> in every <code>.md</code> file so templates never fall back to blank defaults.</li>
+        <li><strong>7. Zero broken relative internal links:</strong> Verify every <code>href</code> across subdirectories (<code>../</code>, <code>guides/</code>, <code>docs/</code>) resolves to a real file in the deployed output directory.</li>
+        <li><strong>8. OpenGraph &amp; Twitter Card parity:</strong> Populate <code>og:title</code>, <code>og:description</code>, <code>og:url</code>, and <code>twitter:card</code> without double-escaped HTML entities like <code>&amp;amp;amp;</code>.</li>
+        <li><strong>9. Descriptive alt text on every content image:</strong> Include concise <code>alt</code> attributes on all diagrams, covers, and screenshots (use empty <code>alt=""</code> only for purely decorative icons).</li>
+        <li><strong>10. Synced sitemap.xml &amp; unique site-wide titles:</strong> Add every new canonical URL to <code>sitemap.xml</code> with an updated <code>&lt;lastmod&gt;</code> date and confirm zero duplicate titles across the repo.</li>
+      </ul>
+
+      <div class="cta-dark">
+        <div>
+          <div class="cta-tag">Offline Desk Pack #5 &middot; $5.99 One-Time License &middot; Zero Subscription</div>
+          <h3>Automate All 10 Checks Across Unlimited HTML &amp; Markdown Repos</h3>
+          <p>Download <strong>Static Site &amp; Markdown SEO Auditor CLI</strong> on itch.io. Pure Python 3.10+ stdlib (zero pip packages), audits entire folders for title/meta drift, broken relative 404s, invalid JSON-LD, duplicate H1s, and YAML frontmatter—with JSON/CSV exports and <code>--strict</code> CI exit code 2.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-bright" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Offline Desk Pack #5 ($5.99) &rarr;</a>
+          <a class="btn btn-sec" href="../seo-meta-jsonld-auditor.html">Try Free Browser Auditor</a>
+        </div>
+      </div>
+
+      <h2 id="faq">6. Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why should static sites run an offline SEO audit inside CI/CD instead of waiting for Google Search Console?</h3>
+        <p>Google Search Console and cloud crawlers only report broken canonicals, invalid JSON-LD, or 404 internal links days or weeks after a bad deploy has already been crawled and de-indexed. Running a deterministic offline CLI audit in GitHub Actions blocks regressions in under two seconds before the build goes live.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the exact Google Search title length limit in 2026: characters or pixels?</h3>
+        <p>Google Search truncates desktop titles based on rendered pixel width (roughly 580 to 600 pixels in 20px Arial), not a rigid character count. Keeping titles between 30 and 60 characters&mdash;or under 68 characters when using narrow lowercase letters&mdash;prevents ellipses and search-engine rewrites. You can test exact pixel widths live in <a href="../seo-meta-jsonld-auditor.html">Tool #23</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do duplicate H1 headings and canonical drift happen in Hugo, Astro, or Next.js static builds?</h3>
+        <p>Duplicate H1 tags usually occur when both a shared layout header (such as a site logo or hero banner) and a Markdown post body render an <code>&lt;h1&gt;</code>. Canonical drift happens when staging or preview URLs leak into build-time environment variables or when trailing-slash conventions differ between the canonical tag and <code>sitemap.xml</code>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I audit private staging HTML and Markdown drafts without uploading them to a cloud SEO crawler?</h3>
+        <p>Yes. Use our browser-only <a href="../seo-meta-jsonld-auditor.html">SEO Meta &amp; JSON-LD Auditor</a> for single-page checks with live pixel-width measurement, or run <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Offline Desk Pack #5</a> (a pure Python 3.10+ stdlib CLI) locally and in CI/CD with zero external network calls.</p>
+      </div>
+
+      <section class="card" style="margin:24px 0 0; background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%); border-color:#a7f3d0; box-shadow:none;">
+        <div class="tool-meta" style="margin-bottom:4px;">Recommended Offline QA Packs &amp; 2026 Growth Stack</div>
+        <h3 style="margin:0 0 6px;">Pair Deterministic CI Gates with Lean Content &amp; Intake Tools</h3>
+        <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">Ship clean static docs and landing pages, then turn top-ranking guides into audio, vertical video, and inbound leads without enterprise seat bloat.</p>
+        <div class="stack-grid">
+          <div class="stack-item">
+            <div>
+              <h4>Offline Desk Packs #1&ndash;#6</h4>
+              <p>
+                <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener"><strong>Pack #5: Static Site SEO CLI ($5.99)</strong></a> &middot;
+                <a href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Pack #6: Env Secret Auditor ($6.99)</a> &middot;
+                <a href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Pack #4: LLM Cost Auditor ($7.99)</a> &middot;
+                <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Pack #3: JSON i18n QA ($7.99)</a>.
+              </p>
+            </div>
+            <a class="btn" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 ($5.99) &rarr;</a>
+          </div>
+          <div class="stack-item">
+            <div>
+              <h4>Tally &mdash; Free Audit &amp; Lead Forms</h4>
+              <p>Embed clean SEO audit request forms, newsletter opt-ins, or docs feedback inside static HTML pages—unlimited free forms, plus 50% off Pro for 3 months.</p>
+            </div>
+            <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+          </div>
+          <div class="stack-item">
+            <div>
+              <h4>ElevenLabs &mdash; Audio Versions &amp; Dubbing</h4>
+              <p>Convert high-intent technical guides and product changelogs into natural studio voiceovers and multilingual audio tracks in minutes.</p>
+            </div>
+            <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+          </div>
+          <div class="stack-item">
+            <div>
+              <h4>OpusClip &mdash; Repurpose Docs Demos</h4>
+              <p>Turn walkthrough recordings and developer webinars into captioned vertical Shorts and Reels that feed organic traffic back to your site.</p>
+            </div>
+            <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+          </div>
+        </div>
+        <div class="notice" style="margin-top:14px;">
+          <strong>FTC Affiliate Disclosure:</strong> Partner links to Tally, ElevenLabs, and OpusClip above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+        </div>
+      </section>
+    </article>
+
+    <section class="cross-section">
+      <h2>Related Tools &amp; CI/CD Engineering Guides</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="../seo-meta-jsonld-auditor.html">Tool #23: SEO Meta &amp; JSON-LD Auditor<small>Live 600px title meter &amp; SERP preview</small></a>
+        <a class="cross-link" href="../static-site-hosting-bandwidth-cost-calculator.html">Tool #28: Jamstack Bandwidth Cost<small>Cloudflare vs Vercel vs Netlify vs GH Pages</small></a>
+        <a class="cross-link" href="env-secret-leak-ci-checklist-2026.html">Guide: Stop .env Secret Leaks in CI<small>Docker Compose &amp; GitHub Actions safety</small></a>
+        <a class="cross-link" href="i18n-localization-qa-checklist-2026.html">Guide: JSON &amp; i18n Localization QA<small>Block missing keys &amp; broken placeholders</small></a>
+        <a class="cross-link" href="llm-agent-log-auditor-guide-2026.html">Guide: AI Agent JSONL Log Auditor<small>Catch runaway loops &amp; cache leaks offline</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent engineering playbooks &amp; 100% client-side utilities.</div>
+      <div class="foot-links">
+        <a href="../index.html">Hub</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
