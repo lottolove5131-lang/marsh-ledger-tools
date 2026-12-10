@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Coding Assistant Team ROI &amp; Seat Cost Calculator (2026)</title>
+  <meta name="description" content="Calculate 2026 AI coding assistant ROI &amp; seat costs across Cursor, Claude Code, GitHub Copilot, API usage, and self-hosted LLMs with payback charts." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-coding-assistant-roi-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="AI Coding Assistant Team ROI &amp; Seat Cost Calculator (2026)" />
+  <meta property="og:description" content="Model developer AI seat budgets, Cursor vs Claude Code vs Copilot costs, direct API usage, self-hosted LLM clusters, payback days, and 12-month ROI." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-coding-assistant-roi-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Coding Assistant Team ROI &amp; Seat Cost Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side AI coding assistant ROI calculator comparing Cursor, Claude Code, GitHub Copilot, API billing, and self-hosted open models." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .range-pill { min-width: 52px; text-align: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 8px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .stack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .stack-item h4 { margin: 0 0 5px; font-size: 15px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .upsell-hero { margin-top: 22px; background: linear-gradient(135deg, #07101b 0%, #0e2030 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .upsell-hero h3 { color: #ffffff; margin: 0 0 6px; font-size: 18px; }
+    .upsell-hero p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bar-row { grid-template-columns: 165px 1fr 96px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 120px 1fr 78px; } }
+    .bar-fill.purple { background: #7c3aed; }
+    .bar-fill.slate { background: #475569; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Coding Assistant Team ROI & Seat Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-coding-assistant-roi-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side AI coding assistant ROI and developer seat budget calculator comparing Cursor, GitHub Copilot, Claude Code, direct pay-as-you-go APIs, and self-hosted open LLMs."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do Cursor, Claude Code, and GitHub Copilot compare on per-developer seat budget in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Copilot Business typically anchors the lowest predictable seat tier around $19 to $39 per developer per month, Cursor Business sits near $40 per seat before heavy agent overages, and agentic CLI workflows such as Claude Code or heavy API usage often average $80 to $150+ per active developer per month while automating larger multi-file refactors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should an AI coding assistant ROI calculator discount raw time saved with a realization factor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not every hour saved typing code converts 1:1 into shipped business value because engineers still review diffs, run tests, attend design reviews, and wait on CI pipelines. Applying a 65% to 80% value realization factor yields a defensible CFO-ready ROI estimate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does pay-as-you-go API billing or self-hosted open coding LLMs beat fixed seats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pay-as-you-go API billing works best for part-time or spiky usage where fixed seat subscriptions sit idle, whereas self-hosted open coding models on dedicated GPUs only become cost-competitive at larger engineering orgs (typically 35+ active developers) or under strict air-gapped compliance mandates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this developer AI seat budget calculator upload my team headcount or salary rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every formula, 12-month cumulative SVG chart, shareable URL query string, and JSON or Markdown export executes 100% locally in your browser with zero backend servers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-coding-assistant-roi-calculator.html" class="active">AI Coding ROI</a>
+        <a href="static-site-hosting-bandwidth-cost-calculator.html">Jamstack Cost</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="ai-web-scraping-crawling-cost-calculator.html">AI Scraping Cost</a>
+        <a href="seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Engineering FinOps &middot; Developer Productivity ROI &middot; 100% Client-Side</span>
+      <h1>AI Coding Assistant Team ROI &amp; Seat Cost Calculator (2026)</h1>
+      <p class="lead">Model your <strong>developer AI seat budget</strong> across <strong>Cursor</strong>, <strong>GitHub Copilot</strong>, <strong>Claude Code</strong>, <strong>pay-as-you-go API billing</strong>, and <strong>self-hosted open LLMs</strong>. Estimate net monthly savings, payback period in days, and 12-month cumulative costs.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Engineering Team &amp; Productivity Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Engineering team presets">
+          <button type="button" class="pill-btn active" data-preset="solo">Solo Indie Dev</button>
+          <button type="button" class="pill-btn" data-preset="startup">Startup 12-Dev Team</button>
+          <button type="button" class="pill-btn" data-preset="midsize">Mid-Size 50-Dev Org</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="devCount">Developer Headcount <small>(active seats)</small></label>
+            <input id="devCount" type="number" min="1" max="5000" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="hourlyRate">Loaded Engineer Rate ($/hr)</label>
+            <input id="hourlyRate" type="number" min="10" max="500" step="5" value="75" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="codingHrsWk">Weekly Coding Hours / Dev</label>
+            <input id="codingHrsWk" type="number" min="2" max="60" step="1" value="28" />
+          </div>
+          <div class="field">
+            <label for="primaryPlan">Primary Plan for Headline ROI</label>
+            <select id="primaryPlan">
+              <option value="cursor" selected>Cursor (Seat + Overage)</option>
+              <option value="copilot">GitHub Copilot (Seat)</option>
+              <option value="claude">Claude Code (Max / Team Usage)</option>
+              <option value="api">Direct Pay-As-You-Go API</option>
+              <option value="selfhost">Self-Hosted Open LLM (GPU + Ops)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="gainPct">Expected Coding Productivity Gain (%) <small>(time saved)</small></label>
+          <div class="range-wrap">
+            <input id="gainPct" type="range" min="5" max="50" step="1" value="25" />
+            <span class="range-pill" id="gainPctVal">25%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="realizationPct">Value Realization Factor (%) <small>(hours turned into shipped output)</small></label>
+          <div class="range-wrap">
+            <input id="realizationPct" type="range" min="30" max="100" step="5" value="80" />
+            <span class="range-pill" id="realizationPctVal">80%</span>
+          </div>
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Team Coding: <strong id="chip-code-hrs">121 hrs/mo</strong></span>
+          <span class="vol-chip">Reclaimed: <strong id="chip-saved-hrs">24.2 hrs/mo</strong></span>
+          <span class="vol-chip">Value Created: <strong id="chip-gross-val">$1,819/mo</strong></span>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 Seat, API &amp; Self-Hosted Pricing Assumptions</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="cursorRate">Cursor Seat ($ / dev / mo)</label>
+              <input id="cursorRate" type="number" min="0" max="500" step="1" value="20" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="copilotRate">GitHub Copilot ($ / dev / mo)</label>
+              <input id="copilotRate" type="number" min="0" max="500" step="1" value="10" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="claudeRate">Claude Code ($ / dev / mo)</label>
+              <input id="claudeRate" type="number" min="0" max="1000" step="5" value="100" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="apiRate">Direct API Usage ($ / dev / mo)</label>
+              <input id="apiRate" type="number" min="0" max="1000" step="5" value="65" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="selfFixed">Self-Hosted Fixed GPU + Ops ($ / mo)</label>
+              <input id="selfFixed" type="number" min="0" max="50000" step="50" value="240" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="selfVar">Self-Hosted Variable ($ / dev / mo)</label>
+              <input id="selfVar" type="number" min="0" max="500" step="5" value="15" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>Team ROI, Payback &amp; 12-Month Cost Comparison</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Net Monthly Value</div>
+            <div class="kpi-val" id="k-net-mo">$0</div>
+            <div class="kpi-sub" id="k-net-sub">After selected AI tool cost</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Selected Monthly Spend</div>
+            <div class="kpi-val" id="k-tool-mo">$0</div>
+            <div class="kpi-sub" id="k-tool-yr">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Payback Period</div>
+            <div class="kpi-val" id="k-payback">0.0 days</div>
+            <div class="kpi-sub" id="k-payback-sub">of coding per month to break even</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net ROI (Selected)</div>
+            <div class="kpi-val" id="k-roi">0%</div>
+            <div class="kpi-sub" id="k-yr-net">$0 net value / 12 months</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px;">Monthly Team Cost Comparison (Seat vs. API vs. Self-Hosted)</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>GitHub Copilot</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-copilot" style="width:15%"></div></div>
+            <strong id="val-copilot">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Cursor Seats</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-cursor" style="width:30%"></div></div>
+            <strong id="val-cursor">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Pay-As-You-Go API</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-api" style="width:55%"></div></div>
+            <strong id="val-api">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Claude Code</span>
+            <div class="bar-track"><div class="bar-fill purple" id="bar-claude" style="width:75%"></div></div>
+            <strong id="val-claude">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Self-Hosted LLM</span>
+            <div class="bar-track"><div class="bar-fill slate" id="bar-selfhost" style="width:90%"></div></div>
+            <strong id="val-selfhost">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">12-Month Cumulative Spend Trajectory (M1&ndash;M12)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="roiChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>Copilot</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>Cursor</span>
+            <span><span class="leg-dot" style="background:#d97706;"></span>Direct API</span>
+            <span><span class="leg-dot" style="background:#7c3aed;"></span>Claude Code</span>
+            <span><span class="leg-dot" style="background:#475569;"></span>Self-Hosted</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">5-Way Seat &amp; API Unit Economics</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Assistant / Billing Model</th>
+                <th class="num">Monthly</th>
+                <th class="num">12-Mo Spend</th>
+                <th class="num">Payback</th>
+                <th class="num">Net ROI</th>
+                <th class="num">Status</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="budgetNote"></p>
+      </div>
+    </section>
+
+    <div class="upsell-hero" style="margin-bottom:24px;">
+      <div style="flex:1 1 360px;">
+        <div style="font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#5eead4; margin-bottom:6px;">Offline Desk CLI Packs #4 &middot; #5 &middot; #6 &middot; One-Time License</div>
+        <h3>Audit Team LLM API Logs, Static Site SEO &amp; <code>.env</code> Secrets Offline Before Shipping</h3>
+        <p>Rolling out AI coding assistants accelerates PR volume and token spend simultaneously. Run zero-dependency Python 3.10+ CLI auditors locally or in CI to catch runaway agent loops, SEO regressions, and leaked API keys before merge.</p>
+      </div>
+      <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 LLM Auditor ($7.99) &rarr;</a>
+    </div>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Offline QA Packs &amp; Recommended 2026 Engineering + Creator Stack</div>
+      <h2 style="margin:0 0 6px;">Local Engineering Auditors &amp; Lean Partner Utilities</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">One-time downloadable Offline Desk CLI packs plus partner tools for devrel demos, release changelogs, and user feedback forms.</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Packs #4, #5 &amp; #6</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener"><strong>Pack #4: LLM Cost Auditor CLI ($7.99)</strong></a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener"><strong>Pack #5: Static Site SEO Auditor CLI ($5.99)</strong></a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener"><strong>Pack #6: Env &amp; CI Secret Auditor CLI ($6.99)</strong></a>.
+            </p>
+          </div>
+          <a class="btn" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Secret CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs &mdash; DevRel Voice &amp; Docs Dubbing</h4>
+            <p>Convert product release notes, API tutorials, and changelog walkthroughs into studio-grade voiceovers and 29-language audio guides.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip &mdash; Ship Demo &amp; Webinar Shorts</h4>
+            <p>Turn long engineering town halls, feature demos, and developer livestreams into captioned vertical clips automatically.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally &mdash; Developer Beta &amp; Seat Request Forms</h4>
+            <p>Spin up unlimited free intake forms for internal AI tool requests, bug reports, and beta waitlists&mdash;50% off Pro for 3 months via partner link.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable CLI utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Cursor vs. Claude Code vs. GitHub Copilot: 2026 Developer AI Seat Budget Guide</h2>
+      <p>Evaluating an <strong>AI coding assistant ROI calculator</strong> requires looking beyond headline per-seat list prices. When loaded engineering time costs $75 to $120+ per hour, even a conservative 12% to 25% acceleration on core coding hours dwarfs a $19 to $135 monthly license—provided teams manage usage overages and code-review bottlenecks.</p>
+      <ul>
+        <li><strong>Seat Subscriptions (GitHub Copilot &amp; Cursor):</strong> Predictable per-developer budgets make procurement easy. GitHub Copilot offers the lowest baseline cost for autocomplete and chat, while Cursor adds deep multi-file indexing and composer workflows at a mid-tier seat rate plus optional fast-request overages.</li>
+        <li><strong>Agentic CLI &amp; API Billing (Claude Code / Direct API):</strong> Higher monthly spend per active engineer ($65 to $150+), especially on large monorepo refactors and automated test runs, because multi-turn tool calls compound context tokens. Use prompt caching and offline JSONL log audits to prevent runaway spend.</li>
+        <li><strong>Self-Hosted Open Coding LLMs:</strong> Eliminates external token egress and satisfies strict air-gapped security rules, but carries fixed GPU cluster + MLOps labor overhead. Below 35&ndash;50 active seats, fixed infrastructure cost per developer usually exceeds commercial seat subscriptions.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do Cursor, Claude Code, and GitHub Copilot compare on per-developer seat budget in 2026?</h3>
+        <p>GitHub Copilot Business typically anchors the lowest predictable seat tier ($19&ndash;$39/dev/mo), Cursor Business sits around $40/seat before heavy agent overages, and agentic CLI tools like Claude Code or direct API usage often average $65&ndash;$150+/dev/mo while automating broader multi-file tasks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why should an AI coding assistant ROI calculator discount raw time saved with a realization factor?</h3>
+        <p>Typing code is only part of shipping software. Engineers still review AI-generated diffs, resolve merge conflicts, wait on CI pipelines, and align on product specs. Applying a 65% to 80% realization factor gives engineering leaders an honest, finance-ready ROI figure.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does pay-as-you-go API billing or self-hosted open coding LLMs beat fixed seats?</h3>
+        <p>Pay-as-you-go APIs beat flat seats for part-time contributors or occasional scripting, while self-hosted open models on dedicated GPUs usually only win on pure cost at larger teams (35+ active developers) or when compliance bans third-party code transit.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this developer AI seat budget calculator upload my team headcount or salary rates?</h3>
+        <p>No. Every formula, 12-month SVG comparison curve, CSV download, and Markdown/JSON export runs 100% locally in your browser with zero tracking or server uploads.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related AI Engineering &amp; FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="static-site-hosting-bandwidth-cost-calculator.html">Static Site Hosting Cost<small>Cloudflare vs Vercel vs Netlify</small></a>
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache math</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">2026 LLM API Cost Calculator<small>Compare token &amp; cache pricing</small></a>
+        <a class="cross-link" href="automation-roi-calculator.html">Workflow Automation ROI<small>Payback weeks &amp; labor recovery</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Catch leaked API keys locally</small></a>
+        <a class="cross-link" href="index.html">All 28 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational ROI estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      solo: {
+        label: 'Solo Indie Dev',
+        devCount: 1,
+        hourlyRate: 75,
+        codingHrsWk: 28,
+        gainPct: 25,
+        realizationPct: 80,
+        primaryPlan: 'cursor',
+        cursorRate: 20,
+        copilotRate: 10,
+        claudeRate: 100,
+        apiRate: 65,
+        selfFixed: 240,
+        selfVar: 15
+      },
+      startup: {
+        label: 'Startup 12-Dev Team',
+        devCount: 12,
+        hourlyRate: 90,
+        codingHrsWk: 24,
+        gainPct: 22,
+        realizationPct: 75,
+        primaryPlan: 'claude',
+        cursorRate: 40,
+        copilotRate: 19,
+        claudeRate: 120,
+        apiRate: 85,
+        selfFixed: 1100,
+        selfVar: 20
+      },
+      midsize: {
+        label: 'Mid-Size 50-Dev Org',
+        devCount: 50,
+        hourlyRate: 105,
+        codingHrsWk: 22,
+        gainPct: 18,
+        realizationPct: 70,
+        primaryPlan: 'cursor',
+        cursorRate: 52,
+        copilotRate: 39,
+        claudeRate: 135,
+        apiRate: 95,
+        selfFixed: 2800,
+        selfVar: 22
+      }
+    };
+
+    const els = {
+      devCount: document.getElementById('devCount'),
+      hourlyRate: document.getElementById('hourlyRate'),
+      codingHrsWk: document.getElementById('codingHrsWk'),
+      primaryPlan: document.getElementById('primaryPlan'),
+      gainPct: document.getElementById('gainPct'),
+      gainPctVal: document.getElementById('gainPctVal'),
+      realizationPct: document.getElementById('realizationPct'),
+      realizationPctVal: document.getElementById('realizationPctVal'),
+      cursorRate: document.getElementById('cursorRate'),
+      copilotRate: document.getElementById('copilotRate'),
+      claudeRate: document.getElementById('claudeRate'),
+      apiRate: document.getElementById('apiRate'),
+      selfFixed: document.getElementById('selfFixed'),
+      selfVar: document.getElementById('selfVar')
+    };
+
+    let activePreset = 'solo';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      const sign = v < 0 ? '-' : '';
+      const a = Math.abs(v);
+      if (a >= 100) return sign + '$' + Math.round(a).toLocaleString('en-US');
+      return sign + '$' + a.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      const sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCumulativeChart(plans) {
+      const W = 560, H = 220;
+      const padL = 62, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+      const maxAnnual = Math.max(...plans.map((p) => p.yr), 100) * 1.12;
+
+      const sx = (m) => padL + ((m - 1) / 11) * cw;
+      const sy = (v) => padT + ch - (v / maxAnnual) * ch;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxAnnual / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      for (let m = 1; m <= 12; m += 2) {
+        grid += `<text x="${sx(m).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M${m}</text>`;
+      }
+      grid += `<text x="${sx(12).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M12</text>`;
+
+      const lines = plans.map((p) => {
+        const pts = [];
+        for (let m = 1; m <= 12; m++) {
+          pts.push(`${sx(m).toFixed(1)},${sy(p.mo * m).toFixed(1)}`);
+        }
+        const sw = p.selected ? '3.2' : '2.0';
+        const dash = p.id === 'selfhost' ? ' stroke-dasharray="5 3"' : '';
+        return `<polyline points="${pts.join(' ')}" fill="none" stroke="${p.color}" stroke-width="${sw}"${dash} />
+                <circle cx="${sx(12).toFixed(1)}" cy="${sy(p.yr).toFixed(1)}" r="${p.selected ? 4.5 : 3.2}" fill="${p.color}" />`;
+      }).join('');
+
+      document.getElementById('roiChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month cumulative AI coding assistant spend across Copilot, Cursor, API, Claude Code, and Self-Hosted">
+          ${grid}
+          ${lines}
+        </svg>
+      `;
+    }
+
+    function update() {
+      const devs = Math.max(1, Math.round(num(els.devCount, 1)));
+      const rate = Math.max(1, num(els.hourlyRate, 75));
+      const hrsWk = Math.max(1, num(els.codingHrsWk, 28));
+      const gainPct = Math.min(80, Math.max(1, num(els.gainPct, 25)));
+      const realPct = Math.min(100, Math.max(10, num(els.realizationPct, 80)));
+      const primaryKey = els.primaryPlan.value || 'cursor';
+
+      const cursorRate = num(els.cursorRate, 20);
+      const copilotRate = num(els.copilotRate, 10);
+      const claudeRate = num(els.claudeRate, 100);
+      const apiRate = num(els.apiRate, 65);
+      const selfFixed = num(els.selfFixed, 240);
+      const selfVar = num(els.selfVar, 15);
+
+      els.gainPctVal.textContent = Math.round(gainPct) + '%';
+      els.realizationPctVal.textContent = Math.round(realPct) + '%';
+
+      const monthlyCodingHrs = devs * hrsWk * 4.333;
+      const reclaimedHrs = monthlyCodingHrs * (gainPct / 100) * (realPct / 100);
+      const grossValueMo = reclaimedHrs * rate;
+      const dailyValue = grossValueMo / 21.67; // avg working days per month
+
+      document.getElementById('chip-code-hrs').textContent = Math.round(monthlyCodingHrs).toLocaleString('en-US') + ' hrs/mo';
+      document.getElementById('chip-saved-hrs').textContent = reclaimedHrs.toFixed(1) + ' hrs/mo';
+      document.getElementById('chip-gross-val').textContent = fmtMoney(grossValueMo) + '/mo';
+
+      const rawPlans = [
+        { id: 'copilot', name: 'GitHub Copilot (Seat)', detail: fmtExact(copilotRate) + '/seat', mo: devs * copilotRate, color: '#059669' },
+        { id: 'cursor', name: 'Cursor (Seat)', detail: fmtExact(cursorRate) + '/seat', mo: devs * cursorRate, color: '#2563eb' },
+        { id: 'api', name: 'Pay-As-You-Go API', detail: fmtExact(apiRate) + '/dev usage', mo: devs * apiRate, color: '#d97706' },
+        { id: 'claude', name: 'Claude Code (Seat/Usage)', detail: fmtExact(claudeRate) + '/dev', mo: devs * claudeRate, color: '#7c3aed' },
+        { id: 'selfhost', name: 'Self-Hosted Open LLM', detail: fmtMoney(selfFixed) + ' fixed + ' + fmtMoney(selfVar) + '/dev', mo: selfFixed + devs * selfVar, color: '#475569' }
+      ];
+
+      const plans = rawPlans.map((p) => {
+        const yr = p.mo * 12;
+        const netMo = grossValueMo - p.mo;
+        const netYr = netMo * 12;
+        const roiPct = p.mo > 0 ? (netMo / p.mo) * 100 : 0;
+        const paybackDays = dailyValue > 0 ? p.mo / dailyValue : 999;
+        return {
+          ...p,
+          yr,
+          netMo,
+          netYr,
+          roiPct,
+          paybackDays,
+          selected: p.id === primaryKey
+        };
+      });
+
+      const selected = plans.find((p) => p.id === primaryKey) || plans[0];
+      const cheapest = [...plans].sort((a, b) => a.mo - b.mo)[0];
+      const priciest = [...plans].sort((a, b) => b.mo - a.mo)[0];
+
+      document.getElementById('k-net-mo').textContent = fmtMoney(selected.netMo) + '/mo';
+      document.getElementById('k-net-sub').textContent = fmtMoney(grossValueMo) + ' value \u2212 ' + fmtMoney(selected.mo) + ' spend';
+      document.getElementById('k-tool-mo').textContent = fmtMoney(selected.mo) + '/mo';
+      document.getElementById('k-tool-yr').textContent = fmtMoney(selected.yr) + '/yr (' + fmtExact(selected.mo / devs) + '/dev)';
+      document.getElementById('k-payback').textContent = selected.paybackDays < 10 ? selected.paybackDays.toFixed(1) + ' days' : Math.round(selected.paybackDays) + ' days';
+      document.getElementById('k-payback-sub').textContent = 'workdays/mo to recover ' + selected.name.split(' ')[0];
+      document.getElementById('k-roi').textContent = Math.round(selected.roiPct).toLocaleString('en-US') + '%';
+      document.getElementById('k-yr-net').textContent = fmtMoney(selected.netYr) + ' net / 12 months';
+
+      const maxBar = Math.max(...plans.map((p) => p.mo), 1);
+      plans.forEach((p) => {
+        document.getElementById('bar-' + p.id).style.width = Math.max(4, (p.mo / maxBar) * 100).toFixed(1) + '%';
+        document.getElementById('val-' + p.id).textContent = fmtMoney(p.mo) + '/mo';
+      });
+
+      document.getElementById('chartNote').textContent = '12-Mo Spread: ' + fmtMoney(priciest.yr - cheapest.yr) + ' (' + cheapest.name.split(' ')[0] + ' lowest)';
+      renderCumulativeChart(plans);
+
+      document.getElementById('compRows').innerHTML = plans.map((p) => {
+        const isBest = p.id === cheapest.id;
+        const badge = p.selected
+          ? '<span class="tag win">Selected</span>'
+          : (isBest ? '<span class="tag win">Lowest Cost</span>' : '<span class="tag">' + fmtExact(p.mo / devs) + '/dev</span>');
+        return `<tr class="${p.selected ? 'row-best' : ''}">
+          <td><strong>${p.name}</strong><div style="font-size:11.5px;color:var(--muted);">${p.detail}</div></td>
+          <td class="num">${fmtMoney(p.mo)}</td>
+          <td class="num">${fmtMoney(p.yr)}</td>
+          <td class="num">${p.paybackDays < 10 ? p.paybackDays.toFixed(1) : Math.round(p.paybackDays)} d</td>
+          <td class="num">${Math.round(p.roiPct).toLocaleString('en-US')}%</td>
+          <td class="num">${badge}</td>
+        </tr>`;
+      }).join('');
+
+      const selfBeDevs = (claudeRate - selfVar) > 0 ? Math.ceil(selfFixed / (claudeRate - selfVar)) : null;
+      document.getElementById('budgetNote').textContent = selfBeDevs
+        ? `Scale Insight: Self-hosted open LLMs beat Claude Code usage above ~${selfBeDevs} active developers (at current GPU/ops assumptions).`
+        : 'Scale Insight: Commercial per-seat pricing remains lower than self-hosted variable costs at current inputs.';
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          developer_headcount: devs,
+          loaded_hourly_rate_usd: rate,
+          weekly_coding_hours_per_dev: hrsWk,
+          productivity_gain_pct: gainPct,
+          value_realization_pct: realPct,
+          selected_plan: selected.name
+        },
+        productivity: {
+          monthly_team_coding_hours: Number(monthlyCodingHrs.toFixed(1)),
+          monthly_reclaimed_hours: Number(reclaimedHrs.toFixed(1)),
+          monthly_gross_value_usd: Number(grossValueMo.toFixed(2))
+        },
+        selected_summary: {
+          plan: selected.name,
+          monthly_spend_usd: Number(selected.mo.toFixed(2)),
+          annual_spend_usd: Number(selected.yr.toFixed(2)),
+          monthly_net_value_usd: Number(selected.netMo.toFixed(2)),
+          annual_net_value_usd: Number(selected.netYr.toFixed(2)),
+          payback_days_per_month: Number(selected.paybackDays.toFixed(2)),
+          net_roi_pct: Number(selected.roiPct.toFixed(1))
+        },
+        comparison: plans.map((p) => ({
+          plan: p.name,
+          monthly_spend_usd: Number(p.mo.toFixed(2)),
+          annual_spend_usd: Number(p.yr.toFixed(2)),
+          payback_days: Number(p.paybackDays.toFixed(2)),
+          net_roi_pct: Number(p.roiPct.toFixed(1))
+        }))
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(els).forEach((k) => {
+        if (p[k] !== undefined) els[k].value = p[k];
+      });
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      return [
+        '## AI Coding Assistant Team ROI & Seat Budget (2026)',
+        `- **Team:** ${r.inputs.developer_headcount} dev(s) @ $${r.inputs.loaded_hourly_rate_usd}/hr, ${r.inputs.weekly_coding_hours_per_dev} coding hrs/wk, ${r.inputs.productivity_gain_pct}% gain (${r.inputs.value_realization_pct}% realization)`,
+        `- **Selected Plan:** ${r.selected_summary.plan} (${fmtExact(r.selected_summary.monthly_spend_usd)}/mo | ${fmtMoney(r.selected_summary.annual_spend_usd)}/yr)`,
+        `- **Net Value Created:** ${fmtMoney(r.selected_summary.monthly_net_value_usd)}/mo (${fmtMoney(r.selected_summary.annual_net_value_usd)}/yr)`,
+        `- **Payback:** ${r.selected_summary.payback_days_per_month} workdays/mo | **Net ROI:** ${r.selected_summary.net_roi_pct}%`,
+        '',
+        '| Plan | Monthly | 12-Mo Spend | Payback (Days) | Net ROI |',
+        '|---|---:|---:|---:|---:|',
+        ...r.comparison.map((c) => `| ${c.plan} | ${fmtMoney(c.monthly_spend_usd)} | ${fmtMoney(c.annual_spend_usd)} | ${c.payback_days} | ${c.net_roi_pct}% |`)
+      ].join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => copyText(buildMarkdown(), 'Markdown summary'));
+    document.getElementById('btn-copy-json').addEventListener('click', () => copyText(JSON.stringify(lastResult, null, 2), 'JSON summary'));
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Plan', 'Monthly_Spend_USD', 'Annual_Spend_USD', 'Payback_Days', 'Net_ROI_Pct'],
+        ...r.comparison.map((c) => [c.plan, c.monthly_spend_usd, c.annual_spend_usd, c.payback_days, c.net_roi_pct])
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-coding-assistant-roi-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        d: els.devCount.value,
+        r: els.hourlyRate.value,
+        h: els.codingHrsWk.value,
+        g: els.gainPct.value,
+        rf: els.realizationPct.value,
+        pl: els.primaryPlan.value
+      });
+      copyText(window.location.origin + window.location.pathname + '?' + params.toString(), 'Scenario URL');
+    });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('d')) {
+      if (q.get('d')) els.devCount.value = q.get('d');
+      if (q.get('r')) els.hourlyRate.value = q.get('r');
+      if (q.get('h')) els.codingHrsWk.value = q.get('h');
+      if (q.get('g')) els.gainPct.value = q.get('g');
+      if (q.get('rf')) els.realizationPct.value = q.get('rf');
+      if (q.get('pl')) els.primaryPlan.value = q.get('pl');
+      update();
+    } else {
+      applyPreset('solo');
+    }
+  })();
+  </script>
+</body>
+</html>

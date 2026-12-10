@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Static Site &amp; Jamstack Hosting Bandwidth Cost Calculator (2026)</title>
+  <meta name="description" content="Compare 2026 static site and Jamstack hosting costs across Cloudflare Pages, Vercel, Netlify, and GitHub Pages—including bandwidth overages and builds." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/static-site-hosting-bandwidth-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="Static Site &amp; Jamstack Hosting Bandwidth Cost Calculator (2026)" />
+  <meta property="og:description" content="Model Vercel vs Netlify vs Cloudflare Pages vs GitHub Pages pricing in 2026 with bandwidth overage fees, build minutes, team seats, and serverless edge calls." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/static-site-hosting-bandwidth-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Static Site &amp; Jamstack Hosting Bandwidth Cost Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side Jamstack hosting pricing calculator comparing Cloudflare Pages, Vercel, Netlify, and GitHub Pages bandwidth overages." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bar-row { grid-template-columns: 165px 1fr 96px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 120px 1fr 78px; } }
+    .bar-fill.slate { background: #475569; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .upsell-hero { margin: 0 0 24px; background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 22px 24px; }
+    .upsell-hero h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .upsell-hero p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .hero-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .hero-pack { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(45, 212, 191, 0.50); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hero-pack h3 { color: #ffffff; margin: 0 0 5px; font-size: 16px; }
+    .hero-pack p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .pack-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Static Site & Jamstack Hosting Bandwidth Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/static-site-hosting-bandwidth-cost-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side Jamstack hosting cost and static site bandwidth overage calculator comparing Cloudflare Pages, Vercel, Netlify, and GitHub Pages across seats, egress GB, builds, and edge functions."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do Vercel and Netlify bills spike unexpectedly on high-traffic static sites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both Vercel Pro and Netlify Pro bundle roughly 1 TB (1,000 GB) of monthly bandwidth before overages trigger. Once viral traffic, unoptimized hero images, or heavy JS bundles push egress past 1 TB, metered bandwidth overage packs ($0.15/GB to $0.55/GB) quickly exceed base seat fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Cloudflare Pages really offer unlimited static bandwidth in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cloudflare Pages does not meter static asset egress bandwidth on standard web traffic, making it dramatically cheaper for image-heavy blogs, docs hubs, and marketing sites. Paid usage mainly enters through Workers requests beyond free daily caps or concurrent build limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does GitHub Pages hit its practical limits for Jamstack teams?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Pages carries a 100 GB/month soft bandwidth limit, 10 builds per hour, and zero native serverless or edge functions. Above 100 GB/month or when API routes are needed, teams typically place Cloudflare in front of static assets or migrate to Cloudflare Pages or Vercel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this static site bandwidth overage calculator upload my traffic numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All bandwidth math, overage tiers, SVG scaling curves, CSV downloads, and JSON or Markdown exports execute 100% locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="static-site-hosting-bandwidth-cost-calculator.html" class="active">Jamstack Cost</a>
+        <a href="ai-coding-assistant-roi-calculator.html">AI Coding ROI</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="ai-web-scraping-crawling-cost-calculator.html">AI Scraping Cost</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Jamstack FinOps &middot; Bandwidth Overage Math &middot; 100% Client-Side</span>
+      <h1>Static Site &amp; Jamstack Hosting Bandwidth Cost Calculator (2026)</h1>
+      <p class="lead">Compare <strong>Cloudflare Pages vs. Vercel vs. Netlify vs. GitHub Pages</strong> across base seat plans, <strong>static site bandwidth overages</strong>, build minutes, and serverless/edge function invocations&mdash;with a live bandwidth scaling curve.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Traffic, Build &amp; Edge Workload</h2>
+        <div class="preset-bar" role="group" aria-label="Jamstack traffic presets">
+          <button type="button" class="pill-btn active" data-preset="indie">Indie Docs &amp; Blog</button>
+          <button type="button" class="pill-btn" data-preset="saas">Growing SaaS Marketing Site</button>
+          <button type="button" class="pill-btn" data-preset="hub">High-Traffic Content Hub</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="pageviews">Monthly Pageviews <small>(visits &times; pages)</small></label>
+            <input id="pageviews" type="number" min="1000" max="100000000" step="5000" value="60000" />
+          </div>
+          <div class="field">
+            <label for="pageMb">Avg Page Transfer (MB) <small>(HTML+JS+img)</small></label>
+            <input id="pageMb" type="number" min="0.1" max="50" step="0.1" value="1.4" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="buildMins">Monthly Build Minutes <small>(CI deploys)</small></label>
+            <input id="buildMins" type="number" min="0" max="50000" step="50" value="250" />
+          </div>
+          <div class="field">
+            <label for="seats">Team Seats <small>(deploying devs)</small></label>
+            <input id="seats" type="number" min="1" max="100" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fnCalls">Serverless / Edge Function Invocations / Mo <small>(API routes, SSR, middleware)</small></label>
+          <input id="fnCalls" type="number" min="0" max="500000000" step="50000" value="50000" />
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Bandwidth: <strong id="chip-bw">82.0 GB/mo</strong></span>
+          <span class="vol-chip">Build Time: <strong id="chip-builds">250 min/mo</strong></span>
+          <span class="vol-chip">Edge/Fn Calls: <strong id="chip-fns">50K/mo</strong></span>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 Platform Pricing &amp; Overage Assumptions</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="vercelSeat">Vercel Pro Seat ($ / mo)</label>
+              <input id="vercelSeat" type="number" min="0" max="200" step="1" value="20" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="vercelBwRate">Vercel Egress Overage ($ / GB &gt; 1 TB)</label>
+              <input id="vercelBwRate" type="number" min="0.01" max="2" step="0.01" value="0.15" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="netlifySeat">Netlify Pro Seat ($ / mo)</label>
+              <input id="netlifySeat" type="number" min="0" max="200" step="1" value="19" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="netlifyBwRate">Netlify Bandwidth Overage ($ / GB &gt; 1 TB)</label>
+              <input id="netlifyBwRate" type="number" min="0.05" max="2" step="0.05" value="0.55" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="cfWorkersBase">Cloudflare Workers Paid Base ($ / mo)</label>
+              <input id="cfWorkersBase" type="number" min="0" max="100" step="1" value="5" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="ghTeamSeat">GitHub Team Private Repo ($ / seat / mo)</label>
+              <input id="ghTeamSeat" type="number" min="0" max="50" step="1" value="4" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>4-Platform Jamstack Cost &amp; Overage Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Lowest Monthly Cost</div>
+            <div class="kpi-val" id="k-win-mo">$0</div>
+            <div class="kpi-sub" id="k-win-name">Cloudflare Pages</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Highest Monthly Bill</div>
+            <div class="kpi-val" id="k-high-mo">$0</div>
+            <div class="kpi-sub" id="k-high-name">Provider</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">12-Month Max Savings</div>
+            <div class="kpi-val" id="k-yr-save">$0</div>
+            <div class="kpi-sub" id="k-yr-tco">Lowest annual spend</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Overage Threshold</div>
+            <div class="kpi-val" id="k-bw-risk">Safe</div>
+            <div class="kpi-sub" id="k-bw-sub">vs 1 TB Pro caps</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px;">Monthly Invoice Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Cloudflare Pages</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-cf" style="width:6%"></div></div>
+            <strong id="val-cf">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>GitHub Pages</span>
+            <div class="bar-track"><div class="bar-fill slate" id="bar-gh" style="width:10%"></div></div>
+            <strong id="val-gh">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Vercel</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-vercel" style="width:45%"></div></div>
+            <strong id="val-vercel">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Netlify</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-netlify" style="width:85%"></div></div>
+            <strong id="val-netlify">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Bandwidth Scaling Curve (Monthly Bill vs. Egress GB)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="bwChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>Cloudflare Pages</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>Vercel</span>
+            <span><span class="leg-dot" style="background:#d97706;"></span>Netlify</span>
+            <span><span class="leg-dot" style="background:#475569;"></span>GitHub Pages (+CDN past 100GB)</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Detailed Overage &amp; Annual Table</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th class="num">Base/Seats</th>
+                <th class="num">BW Overage</th>
+                <th class="num">Build/Fn</th>
+                <th class="num">Monthly</th>
+                <th class="num">12-Month</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="platformNote"></p>
+      </div>
+    </section>
+
+    <section class="upsell-hero">
+      <div class="pack-tag">Built for Static Sites, Jamstack Repos &amp; CI/CD Pipelines &middot; One-Time License</div>
+      <h2>Ship Clean Static Sites Offline: SEO Audit CLI (#5) &amp; Secret Config CLI (#6)</h2>
+      <p class="sub">Before pushing your next Cloudflare Pages, Vercel, Netlify, or GitHub Pages deploy, catch broken relative links, meta drift, invalid JSON-LD, and exposed <code>.env</code> tokens locally with deterministic CI exit code 2.</p>
+      <div class="hero-pair">
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #5 &middot; $5.99 One-Time</div>
+            <h3>Static Site &amp; Markdown SEO Auditor CLI</h3>
+            <p>Zero-dependency Python 3.10+ CLI that scans static HTML &amp; Markdown folders for title/meta length drift, missing canonicals/OG tags, invalid JSON-LD, duplicate H1s, and 404 internal links with <code>--strict</code> CI gating.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 SEO CLI ($5.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #6 &middot; $6.99 One-Time</div>
+            <h3>Env &amp; CI Secret Config Auditor CLI</h3>
+            <p>Scan <code>.env</code>, <code>.env.example</code>, Docker Compose, and GitHub Actions YAML offline to catch hardcoded Vercel/Cloudflare/API tokens (auto-masked), missing env keys, and <code>DEBUG=true</code> production hazards.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Secret CLI ($6.99) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Complete Offline Desk Suite (#1&ndash;#6) &amp; Partner Growth Stack</div>
+      <h2 style="margin:0 0 6px;">Offline QA Utilities + Zero-Bloat Jamstack Partner Tools</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Pair lightweight static hosting with offline local QA tools and fast partner services for forms, audio content, and product demos.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>Pack #4: LLM Cost Auditor CLI ($7.99)</h4>
+            <p>Audit OpenAI, Anthropic, and Gemini JSONL/CSV logs offline for runaway agent loops and 0% prompt-cache leaks.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Packs #1&ndash;#3: SRT, CSV &amp; i18n QA</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Pack #1 SRT ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Pack #2 CSV ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Pack #3 JSON i18n ($7.99)</a>.
+            </p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Get Pack #3 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Tally &mdash; Static Site Contact &amp; Waitlist Forms</h4>
+            <p>Embed clean contact, waitlist, and bug-report forms directly into static HTML without paying for Netlify Forms overages&mdash;50% off Pro for 3 months.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>ElevenLabs &mdash; Audio Articles &amp; Dubbing</h4>
+            <p>Add lifelike narrated audio versions to static documentation and blog hubs across 29+ languages with lightweight MP3 embeds.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>OpusClip &mdash; Repurpose Product Demos</h4>
+            <p>Turn static landing-page launch videos and changelog walkthroughs into captioned vertical social clips in minutes.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to Tally, ElevenLabs, and OpusClip above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Vercel vs. Netlify vs. Cloudflare Pages vs. GitHub Pages: 2026 Pricing Mechanics</h2>
+      <p>Choosing the right static site host in 2026 comes down to one tipping point: <strong>the 1 TB monthly bandwidth cliff</strong>. Below 100 GB/month, almost every platform is free or $20/month. Once a content hub, documentation portal, or marketing site passes 1,000 GB/month, metered egress overages dominate your bill.</p>
+      <ul>
+        <li><strong>Cloudflare Pages + Workers:</strong> Unlimited static asset bandwidth with $0 egress overages. Even high-traffic content hubs pushing 6+ TB/month pay only for optional Workers compute ($5/mo base + $0.30/1M extra requests) or concurrent build seats.</li>
+        <li><strong>Vercel (Hobby &amp; Pro):</strong> Best-in-class Next.js DX and preview deployments. Pro starts at $20/seat/month and includes 1 TB Fast Data Transfer + 1M function invocations, with predictable $0.15/GB egress overages above 1 TB.</li>
+        <li><strong>Netlify (Free &amp; Pro):</strong> Smooth Git deploy previews and built-in plugins, starting at $19/seat/month with 1 TB bandwidth included. However, metered bandwidth overage packs (~$55 per 100 GB / $0.55/GB) make heavy image/media sites expensive unless assets are offloaded to R2/CDN.</li>
+        <li><strong>GitHub Pages:</strong> $0/month for public repositories (or $4/seat/month on private GitHub Team repos) with a 100 GB/month soft traffic limit and zero native serverless functions. Ideal for open-source docs and static calculators, and easy to scale further behind Cloudflare DNS/caching.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why do Vercel and Netlify bills spike unexpectedly on high-traffic static sites?</h3>
+        <p>Both Vercel Pro and Netlify Pro bundle 1 TB (1,000 GB) of monthly transfer. Viral posts, unoptimized PNG/WebP images, or large JavaScript bundles can push egress well past 1 TB, triggering per-GB overage fees ($0.15/GB to $0.55/GB) that outstrip seat costs.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Cloudflare Pages really offer unlimited static bandwidth in 2026?</h3>
+        <p>Yes. Cloudflare Pages does not meter static asset egress bandwidth for standard websites. Costs scale primarily with dynamic Workers requests beyond free tiers or extra concurrent CI build capacity.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does GitHub Pages hit its practical limits for Jamstack teams?</h3>
+        <p>GitHub Pages applies a 100 GB/month soft bandwidth guideline, 10 deploys/hour, and provides no native serverless runtime. Teams exceeding 100 GB or needing dynamic edge APIs generally pair static files with Cloudflare Pages or Vercel.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this static site bandwidth overage calculator upload my traffic numbers?</h3>
+        <p>No. Every formula, SVG bandwidth curve, CSV export, and Markdown/JSON report runs 100% locally in your browser.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Cloud FinOps &amp; Technical QA Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-coding-assistant-roi-calculator.html">AI Coding Assistant ROI<small>Cursor vs Claude Code vs Copilot</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner VPS</small></a>
+        <a class="cross-link" href="seo-meta-jsonld-auditor.html">SEO Meta &amp; JSON-LD Auditor<small>Client-side HTML &amp; schema QA</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Catch leaked CI/env tokens</small></a>
+        <a class="cross-link" href="ai-web-scraping-crawling-cost-calculator.html">AI Web Scraping Cost<small>Firecrawl vs Apify vs Playwright</small></a>
+        <a class="cross-link" href="index.html">All 28 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational hosting estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      indie: {
+        label: 'Indie Docs & Blog',
+        pageviews: 60000,
+        pageMb: 1.4,
+        buildMins: 250,
+        seats: 1,
+        fnCalls: 50000,
+        vercelSeat: 20,
+        vercelBwRate: 0.15,
+        netlifySeat: 19,
+        netlifyBwRate: 0.55,
+        cfWorkersBase: 5,
+        ghTeamSeat: 4
+      },
+      saas: {
+        label: 'Growing SaaS Marketing Site',
+        pageviews: 450000,
+        pageMb: 2.6,
+        buildMins: 1400,
+        seats: 4,
+        fnCalls: 1200000,
+        vercelSeat: 20,
+        vercelBwRate: 0.15,
+        netlifySeat: 19,
+        netlifyBwRate: 0.55,
+        cfWorkersBase: 5,
+        ghTeamSeat: 4
+      },
+      hub: {
+        label: 'High-Traffic Content Hub',
+        pageviews: 2200000,
+        pageMb: 2.8,
+        buildMins: 3200,
+        seats: 8,
+        fnCalls: 6500000,
+        vercelSeat: 20,
+        vercelBwRate: 0.15,
+        netlifySeat: 19,
+        netlifyBwRate: 0.55,
+        cfWorkersBase: 5,
+        ghTeamSeat: 4
+      }
+    };
+
+    const els = {
+      pageviews: document.getElementById('pageviews'),
+      pageMb: document.getElementById('pageMb'),
+      buildMins: document.getElementById('buildMins'),
+      seats: document.getElementById('seats'),
+      fnCalls: document.getElementById('fnCalls'),
+      vercelSeat: document.getElementById('vercelSeat'),
+      vercelBwRate: document.getElementById('vercelBwRate'),
+      netlifySeat: document.getElementById('netlifySeat'),
+      netlifyBwRate: document.getElementById('netlifyBwRate'),
+      cfWorkersBase: document.getElementById('cfWorkersBase'),
+      ghTeamSeat: document.getElementById('ghTeamSeat')
+    };
+
+    let activePreset = 'indie';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      if (v >= 100) return '$' + Math.round(v).toLocaleString('en-US');
+      return '$' + v.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtBw(gb) {
+      if (gb >= 1024) return (gb / 1024).toFixed(2) + ' TB';
+      return gb.toFixed(1) + ' GB';
+    }
+
+    function fmtCalls(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+      if (n >= 1000) return Math.round(n / 1000) + 'K';
+      return String(Math.round(n));
+    }
+
+    function computeAtBandwidth(bwGb, cfg) {
+      const seats = cfg.seats;
+      const buildMins = cfg.buildMins;
+      const fnCalls = cfg.fnCalls;
+
+      // 1. Cloudflare Pages + Workers
+      // Unlimited static bandwidth ($0). Free covers <=3M Workers reqs/mo & <=1,000 build mins (~500 builds).
+      // Above 3M fn calls -> Workers Paid ($5 base includes 10M calls, $0.30/1M extra).
+      // Above 1,000 build mins -> Pages Pro ($20/mo for 5,000 builds / faster concurrency).
+      const cfWorkersNeed = fnCalls > 3000000;
+      const cfBuildTier = buildMins > 1000 ? 20 : 0;
+      const cfBase = cfBuildTier + (cfWorkersNeed ? cfg.cfWorkersBase : 0);
+      const cfBwOver = 0;
+      const cfFnOver = fnCalls > 10000000 ? ((fnCalls - 10000000) / 1000000) * 0.30 : 0;
+      const cfTotal = cfBase + cfBwOver + cfFnOver;
+
+      // 2. Vercel (Hobby $0 if 1 seat & <=100GB & <=100K fn calls & <=600 build mins; else Pro $20/seat)
+      const vercelNeedsPro = seats > 1 || bwGb > 100 || fnCalls > 100000 || buildMins > 600;
+      const vercelBase = vercelNeedsPro ? seats * cfg.vercelSeat : 0;
+      const vercelBwOver = vercelNeedsPro ? Math.max(0, bwGb - 1000) * cfg.vercelBwRate : 0;
+      const vercelBuildOver = vercelNeedsPro ? Math.max(0, buildMins - 6000) * 0.015 : 0;
+      const vercelFnOver = vercelNeedsPro ? Math.max(0, fnCalls - 1000000) / 1000000 * 0.60 : 0;
+      const vercelTotal = vercelBase + vercelBwOver + vercelBuildOver + vercelFnOver;
+
+      // 3. Netlify (Free $0 if 1 seat & <=100GB & <=300 build mins & <=125K fn calls; else Pro $19/seat)
+      const netlifyNeedsPro = seats > 1 || bwGb > 100 || buildMins > 300 || fnCalls > 125000;
+      const netlifyBase = netlifyNeedsPro ? seats * cfg.netlifySeat : 0;
+      // Netlify Pro includes 1,000 GB bandwidth; overage billed in $55/100GB (~$0.55/GB)
+      const netlifyBwOver = netlifyNeedsPro ? Math.max(0, bwGb - 1000) * cfg.netlifyBwRate : 0;
+      // Pro includes 1,000 build mins; extra $7 per 500 mins ($0.014/min)
+      const netlifyBuildOver = netlifyNeedsPro ? Math.max(0, buildMins - 1000) * 0.014 : 0;
+      // Pro includes 2M fn invocations; extra $25 per 1M
+      const netlifyFnOver = netlifyNeedsPro ? Math.max(0, fnCalls - 2000000) / 1000000 * 25.0 : 0;
+      const netlifyTotal = netlifyBase + netlifyBwOver + netlifyBuildOver + netlifyFnOver;
+
+      // 4. GitHub Pages (+ external edge/API add-on if >100GB or serverless functions used)
+      // Public repo $0, private team >1 seat = $4/seat. Soft cap 100 GB/mo; no native functions.
+      const ghBase = seats > 1 ? seats * cfg.ghTeamSeat : 0;
+      const ghOverCap = bwGb > 100;
+      const ghNeedsExternalFn = fnCalls > 0;
+      // If >100 GB or >3M fn calls, model realistic Cloudflare Pro/Workers external add-on ($20 CDN/proxy or $5 Workers)
+      const ghProxyAddon = ghOverCap ? 20 : 0;
+      const ghFnAddon = fnCalls > 3000000 ? (cfg.cfWorkersBase + Math.max(0, fnCalls - 10000000) / 1000000 * 0.30) : (ghNeedsExternalFn ? 0 : 0);
+      const ghTotal = ghBase + ghProxyAddon + ghFnAddon;
+
+      return {
+        cf: { id: 'cf', name: 'Cloudflare Pages', base: cfBase, bwOver: cfBwOver, buildFn: cfFnOver, total: cfTotal, note: cfTotal === 0 ? 'Free tier (unlimited BW)' : 'Unlimited static BW + Workers/Pro' },
+        vercel: { id: 'vercel', name: 'Vercel', base: vercelBase, bwOver: vercelBwOver, buildFn: vercelBuildOver + vercelFnOver, total: vercelTotal, note: vercelNeedsPro ? 'Pro (1 TB included)' : 'Hobby (non-commercial)' },
+        netlify: { id: 'netlify', name: 'Netlify', base: netlifyBase, bwOver: netlifyBwOver, buildFn: netlifyBuildOver + netlifyFnOver, total: netlifyTotal, note: netlifyNeedsPro ? 'Pro (1 TB included)' : 'Starter Free' },
+        gh: { id: 'gh', name: 'GitHub Pages', base: ghBase, bwOver: ghProxyAddon, buildFn: ghFnAddon, total: ghTotal, note: ghOverCap ? 'Exceeds 100GB soft cap (+CDN proxy)' : (ghNeedsExternalFn ? 'Static only (needs external API)' : 'Public/Team static') }
+      };
+    }
+
+    function renderBwChart(cfg, curBw) {
+      const maxBw = Math.max(curBw * 1.5, 2500);
+      const steps = 12;
+      const ptsCf = [], ptsV = [], ptsN = [], ptsGh = [];
+      let maxY = 80;
+
+      for (let i = 0; i <= steps; i++) {
+        const bw = Math.max(10, (maxBw / steps) * i);
+        const r = computeAtBandwidth(bw, cfg);
+        ptsCf.push({ x: bw, y: r.cf.total });
+        ptsV.push({ x: bw, y: r.vercel.total });
+        ptsN.push({ x: bw, y: r.netlify.total });
+        ptsGh.push({ x: bw, y: r.gh.total });
+        maxY = Math.max(maxY, r.cf.total, r.vercel.total, r.netlify.total, r.gh.total);
+      }
+      maxY = maxY * 1.12;
+
+      const W = 560, H = 220;
+      const padL = 56, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+
+      const sx = (v) => padL + (v / maxBw) * cw;
+      const sy = (v) => padT + ch - (v / maxY) * ch;
+      const toPath = (arr) => arr.map((pt, i) => (i === 0 ? 'M' : 'L') + sx(pt.x).toFixed(1) + ',' + sy(pt.y).toFixed(1)).join(' ');
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      for (let t = 0; t <= 4; t++) {
+        const bv = (maxBw / 4) * t;
+        const x = sx(bv).toFixed(1);
+        grid += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">${t === 0 ? '0' : (bv >= 1000 ? (bv / 1000).toFixed(1) + 'TB' : Math.round(bv) + 'GB')}</text>`;
+      }
+
+      const curX = sx(curBw).toFixed(1);
+      const curMarker = `
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${H - padB}" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="1.3" />
+        <rect x="${Math.min(Math.max(parseFloat(curX) - 38, padL), W - padR - 76).toFixed(1)}" y="${padT + 2}" width="76" height="17" rx="4" fill="#0f172a" />
+        <text x="${Math.min(Math.max(parseFloat(curX), padL + 38), W - padR - 38).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Your Traffic</text>
+      `;
+
+      document.getElementById('bwChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly Jamstack hosting cost scaling curve by egress bandwidth across Cloudflare Pages, Vercel, Netlify, and GitHub Pages">
+          ${grid}
+          <path d="${toPath(ptsN)}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="${toPath(ptsV)}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="${toPath(ptsGh)}" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 3" stroke-linejoin="round" />
+          <path d="${toPath(ptsCf)}" fill="none" stroke="#059669" stroke-width="2.8" stroke-linejoin="round" />
+          ${curMarker}
+        </svg>
+      `;
+    }
+
+    function update() {
+      const cfg = {
+        pageviews: Math.max(1000, num(els.pageviews, 60000)),
+        pageMb: Math.max(0.1, num(els.pageMb, 1.4)),
+        buildMins: Math.max(0, num(els.buildMins, 250)),
+        seats: Math.max(1, Math.round(num(els.seats, 1))),
+        fnCalls: Math.max(0, num(els.fnCalls, 50000)),
+        vercelSeat: num(els.vercelSeat, 20),
+        vercelBwRate: num(els.vercelBwRate, 0.15),
+        netlifySeat: num(els.netlifySeat, 19),
+        netlifyBwRate: num(els.netlifyBwRate, 0.55),
+        cfWorkersBase: num(els.cfWorkersBase, 5),
+        ghTeamSeat: num(els.ghTeamSeat, 4)
+      };
+
+      const bwGb = (cfg.pageviews * cfg.pageMb) / 1024;
+      const res = computeAtBandwidth(bwGb, cfg);
+      const list = [res.cf, res.gh, res.vercel, res.netlify];
+
+      document.getElementById('chip-bw').textContent = fmtBw(bwGb) + '/mo';
+      document.getElementById('chip-builds').textContent = Math.round(cfg.buildMins).toLocaleString('en-US') + ' min/mo';
+      document.getElementById('chip-fns').textContent = fmtCalls(cfg.fnCalls) + '/mo';
+
+      const sorted = [...list].sort((a, b) => a.total - b.total);
+      const winner = sorted[0];
+      const highest = sorted[sorted.length - 1];
+      const yrSave = (highest.total - winner.total) * 12;
+
+      document.getElementById('k-win-mo').textContent = fmtMoney(winner.total) + '/mo';
+      document.getElementById('k-win-name').textContent = winner.name + ' wins';
+      document.getElementById('k-high-mo').textContent = fmtMoney(highest.total) + '/mo';
+      document.getElementById('k-high-name').textContent = highest.name + (highest.bwOver > 0 ? ' (incl. ' + fmtMoney(highest.bwOver) + ' BW overage)' : '');
+      document.getElementById('k-yr-save').textContent = fmtMoney(yrSave) + '/yr';
+      document.getElementById('k-yr-tco').textContent = winner.name + ' 12-mo: ' + fmtMoney(winner.total * 12);
+
+      if (bwGb > 1000) {
+        document.getElementById('k-bw-risk').textContent = 'Over 1 TB!';
+        document.getElementById('k-bw-sub').textContent = '+' + Math.round(bwGb - 1000).toLocaleString('en-US') + ' GB metered overage';
+      } else if (bwGb > 100) {
+        document.getElementById('k-bw-risk').textContent = 'Past 100 GB';
+        document.getElementById('k-bw-sub').textContent = 'Above free tiers, within 1 TB Pro';
+      } else {
+        document.getElementById('k-bw-risk').textContent = 'Within Free';
+        document.getElementById('k-bw-sub').textContent = Math.round(100 - bwGb) + ' GB below 100 GB caps';
+      }
+
+      const maxBar = Math.max(...list.map((p) => p.total), 1);
+      list.forEach((p) => {
+        document.getElementById('bar-' + p.id).style.width = Math.max(4, (p.total / maxBar) * 100).toFixed(1) + '%';
+        document.getElementById('val-' + p.id).textContent = fmtMoney(p.total) + '/mo';
+      });
+
+      document.getElementById('chartNote').textContent = 'Current egress: ' + fmtBw(bwGb) + '/mo';
+      renderBwChart(cfg, bwGb);
+
+      document.getElementById('compRows').innerHTML = list.map((p) => {
+        const isBest = p.id === winner.id;
+        return `<tr class="${isBest ? 'row-best' : ''}">
+          <td><strong>${p.name}</strong><div style="font-size:11.5px;color:var(--muted);">${p.note}</div></td>
+          <td class="num">${fmtMoney(p.base)}</td>
+          <td class="num">${fmtMoney(p.bwOver)}</td>
+          <td class="num">${fmtMoney(p.buildFn)}</td>
+          <td class="num"><strong>${fmtExact(p.total)}</strong></td>
+          <td class="num">${fmtMoney(p.total * 12)}</td>
+        </tr>`;
+      }).join('');
+
+      const imgCutSave = bwGb > 1000 ? (bwGb * 0.35) * cfg.netlifyBwRate : 0;
+      document.getElementById('platformNote').textContent = bwGb > 1000
+        ? `Optimization Tip: Compressing images/JS by 35% cuts ~${Math.round(bwGb * 0.35).toLocaleString('en-US')} GB/mo (~${fmtMoney(imgCutSave)}/mo on Netlify overages), or move static assets to Cloudflare Pages ($0 egress).`
+        : 'Optimization Tip: At this traffic tier, seat counts and build/function limits drive cost more than bandwidth overages.';
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          monthly_pageviews: cfg.pageviews,
+          avg_page_mb: cfg.pageMb,
+          monthly_bandwidth_gb: Number(bwGb.toFixed(2)),
+          monthly_build_minutes: cfg.buildMins,
+          team_seats: cfg.seats,
+          monthly_function_invocations: cfg.fnCalls
+        },
+        comparison: list.map((p) => ({
+          platform: p.name,
+          base_seats_usd: Number(p.base.toFixed(2)),
+          bandwidth_overage_usd: Number(p.bwOver.toFixed(2)),
+          build_and_fn_overage_usd: Number(p.buildFn.toFixed(2)),
+          monthly_total_usd: Number(p.total.toFixed(2)),
+          annual_total_usd: Number((p.total * 12).toFixed(2)),
+          is_lowest: p.id === winner.id
+        })),
+        summary: {
+          lowest_cost_platform: winner.name,
+          lowest_monthly_usd: Number(winner.total.toFixed(2)),
+          highest_cost_platform: highest.name,
+          highest_monthly_usd: Number(highest.total.toFixed(2)),
+          annual_max_savings_usd: Number(yrSave.toFixed(2))
+        }
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(els).forEach((k) => {
+        if (p[k] !== undefined) els[k].value = p[k];
+      });
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      return [
+        '## Static Site & Jamstack Hosting Bandwidth Cost Estimate (2026)',
+        `- **Workload:** ${r.inputs.monthly_pageviews.toLocaleString('en-US')} pageviews/mo (${r.inputs.avg_page_mb} MB/view = **${fmtBw(r.inputs.monthly_bandwidth_gb)}/mo**), ${r.inputs.monthly_build_minutes} build min, ${r.inputs.team_seats} seat(s), ${fmtCalls(r.inputs.monthly_function_invocations)} fn calls`,
+        `- **Lowest Monthly Platform:** ${r.summary.lowest_cost_platform} (${fmtExact(r.summary.lowest_monthly_usd)}/mo)`,
+        `- **12-Month Max Savings vs ${r.summary.highest_cost_platform}:** ${fmtMoney(r.summary.annual_max_savings_usd)}/yr`,
+        '',
+        '| Platform | Base/Seats | BW Overage | Build/Fn | Monthly | 12-Month |',
+        '|---|---:|---:|---:|---:|---:|',
+        ...r.comparison.map((c) => `| ${c.platform}${c.is_lowest ? ' (Lowest)' : ''} | ${fmtMoney(c.base_seats_usd)} | ${fmtMoney(c.bandwidth_overage_usd)} | ${fmtMoney(c.build_and_fn_overage_usd)} | ${fmtExact(c.monthly_total_usd)} | ${fmtMoney(c.annual_total_usd)} |`)
+      ].join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && el.tagName === 'INPUT') {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => copyText(buildMarkdown(), 'Markdown summary'));
+    document.getElementById('btn-copy-json').addEventListener('click', () => copyText(JSON.stringify(lastResult, null, 2), 'JSON summary'));
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Platform', 'Base_Seats_USD', 'BW_Overage_USD', 'Build_Fn_Overage_USD', 'Monthly_USD', 'Annual_USD'],
+        ...r.comparison.map((c) => [c.platform, c.base_seats_usd, c.bandwidth_overage_usd, c.build_and_fn_overage_usd, c.monthly_total_usd, c.annual_total_usd])
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jamstack-hosting-bandwidth-cost-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        pv: els.pageviews.value,
+        mb: els.pageMb.value,
+        bm: els.buildMins.value,
+        s: els.seats.value,
+        fn: els.fnCalls.value
+      });
+      copyText(window.location.origin + window.location.pathname + '?' + params.toString(), 'Scenario URL');
+    });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('pv')) {
+      if (q.get('pv')) els.pageviews.value = q.get('pv');
+      if (q.get('mb')) els.pageMb.value = q.get('mb');
+      if (q.get('bm')) els.buildMins.value = q.get('bm');
+      if (q.get('s')) els.seats.value = q.get('s');
+      if (q.get('fn')) els.fnCalls.value = q.get('fn');
+      update();
+    } else {
+      applyPreset('indie');
+    }
+  })();
+  </script>
+</body>
+</html>
