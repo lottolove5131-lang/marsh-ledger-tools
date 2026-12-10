@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Transcription, Dubbing &amp; Video Repurposing Cost Calculator (2026)</title>
+  <meta name="description" content="Calculate 2026 AI transcription, ElevenLabs multilingual dubbing, and OpusClip short-form repurposing costs vs outsourced editors—with time saved and ROI." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/podcast-video-transcription-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="AI Transcription, Dubbing &amp; Video Repurposing Cost Calculator (2026)" />
+  <meta property="og:description" content="Compare outsourced podcast and video editing against an AI transcription, ElevenLabs dubbing, and OpusClip repurposing workflow—with hours saved, ROI, and break-even math." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/podcast-video-transcription-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Transcription, Dubbing &amp; Video Repurposing Cost Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side calculator for AI video dubbing, transcription, and podcast repurposing ROI with ElevenLabs &amp; OpusClip cost breakdowns." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .be-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+    @media (max-width: 520px) { .be-strip { grid-template-columns: 1fr; } }
+    .be-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+    .be-box strong { display: block; font-size: 16px; color: var(--ink); margin-top: 2px; }
+    .bar-row { grid-template-columns: 165px 1fr 94px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 120px 1fr 78px; } }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .featured-cta {
+      margin: 0 0 24px;
+      background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .featured-cta h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .featured-cta p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .partner-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .partner-card.highlight { border-color: rgba(45, 212, 191, 0.55); background: rgba(16, 185, 129, 0.10); }
+    .partner-card h3 { color: #ffffff; margin: 0 0 5px; font-size: 16px; }
+    .partner-card p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .partner-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Transcription, Dubbing & Video Repurposing Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/podcast-video-transcription-cost-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side AI video dubbing, transcription, and podcast repurposing ROI calculator comparing outsourced editing and studio dubbing against ASR + ElevenLabs + OpusClip workflows."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does AI multilingual video dubbing cost compared to studio voice actors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional localization studios typically charge $12 to $25 per finished minute per language for translation, voice talent, and audio mixing. Neural AI dubbing stacks like ElevenLabs reduce marginal cost to roughly $0.20 to $0.45 per dubbed minute plus lightweight human QA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many short-form clips does it take to break even on an OpusClip and ElevenLabs subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When replacing a $45 to $65 per hour freelance video editor who spends 45 minutes per vertical clip, a combined AI repurposing stack typically breaks even after just 2 to 5 clips per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does this calculator include human QA polish time inside the AI workflow cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pure software subscriptions ignore the 4 to 8 minutes per clip spent checking hooks, verifying caption accuracy, and reviewing dubbed terminology. Including realistic human QA labor produces an honest loaded ROI figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this podcast repurposing ROI calculator upload my rates or channel numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All cost formulas, break-even calculations, SVG ROI curves, and JSON or Markdown exports execute 100% locally in your browser with zero login or backend storage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="podcast-video-transcription-cost-calculator.html" class="active">Dubbing &amp; Clips</a>
+        <a href="ai-web-scraping-crawling-cost-calculator.html">AI Scraping Cost</a>
+        <a href="ai-voiceover-dubbing-cost-calculator.html">AI Voice Cost</a>
+        <a href="ai-content-stack-roi-calculator.html">AI Stack ROI</a>
+        <a href="shorts-repurposing-roi-calculator.html">Shorts ROI</a>
+        <a href="srt-subtitle-qa-checker.html">SRT QA</a>
+        <a href="youtube-sponsorship-rate-calculator.html">Sponsor Rate</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Creator &amp; Podcast FinOps &middot; Audio / Video ROI &middot; 100% Client-Side</span>
+      <h1>AI Transcription, Dubbing &amp; Video Repurposing Cost Calculator (2026)</h1>
+      <p class="lead">Compare outsourced video editors and localization studios against an automated <strong>ASR transcription + ElevenLabs multilingual dubbing + OpusClip short-form clipping</strong> workflow. See exact monthly spend, hours recovered, net ROI, and subscription break-even.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Monthly Content Volume &amp; Outsourcing Rates</h2>
+        <div class="preset-bar" role="group" aria-label="Creator production presets">
+          <button type="button" class="pill-btn active" data-preset="solo">Solo YouTuber</button>
+          <button type="button" class="pill-btn" data-preset="podcast">Weekly Podcast Show</button>
+          <button type="button" class="pill-btn" data-preset="agency">Multilingual Creator Agency</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="sourceMins">Monthly Source Video / Audio <small>(minutes)</small></label>
+            <input id="sourceMins" type="number" min="10" max="50000" step="10" value="180" />
+          </div>
+          <div class="field">
+            <label for="dubLangs">Target Dubbing Languages <small>(0 = none)</small></label>
+            <input id="dubLangs" type="number" min="0" max="20" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="clipsMo">Short-Form Clips Extracted / Mo</label>
+            <input id="clipsMo" type="number" min="0" max="2000" step="2" value="24" />
+          </div>
+          <div class="field">
+            <label for="editorRate">Outsourced Editor Rate ($/hr)</label>
+            <input id="editorRate" type="number" min="10" max="300" step="5" value="45" />
+          </div>
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Dubbed Audio: <strong id="chip-dub">180 min/mo</strong></span>
+          <span class="vol-chip">Manual Hours: <strong id="chip-man-hrs">24.0 hrs/mo</strong></span>
+          <span class="vol-chip">AI QA Hours: <strong id="chip-ai-hrs">3.9 hrs/mo</strong></span>
+        </div>
+
+        <div class="sec-label">Outsourcing vs. AI QA Time Assumptions</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="studioDubRate">Outsourced Dubbing ($ / min / lang)</label>
+            <input id="studioDubRate" type="number" min="1" max="100" step="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="manualClipMin">Manual Cut &amp; Caption Time (min/clip)</label>
+            <input id="manualClipMin" type="number" min="5" max="240" step="5" value="45" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="aiQaClipMin">AI Clip QA &amp; Polish (min/clip)</label>
+            <input id="aiQaClipMin" type="number" min="0" max="60" step="1" value="6" />
+          </div>
+          <div class="field">
+            <label for="internalQaRate">Internal QA Labor Rate ($/hr)</label>
+            <input id="internalQaRate" type="number" min="0" max="250" step="5" value="35" />
+          </div>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 AI Stack Rates (ASR, ElevenLabs &amp; OpusClip)</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="asrRate">ASR Transcription ($ / min)</label>
+              <input id="asrRate" type="number" min="0" max="1" step="0.002" value="0.006" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="dubAiRate">ElevenLabs Dubbing Effective ($ / min)</label>
+              <input id="dubAiRate" type="number" min="0.05" max="5" step="0.02" value="0.24" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="elevenFloor">ElevenLabs Plan Floor ($ / mo)</label>
+              <input id="elevenFloor" type="number" min="0" max="1500" step="1" value="22" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="opusPlan">OpusClip Plan Cost ($ / mo)</label>
+              <input id="opusPlan" type="number" min="0" max="1000" step="1" value="29" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>Monthly ROI, Time Saved &amp; Break-Even</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Monthly Net Savings</div>
+            <div class="kpi-val" id="k-mo-save">$0</div>
+            <div class="kpi-sub" id="k-cut-pct">0% cheaper than outsourcing</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Hours Saved / Month</div>
+            <div class="kpi-val" id="k-hrs-save">0 hrs</div>
+            <div class="kpi-sub" id="k-yr-hrs">0 hrs recovered / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Loaded AI Stack / Mo</div>
+            <div class="kpi-val" id="k-ai-loaded">$0</div>
+            <div class="kpi-sub" id="k-ai-split">$0 tools + $0 QA labor</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net ROI on AI Stack</div>
+            <div class="kpi-val" id="k-roi">0%</div>
+            <div class="kpi-sub" id="k-yr-save">$0 saved / 12 months</div>
+          </div>
+        </div>
+
+        <div class="be-strip">
+          <div class="be-box">
+            Subscription Break-Even (Clips)
+            <strong id="k-be-clips">0 clips / mo</strong>
+            <span id="k-be-clips-sub">to cover AI tool plans</span>
+          </div>
+          <div class="be-box">
+            Subscription Break-Even (Dubbing)
+            <strong id="k-be-dub">0 dubbed min / mo</strong>
+            <span id="k-be-dub-sub">vs studio dubbing rate</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px;">Monthly Cost Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Outsourced Studio + Editor</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-out" style="width:100%"></div></div>
+            <strong id="val-out">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Loaded AI Workflow</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-loaded" style="width:18%"></div></div>
+            <strong id="val-loaded">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>AI Subscriptions Only</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-tools" style="width:8%"></div></div>
+            <strong id="val-tools">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">12-Month Cumulative Cost Curve</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="roiChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#d97706;"></span>Outsourced Cumulative Spend</span>
+            <span><span class="leg-dot" style="background:#059669;"></span>Loaded AI Stack Cumulative Spend</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Line-Item Cost Breakdown</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Pipeline Stage</th>
+                <th class="num">Outsourced</th>
+                <th class="num">AI Workflow</th>
+                <th class="num">Monthly Delta</th>
+              </tr>
+            </thead>
+            <tbody id="stageRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-cta">
+      <div class="partner-tag">Core 2026 Multilingual Video &amp; Podcast Stack</div>
+      <h2>Launch This Automated Transcription, Dubbing &amp; Clipping Pipeline</h2>
+      <p class="sub">Replace slow manual cutting and studio dubbing retainers with the two core AI engines modeled above plus zero-friction guest and sponsor intake.</p>
+      <div class="partner-grid">
+        <div class="partner-card highlight">
+          <div>
+            <div class="partner-tag">Neural Voice &amp; 29-Language Dubbing</div>
+            <h3>ElevenLabs &mdash; Studio-Grade AI Dubbing</h3>
+            <p>Preserve your speaker's natural voice across 29+ languages, translate full podcast episodes or YouTube videos, and generate studio voiceovers at a fraction of agency dubbing rates.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Start Dubbing with ElevenLabs &rarr;</a>
+        </div>
+        <div class="partner-card highlight">
+          <div>
+            <div class="partner-tag">AI Long-to-Short Repurposing</div>
+            <h3>OpusClip &mdash; Instant Shorts, Reels &amp; TikToks</h3>
+            <p>Automatically detect high-retention hooks from long podcasts and YouTube videos, reframe speakers to 9:16 vertical, and burn dynamic captions in minutes instead of 45 minutes per clip.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Clip Videos Free with OpusClip &rarr;</a>
+        </div>
+        <div class="partner-card">
+          <div>
+            <div class="partner-tag">Guest &amp; Client Intake Forms</div>
+            <h3>Tally &mdash; Unlimited Free Creator Forms</h3>
+            <p>Collect podcast guest bios, raw footage links, sponsorship briefs, and localization requests cleanly&mdash;free forever for unlimited forms, plus 50% off Pro for 3 months via partner link.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Build Intake Forms on Tally &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Offline Desk Packs #1&ndash;#6 &middot; One-Time License &middot; Zero Subscription</div>
+      <h2 style="margin:0 0 6px;">Keep Subtitle, Localization &amp; Pipeline QA Airtight Offline</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Verify exported <code>.srt</code> captions, translated locale JSONs, sponsor CSV sheets, LLM cost logs, SEO pages, and <code>.env</code> secrets locally before publishing.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>Pack #1: Caption Check Desk ($5.00)</h4>
+            <p>Validate <code>.srt</code> subtitle timing overlaps, reading-speed (CPS) spikes, and syntax errors offline before uploading dubbed clips.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Get Pack #1 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Pack #2: Table Check Desk ($5.00)</h4>
+            <p>Inspect sponsor trackers, content calendars, and analytics CSVs for ragged rows, duplicate headers, and empty required cells locally.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Get Pack #2 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Pack #3: JSON Localization QA ($7.99)</h4>
+            <p>Catch missing locale keys and broken placeholders across multilingual channel apps and caption metadata JSON files offline.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Get Pack #3 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Pack #4: LLM Cost Auditor CLI ($7.99)</h4>
+            <p>Audit OpenAI, Anthropic, and Gemini JSONL/CSV logs offline to catch runaway scripting agents and 0% prompt-cache leaks.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Pack #5: Static Site SEO CLI ($5.99)</h4>
+            <p>Audit show-notes blogs and Markdown hubs for title/meta drift, broken relative links, and invalid JSON-LD with CI exit code 2.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Pack #6: Env Secret Auditor CLI ($6.99)</h4>
+            <p>Scan <code>.env</code>, Docker Compose, and GitHub Actions for leaked ElevenLabs/OpenAI API keys (auto-masked) before pushing code.</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How to Model Podcast &amp; Video Repurposing ROI Realistically</h2>
+      <p>Repurposing long-form podcasts and YouTube videos into multilingual tracks and vertical Shorts is one of the highest-leverage workflows in 2026—provided you model both direct tool costs and realistic human QA polish.</p>
+      <ul>
+        <li><strong>Transcription + Show Notes (ASR):</strong> Modern speech-to-text APIs cost roughly $0.004 to $0.01 per audio minute versus $1.00 to $1.50/minute for manual human transcription—cutting baseline transcription expense by over 95%.</li>
+        <li><strong>Multilingual Dubbing (ElevenLabs vs. Studio):</strong> Hiring bilingual translators, voice actors, and audio engineers easily runs $12 to $25 per finished minute per language. Neural voice cloning and dubbing compress that to pennies per minute while keeping the host's vocal identity intact across markets.</li>
+        <li><strong>Short-Form Clipping (OpusClip vs. Manual Editor):</strong> Scrubbing a 90-minute podcast for viral segments, reframing speakers to 9:16, and styling animated captions takes 35 to 60 minutes per clip manually. AI clipping cuts editing time to a 4-to-7 minute final QA pass—paying back monthly plans in just a handful of clips.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How much does AI multilingual video dubbing cost compared to studio voice actors?</h3>
+        <p>Traditional localization studios typically charge $12 to $25 per finished minute per language for translation, voice talent, and mixing. Neural AI dubbing via ElevenLabs lowers marginal dubbing cost to roughly $0.20 to $0.45 per minute plus fast human review.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many short-form clips does it take to break even on an OpusClip and ElevenLabs subscription?</h3>
+        <p>Replacing a $45 to $65/hour freelance video editor spending 45 minutes per vertical clip saves $30 to $49 per clip. Most creators recover their entire monthly AI subscription spend within 2 to 5 published clips.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does this calculator include human QA polish time inside the AI workflow cost?</h3>
+        <p>Comparing raw SaaS invoices to full agency retainers exaggerates ROI. Including 4 to 8 minutes of human review per clip and light dubbing spot-checks gives you the true loaded operating cost you can actually budget around.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this podcast repurposing ROI calculator upload my rates or channel numbers?</h3>
+        <p>No. Every calculation, SVG curve, shareable URL, CSV export, and Markdown/JSON summary runs 100% locally in your browser tab.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator &amp; AI FinOps Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-voiceover-dubbing-cost-calculator.html">AI Voiceover &amp; Dubbing Cost<small>Character billing &amp; retake math</small></a>
+        <a class="cross-link" href="shorts-repurposing-roi-calculator.html">Shorts Repurposing ROI<small>Manual editing vs AI clipping</small></a>
+        <a class="cross-link" href="ai-content-stack-roi-calculator.html">AI Creator Tech Stack ROI<small>Full stack + lead/view break-even</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Check CPS &amp; timing overlaps locally</small></a>
+        <a class="cross-link" href="ai-web-scraping-crawling-cost-calculator.html">AI Web Scraping Cost<small>Firecrawl vs Apify vs Playwright</small></a>
+        <a class="cross-link" href="index.html">All 26 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational ROI estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      solo: {
+        label: 'Solo YouTuber',
+        sourceMins: 180,
+        dubLangs: 1,
+        clipsMo: 24,
+        editorRate: 45,
+        studioDubRate: 12,
+        manualClipMin: 45,
+        aiQaClipMin: 6,
+        internalQaRate: 35,
+        asrRate: 0.006,
+        dubAiRate: 0.24,
+        elevenFloor: 22,
+        opusPlan: 29
+      },
+      podcast: {
+        label: 'Weekly Podcast Show',
+        sourceMins: 360,
+        dubLangs: 2,
+        clipsMo: 60,
+        editorRate: 55,
+        studioDubRate: 15,
+        manualClipMin: 45,
+        aiQaClipMin: 5,
+        internalQaRate: 40,
+        asrRate: 0.006,
+        dubAiRate: 0.22,
+        elevenFloor: 99,
+        opusPlan: 29
+      },
+      agency: {
+        label: 'Multilingual Creator Agency',
+        sourceMins: 1200,
+        dubLangs: 4,
+        clipsMo: 180,
+        editorRate: 65,
+        studioDubRate: 18,
+        manualClipMin: 40,
+        aiQaClipMin: 4,
+        internalQaRate: 45,
+        asrRate: 0.005,
+        dubAiRate: 0.20,
+        elevenFloor: 330,
+        opusPlan: 99
+      }
+    };
+
+    const els = {
+      sourceMins: document.getElementById('sourceMins'),
+      dubLangs: document.getElementById('dubLangs'),
+      clipsMo: document.getElementById('clipsMo'),
+      editorRate: document.getElementById('editorRate'),
+      studioDubRate: document.getElementById('studioDubRate'),
+      manualClipMin: document.getElementById('manualClipMin'),
+      aiQaClipMin: document.getElementById('aiQaClipMin'),
+      internalQaRate: document.getElementById('internalQaRate'),
+      asrRate: document.getElementById('asrRate'),
+      dubAiRate: document.getElementById('dubAiRate'),
+      elevenFloor: document.getElementById('elevenFloor'),
+      opusPlan: document.getElementById('opusPlan')
+    };
+
+    let activePreset = 'solo';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      const sign = v < 0 ? '-' : '';
+      const a = Math.abs(v);
+      if (a >= 100) return sign + '$' + Math.round(a).toLocaleString('en-US');
+      return sign + '$' + a.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      const sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderRoiChart(outMo, aiLoadedMo) {
+      const W = 560, H = 215;
+      const padL = 58, padR = 18, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+      const maxY = Math.max(outMo * 12, aiLoadedMo * 12, 100) * 1.12;
+
+      const sx = (m) => padL + ((m - 1) / 11) * cw;
+      const sy = (v) => padT + ch - (v / maxY) * ch;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      for (let m = 1; m <= 12; m += 2) {
+        grid += `<text x="${sx(m).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M${m}</text>`;
+      }
+      grid += `<text x="${sx(12).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M12</text>`;
+
+      const outPts = [];
+      const aiPts = [];
+      for (let m = 1; m <= 12; m++) {
+        outPts.push(`${sx(m).toFixed(1)},${sy(outMo * m).toFixed(1)}`);
+        aiPts.push(`${sx(m).toFixed(1)},${sy(aiLoadedMo * m).toFixed(1)}`);
+      }
+
+      const areaPts = [...outPts, ...[...aiPts].reverse()].join(' ');
+
+      const svg = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month cumulative cost comparison between outsourced production and AI workflow">
+          ${grid}
+          <polygon points="${areaPts}" fill="rgba(5, 150, 105, 0.12)" />
+          <polyline points="${outPts.join(' ')}" fill="none" stroke="#d97706" stroke-width="2.6" />
+          <polyline points="${aiPts.join(' ')}" fill="none" stroke="#059669" stroke-width="2.6" />
+          <circle cx="${sx(12).toFixed(1)}" cy="${sy(outMo * 12).toFixed(1)}" r="4" fill="#d97706" />
+          <circle cx="${sx(12).toFixed(1)}" cy="${sy(aiLoadedMo * 12).toFixed(1)}" r="4" fill="#059669" />
+        </svg>
+      `;
+      document.getElementById('roiChart').innerHTML = svg;
+    }
+
+    function update() {
+      const sourceMins = Math.max(10, num(els.sourceMins, 180));
+      const dubLangs = Math.max(0, Math.round(num(els.dubLangs, 1)));
+      const clipsMo = Math.max(0, Math.round(num(els.clipsMo, 24)));
+      const editorRate = num(els.editorRate, 45);
+      const studioDubRate = num(els.studioDubRate, 12);
+      const manualClipMin = num(els.manualClipMin, 45);
+      const aiQaClipMin = num(els.aiQaClipMin, 6);
+      const internalQaRate = num(els.internalQaRate, 35);
+      const asrRate = num(els.asrRate, 0.006);
+      const dubAiRate = num(els.dubAiRate, 0.24);
+      const elevenFloor = num(els.elevenFloor, 22);
+      const opusPlan = num(els.opusPlan, 29);
+
+      const dubbedMins = sourceMins * dubLangs;
+
+      // Outsourced baseline
+      // 1. Transcription & show-notes prep: $1.25/source min (~manual service)
+      const outTranscribe = sourceMins * 1.25;
+      // 2. Multilingual dubbing studio: $/min/lang
+      const outDubbing = dubbedMins * studioDubRate;
+      // 3. Short-form clipping: manual minutes per clip * editor rate
+      const manualClipHours = (clipsMo * manualClipMin) / 60;
+      const outClipping = manualClipHours * editorRate;
+      // Manual coordination/review hours (~2 min per dubbed min + transcription review)
+      const manualTotalHours = manualClipHours + (sourceMins / 60) * 0.5 + (dubbedMins / 60) * 0.75;
+      const outTotal = outTranscribe + outDubbing + outClipping;
+
+      // AI Stack
+      // 1. ASR Transcription
+      const aiTranscribe = sourceMins * asrRate;
+      // 2. ElevenLabs Dubbing (0 if dubLangs == 0, else max(planFloor, dubbedMins * dubAiRate))
+      const aiDubbing = dubLangs === 0 ? 0 : Math.max(elevenFloor, dubbedMins * dubAiRate);
+      // 3. OpusClip Short-Form Clipping (0 if clipsMo == 0, else plan + overage if >2000 source mins)
+      const opusOverage = sourceMins > 1200 ? ((sourceMins - 1200) / 100) * 4 : 0;
+      const aiClipping = clipsMo === 0 ? 0 : (opusPlan + opusOverage);
+      const aiToolsOnly = aiTranscribe + aiDubbing + aiClipping;
+
+      // 4. Human QA labor (clip polish + ~10% runtime spot-check for dubbed tracks)
+      const aiQaClipHours = (clipsMo * aiQaClipMin) / 60;
+      const aiQaDubHours = (dubbedMins * 0.08) / 60;
+      const aiQaTotalHours = aiQaClipHours + aiQaDubHours;
+      const aiQaCost = aiQaTotalHours * internalQaRate;
+
+      const aiLoaded = aiToolsOnly + aiQaCost;
+      const moSavings = outTotal - aiLoaded;
+      const yrSavings = moSavings * 12;
+      const cutPct = outTotal > 0 ? (moSavings / outTotal) * 100 : 0;
+      const roiPct = aiLoaded > 0 ? (moSavings / aiLoaded) * 100 : 0;
+      const hrsSaved = Math.max(0, manualTotalHours - aiQaTotalHours);
+
+      // Break-even math
+      const netSavingPerClip = Math.max(0.01, (manualClipMin / 60) * editorRate - (aiQaClipMin / 60) * internalQaRate);
+      const beClips = aiToolsOnly > 0 ? Math.ceil(aiToolsOnly / netSavingPerClip) : 0;
+      const netSavingPerDubMin = Math.max(0.01, studioDubRate - dubAiRate - (0.08 / 60) * internalQaRate);
+      const beDubMins = aiDubbing > 0 ? Math.ceil(aiDubbing / netSavingPerDubMin) : 0;
+
+      // Update chips & KPIs
+      document.getElementById('chip-dub').textContent = Math.round(dubbedMins).toLocaleString('en-US') + ' min/mo';
+      document.getElementById('chip-man-hrs').textContent = manualTotalHours.toFixed(1) + ' hrs/mo';
+      document.getElementById('chip-ai-hrs').textContent = aiQaTotalHours.toFixed(1) + ' hrs/mo';
+
+      document.getElementById('k-mo-save').textContent = fmtMoney(moSavings) + '/mo';
+      document.getElementById('k-cut-pct').textContent = cutPct.toFixed(0) + '% lower than outsourcing';
+      document.getElementById('k-hrs-save').textContent = hrsSaved.toFixed(1) + ' hrs';
+      document.getElementById('k-yr-hrs').textContent = Math.round(hrsSaved * 12).toLocaleString('en-US') + ' hrs recovered / year';
+      document.getElementById('k-ai-loaded').textContent = fmtMoney(aiLoaded) + '/mo';
+      document.getElementById('k-ai-split').textContent = fmtMoney(aiToolsOnly) + ' AI tools + ' + fmtMoney(aiQaCost) + ' QA labor';
+      document.getElementById('k-roi').textContent = Math.round(roiPct).toLocaleString('en-US') + '%';
+      document.getElementById('k-yr-save').textContent = fmtMoney(yrSavings) + ' saved / 12 months';
+
+      document.getElementById('k-be-clips').textContent = beClips + ' clips / mo';
+      document.getElementById('k-be-clips-sub').textContent = 'Saves ' + fmtExact(netSavingPerClip) + '/clip vs manual';
+      document.getElementById('k-be-dub').textContent = dubLangs === 0 ? 'Dubbing Off' : (beDubMins + ' min / mo');
+      document.getElementById('k-be-dub-sub').textContent = dubLangs === 0 ? 'Set languages >= 1 to model' : ('Saves ' + fmtExact(netSavingPerDubMin) + '/dubbed min');
+
+      const maxBar = Math.max(outTotal, aiLoaded, aiToolsOnly, 1);
+      document.getElementById('bar-out').style.width = Math.max(4, (outTotal / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('bar-loaded').style.width = Math.max(4, (aiLoaded / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('bar-tools').style.width = Math.max(4, (aiToolsOnly / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('val-out').textContent = fmtMoney(outTotal) + '/mo';
+      document.getElementById('val-loaded').textContent = fmtMoney(aiLoaded) + '/mo';
+      document.getElementById('val-tools').textContent = fmtMoney(aiToolsOnly) + '/mo';
+
+      document.getElementById('chartNote').textContent = '12-Mo Net Cash Kept: ' + fmtMoney(yrSavings);
+      renderRoiChart(outTotal, aiLoaded);
+
+      const stages = [
+        { name: 'ASR Transcription & Notes (' + sourceMins + ' min)', out: outTranscribe, ai: aiTranscribe },
+        { name: 'Multilingual Dubbing — ElevenLabs (' + dubbedMins + ' min)', out: outDubbing, ai: aiDubbing },
+        { name: 'Short-Form Clipping — OpusClip (' + clipsMo + ' clips)', out: outClipping, ai: aiClipping },
+        { name: 'Human QA & Polish Labor (' + aiQaTotalHours.toFixed(1) + ' hrs)', out: 0, ai: aiQaCost },
+        { name: 'Total Monthly Pipeline Cost', out: outTotal, ai: aiLoaded, total: true }
+      ];
+
+      document.getElementById('stageRows').innerHTML = stages.map((s) => {
+        const delta = s.out - s.ai;
+        const deltaStr = delta >= 0 ? ('-' + fmtExact(delta) + ' saved') : ('+' + fmtExact(Math.abs(delta)));
+        return `<tr class="${s.total ? 'row-best' : ''}">
+          <td>${s.total ? '<strong>' + s.name + '</strong>' : s.name}</td>
+          <td class="num">${fmtExact(s.out)}</td>
+          <td class="num">${fmtExact(s.ai)}</td>
+          <td class="num">${deltaStr}</td>
+        </tr>`;
+      }).join('');
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          monthly_source_minutes: sourceMins,
+          target_dubbing_languages: dubLangs,
+          monthly_dubbed_minutes: dubbedMins,
+          monthly_short_clips: clipsMo,
+          outsourced_editor_hourly_usd: editorRate,
+          outsourced_studio_dub_per_min_usd: studioDubRate
+        },
+        costs_monthly_usd: {
+          outsourced_total: Number(outTotal.toFixed(2)),
+          ai_subscriptions_only: Number(aiToolsOnly.toFixed(2)),
+          ai_human_qa_labor: Number(aiQaCost.toFixed(2)),
+          ai_loaded_total: Number(aiLoaded.toFixed(2))
+        },
+        roi_summary: {
+          monthly_net_savings_usd: Number(moSavings.toFixed(2)),
+          annual_net_savings_usd: Number(yrSavings.toFixed(2)),
+          cost_reduction_pct: Number(cutPct.toFixed(1)),
+          loaded_roi_pct: Number(roiPct.toFixed(1)),
+          hours_saved_per_month: Number(hrsSaved.toFixed(1)),
+          breakeven_clips_per_month: beClips,
+          breakeven_dubbed_minutes_per_month: beDubMins
+        }
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(els).forEach((k) => {
+        if (p[k] !== undefined) els[k].value = p[k];
+      });
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      return [
+        '## AI Transcription, Dubbing & Video Repurposing ROI (2026)',
+        `- **Workload:** ${r.inputs.monthly_source_minutes} source min/mo, ${r.inputs.target_dubbing_languages} dubbing language(s) (${r.inputs.monthly_dubbed_minutes} dubbed min), ${r.inputs.monthly_short_clips} short-form clips/mo`,
+        `- **Outsourced Baseline:** ${fmtExact(r.costs_monthly_usd.outsourced_total)}/mo`,
+        `- **Loaded AI Stack (ASR + ElevenLabs + OpusClip + QA):** ${fmtExact(r.costs_monthly_usd.ai_loaded_total)}/mo (AI tools only: ${fmtExact(r.costs_monthly_usd.ai_subscriptions_only)}/mo)`,
+        `- **Monthly Net Savings:** ${fmtExact(r.roi_summary.monthly_net_savings_usd)}/mo (${r.roi_summary.cost_reduction_pct}% cut | ${fmtMoney(r.roi_summary.annual_net_savings_usd)}/yr)`,
+        `- **Time Saved:** ${r.roi_summary.hours_saved_per_month} hrs/mo | **ROI:** ${r.roi_summary.loaded_roi_pct}%`,
+        `- **Subscription Break-Even:** ${r.roi_summary.breakeven_clips_per_month} clips/mo or ${r.roi_summary.breakeven_dubbed_minutes_per_month} dubbed min/mo`
+      ].join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      copyText(JSON.stringify(lastResult, null, 2), 'JSON summary');
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => {
+      copyText(buildMarkdown(), 'Markdown summary');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Metric', 'Value'],
+        ['Source_Minutes_Per_Month', r.inputs.monthly_source_minutes],
+        ['Dubbing_Languages', r.inputs.target_dubbing_languages],
+        ['Short_Clips_Per_Month', r.inputs.monthly_short_clips],
+        ['Outsourced_Monthly_USD', r.costs_monthly_usd.outsourced_total],
+        ['AI_Tools_Only_Monthly_USD', r.costs_monthly_usd.ai_subscriptions_only],
+        ['AI_QA_Labor_Monthly_USD', r.costs_monthly_usd.ai_human_qa_labor],
+        ['AI_Loaded_Monthly_USD', r.costs_monthly_usd.ai_loaded_total],
+        ['Monthly_Savings_USD', r.roi_summary.monthly_net_savings_usd],
+        ['Annual_Savings_USD', r.roi_summary.annual_net_savings_usd],
+        ['Hours_Saved_Per_Month', r.roi_summary.hours_saved_per_month],
+        ['Loaded_ROI_Pct', r.roi_summary.loaded_roi_pct]
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-dubbing-repurposing-roi-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        m: els.sourceMins.value,
+        l: els.dubLangs.value,
+        c: els.clipsMo.value,
+        er: els.editorRate.value,
+        dr: els.studioDubRate.value,
+        mc: els.manualClipMin.value,
+        qa: els.aiQaClipMin.value
+      });
+      const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+      copyText(shareUrl, 'Scenario URL');
+    });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('m')) {
+      if (q.get('m')) els.sourceMins.value = q.get('m');
+      if (q.get('l')) els.dubLangs.value = q.get('l');
+      if (q.get('c')) els.clipsMo.value = q.get('c');
+      if (q.get('er')) els.editorRate.value = q.get('er');
+      if (q.get('dr')) els.studioDubRate.value = q.get('dr');
+      if (q.get('mc')) els.manualClipMin.value = q.get('mc');
+      if (q.get('qa')) els.aiQaClipMin.value = q.get('qa');
+      update();
+    } else {
+      applyPreset('solo');
+    }
+  })();
+  </script>
+</body>
+</html>

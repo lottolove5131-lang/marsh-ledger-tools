@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Web Scraping &amp; RAG Crawling Cost Calculator (2026)</title>
+  <meta name="description" content="Compare 2026 AI web scraping and RAG crawling costs across Firecrawl-style API credits, Apify compute units, and self-hosted Playwright VPS + proxies." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-web-scraping-crawling-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="AI Web Scraping &amp; RAG Crawling Cost Calculator (2026)" />
+  <meta property="og:description" content="Estimate monthly and annual TCO, cost per 1,000 pages, and exact break-even volume across Firecrawl-style APIs, Apify compute units, and self-hosted Playwright + proxies." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-web-scraping-crawling-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Web Scraping &amp; RAG Crawling Cost Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side calculator comparing Firecrawl vs Apify vs self-hosted Playwright crawling costs with break-even chart and JSON/Markdown export." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .range-pill { min-width: 52px; text-align: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 8px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .stack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .stack-item h4 { margin: 0 0 5px; font-size: 15px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .upsell-hero { margin-top: 22px; background: linear-gradient(135deg, #07101b 0%, #0e2030 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .upsell-hero h3 { color: #ffffff; margin: 0 0 6px; font-size: 18px; }
+    .upsell-hero p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bar-row { grid-template-columns: 165px 1fr 94px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 120px 1fr 78px; } }
+    .bar-fill.slate { background: #475569; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Web Scraping & RAG Crawling Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-web-scraping-crawling-cost-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side AI web scraping and RAG crawling cost estimator comparing Firecrawl-style API credits, Apify compute units, and self-hosted Playwright VPS + residential proxies with break-even modeling."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is self-hosted Playwright cheaper than Firecrawl or Apify for RAG crawling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Self-hosted Playwright on a VPS carries fixed infrastructure and DevOps maintenance overhead, so managed APIs usually win below 40,000 to 120,000 monthly pages. Above that break-even threshold, self-hosting with direct proxy bandwidth often cuts unit cost per 1,000 pages by 50% to 80%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does JavaScript rendering percentage affect web scraping costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Static HTML fetches require minimal RAM and CPU, whereas headless browser rendering for SPAs consumes 6x to 12x more memory, slows throughput, increases Apify compute units, and triggers higher API credit multipliers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do proxy and anti-bot tiers dominate e-commerce scraping budgets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Residential and stealth anti-bot proxies bill per gigabyte of transferred HTML, JSON, and assets, or charge 2x to 5x API credit multipliers. Blocking images, fonts, and third-party scripts in Playwright can cut proxy egress by 60% or more."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this AI web scraping cost calculator upload my workload inputs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All TCO formulas, break-even SVG charts, shareable URL parameters, and JSON or Markdown summaries run 100% locally in your browser with zero server requests."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="ai-web-scraping-crawling-cost-calculator.html" class="active">AI Scraping Cost</a>
+        <a href="podcast-video-transcription-cost-calculator.html">Dubbing &amp; Clips</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">AI Data Engineering &middot; RAG FinOps &middot; 100% Client-Side</span>
+      <h1>AI Web Scraping &amp; RAG Crawling Cost Calculator (2026)</h1>
+      <p class="lead">Model monthly and 12-month TCO across <strong>Firecrawl-style API credits</strong>, <strong>Apify-style compute units</strong>, and <strong>self-hosted Playwright + VPS + proxies</strong>. Adjust crawl cadence, JS rendering share, page payload, and anti-bot friction to find your exact break-even scale.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Crawl Workload &amp; Target Profile</h2>
+        <div class="preset-bar" role="group" aria-label="Crawling workload presets">
+          <button type="button" class="pill-btn active" data-preset="indie">Indie RAG Docs</button>
+          <button type="button" class="pill-btn" data-preset="ecom">E-Commerce Price Monitor</button>
+          <button type="button" class="pill-btn" data-preset="enterprise">Enterprise Lead/Market Crawler</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="pagesPerRun">Pages per Crawl Cycle <small>(unique URLs)</small></label>
+            <input id="pagesPerRun" type="number" min="100" max="5000000" step="100" value="3000" />
+          </div>
+          <div class="field">
+            <label for="cadence">Crawl Cadence <small>(frequency)</small></label>
+            <select id="cadence">
+              <option value="1">Monthly (1&times; / mo)</option>
+              <option value="4.33" selected>Weekly (4.33&times; / mo)</option>
+              <option value="30">Daily (30&times; / mo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Monthly Fetches: <strong id="chip-pages">12,990</strong></span>
+          <span class="vol-chip">RAG Chunks/Mo: <strong id="chip-chunks">64,950</strong></span>
+          <span class="vol-chip">Raw Transfer: <strong id="chip-gb">1.05 GB</strong></span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="avgPageKb">Avg Page Payload (KB) <small>(HTML + XHR)</small></label>
+            <input id="avgPageKb" type="number" min="10" max="5000" step="10" value="85" />
+          </div>
+          <div class="field">
+            <label for="chunksPerPage">Avg RAG Chunks / Page <small>(~500 tok)</small></label>
+            <input id="chunksPerPage" type="number" min="1" max="100" step="1" value="5" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="jsPct">JavaScript Rendering Share (%) <small>(SPA / Headless Browser)</small></label>
+          <div class="range-wrap">
+            <input id="jsPct" type="range" min="0" max="100" step="5" value="20" />
+            <span class="range-pill" id="jsPctVal">20%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="antiBot">Proxy &amp; Anti-Bot Difficulty</label>
+          <select id="antiBot">
+            <option value="low" selected>Low &mdash; Public Docs / Blogs (Datacenter IPs)</option>
+            <option value="medium">Medium &mdash; Rate-Limited E-Com (Residential Proxies)</option>
+            <option value="high">High &mdash; Cloudflare / WAF Stealth (Unblocker + Retries)</option>
+          </select>
+        </div>
+
+        <div class="sec-label">Self-Hosted Ops &amp; Maintenance Burden</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="opsHours">DevOps / Selector Maintenance (hrs/mo)</label>
+            <input id="opsHours" type="number" min="0" max="200" step="0.5" value="2" />
+          </div>
+          <div class="field">
+            <label for="opsRate">Engineer Hourly Rate ($/hr)</label>
+            <input id="opsRate" type="number" min="0" max="300" step="5" value="65" />
+          </div>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 Unit Pricing Assumptions (API, Compute &amp; Proxy)</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="apiPer1k">Firecrawl-Style Base ($ / 1K credits)</label>
+              <input id="apiPer1k" type="number" min="0.1" max="50" step="0.1" value="1.60" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="apifyCuRate">Apify-Style Compute ($ / CU)</label>
+              <input id="apifyCuRate" type="number" min="0.05" max="5" step="0.05" value="0.30" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="proxyGbRate">Residential Proxy Rate ($ / GB)</label>
+              <input id="proxyGbRate" type="number" min="0.5" max="40" step="0.5" value="6.00" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="vpsBase">Base VPS / Worker Cluster ($ / mo)</label>
+              <input id="vpsBase" type="number" min="5" max="2000" step="5" value="24" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>3-Way TCO &amp; Break-Even Analysis</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Lowest Monthly TCO</div>
+            <div class="kpi-val" id="k-win-mo">$0</div>
+            <div class="kpi-sub" id="k-win-name">Winner</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Best Cost / 1,000 Pages</div>
+            <div class="kpi-val" id="k-unit-1k">$0.00</div>
+            <div class="kpi-sub" id="k-save-vs">vs priciest option</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">12-Month Savings vs Priciest</div>
+            <div class="kpi-val" id="k-yr-save">$0</div>
+            <div class="kpi-sub" id="k-yr-tco">Annual winner TCO</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Self-Hosted Break-Even</div>
+            <div class="kpi-val" id="k-be-pages">&mdash;</div>
+            <div class="kpi-sub" id="k-be-sub">vs Firecrawl-style API</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px;">Monthly TCO Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>Firecrawl-Style API</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-api" style="width:40%"></div></div>
+            <strong id="val-api">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Apify-Style Compute</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-apify" style="width:55%"></div></div>
+            <strong id="val-apify">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Self-Hosted Playwright</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-self" style="width:75%"></div></div>
+            <strong id="val-self">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Break-Even Curve (Monthly Cost vs. Crawled Pages)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="beChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#d97706;"></span>Firecrawl-Style API</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>Apify-Style Compute</span>
+            <span><span class="leg-dot" style="background:#059669;"></span>Self-Hosted (VPS + Proxy + Ops)</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Detailed Unit Economics Table</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th class="num">Monthly</th>
+                <th class="num">12-Month TCO</th>
+                <th class="num">$ / 1K Pages</th>
+                <th class="num">Status</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="ragNote"></p>
+      </div>
+    </section>
+
+    <div class="upsell-hero" style="margin-bottom:24px;">
+      <div style="flex:1 1 360px;">
+        <div style="font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#5eead4; margin-bottom:6px;">Offline Desk CLI Packs #4 &middot; #5 &middot; #6 &middot; One-Time License</div>
+        <h3>Audit Your RAG Token Spend, Scraped SEO Markup &amp; Scraper <code>.env</code> Secrets Offline</h3>
+        <p>Don't let runaway agent loops or leaked proxy credentials erase your scraping savings. Pair this estimator with zero-dependency Python 3.10+ CLI auditors that run strictly on your local machine or CI/CD runner.</p>
+      </div>
+      <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get LLM Cost Auditor CLI ($7.99) &rarr;</a>
+    </div>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Offline QA Packs &amp; Recommended 2026 Builder Stack</div>
+      <h2 style="margin:0 0 6px;">Local Engineering Auditors &amp; Creator Growth Utilities</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">One-time offline CLI utilities from Offline Desk Tools plus lean partner tools for content, audio, and client intake.</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Packs #4, #5 &amp; #6</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener"><strong>Pack #4: AI Agent &amp; LLM Cost Auditor CLI ($7.99)</strong></a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener"><strong>Pack #5: Static Site &amp; Markdown SEO CLI ($5.99)</strong></a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener"><strong>Pack #6: Env &amp; CI Secret Config Auditor CLI ($6.99)</strong></a>.
+            </p>
+          </div>
+          <a class="btn" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 on itch.io &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs &mdash; Neural Voice &amp; Dubbing</h4>
+            <p>Turn crawled research briefs, documentation updates, and RAG digests into lifelike audio briefings and 29-language dubs automatically.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip &mdash; AI Short-Form Clipping</h4>
+            <p>Repurpose product demos, founder updates, and technical webinars into captioned vertical Shorts and Reels in minutes.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally &mdash; Fast Waitlist &amp; Data Intake Forms</h4>
+            <p>Spin up unlimited free intake forms for custom scraping briefs, enterprise data requests, and beta onboarding&mdash;50% off Pro for 3 months via partner link.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable CLI utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Firecrawl vs. Apify vs. Self-Hosted Playwright: 2026 Cost Mechanics</h2>
+      <p>Choosing the right AI web scraping architecture for RAG ingestion or price monitoring is rarely about the headline price per 1,000 pages. Three hidden multipliers—<strong>JavaScript rendering</strong>, <strong>anti-bot proxy retries</strong>, and <strong>selector maintenance labor</strong>—decide whether managed APIs or self-hosted Playwright wins.</p>
+      <ul>
+        <li><strong>Firecrawl-Style Scraping APIs (Credit Model):</strong> Ideal for clean Markdown extraction into RAG pipelines at low-to-medium volume. Static docs consume ~1 credit/page, while heavy JS rendering or stealth WAF bypass modes multiply credit burn by 2&times; to 5&times;. Zero DevOps maintenance makes it the cheapest loaded TCO for indie and startup workloads.</li>
+        <li><strong>Apify-Style Compute Platforms (CU + Proxy Model):</strong> Strong middle ground when you need custom actors, scheduled datasets, and flexible proxy routing. Total cost blends Compute Units (RAM-GB &times; hours) plus residential proxy GBs. Heavy SPA pages increase browser memory time per 1,000 URLs.</li>
+        <li><strong>Self-Hosted Playwright + VPS + Proxies:</strong> Cheapest marginal cost per 1,000 pages at scale (especially 150K+ pages/month), because Hetzner/cloud VPS cores are inexpensive and you can block images/fonts to slash residential proxy egress. However, you absorb ongoing selector repair, anti-bot rotation, and queue monitoring hours.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>When is self-hosted Playwright cheaper than Firecrawl or Apify for RAG crawling?</h3>
+        <p>Self-hosted Playwright carries fixed VPS and engineering maintenance costs every month. Below 40,000 to 120,000 monthly crawled pages, managed APIs generally beat loaded self-hosted TCO. Once your crawl cadence pushes volume past the break-even marker on the chart above, self-hosting typically cuts unit cost by 50% to 80%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does JavaScript rendering percentage affect web scraping costs?</h3>
+        <p>Fetching static HTML via lightweight HTTP clients uses negligible CPU and memory. Rendering SPAs inside headless Chromium requires 6&times; to 12&times; more RAM per worker, slows concurrency, burns more Apify Compute Units, and triggers higher managed API credit tiers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do proxy and anti-bot tiers dominate e-commerce scraping budgets?</h3>
+        <p>E-commerce and marketplace domains aggressively rate-limit datacenter IPs. Switching to residential or stealth proxies adds per-GB egress charges plus retry overhead (often 1.3&times; to 1.8&times;). Intercepting and aborting image, video, and font requests in Playwright is the single fastest way to reduce proxy bills.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this AI web scraping cost calculator upload my workload inputs?</h3>
+        <p>No. Every TCO calculation, SVG break-even plot, shareable scenario link, and JSON/Markdown export runs 100% locally in your browser with zero backend API calls.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related AI Engineering &amp; Cloud FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache math</small></a>
+        <a class="cross-link" href="llm-cost-calculator.html">2026 LLM API Cost Calculator<small>Embedding &amp; RAG token spend</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner VPS</small></a>
+        <a class="cross-link" href="seo-meta-jsonld-auditor.html">SEO Meta &amp; JSON-LD Auditor<small>Client-side HTML &amp; schema QA</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Mask leaked API &amp; proxy keys</small></a>
+        <a class="cross-link" href="index.html">All 26 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational TCO estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      indie: {
+        label: 'Indie RAG Docs',
+        pagesPerRun: 3000,
+        cadence: 4.33,
+        avgPageKb: 85,
+        chunksPerPage: 5,
+        jsPct: 20,
+        antiBot: 'low',
+        opsHours: 2,
+        opsRate: 65,
+        apiPer1k: 1.60,
+        apifyCuRate: 0.30,
+        proxyGbRate: 6.00,
+        vpsBase: 24
+      },
+      ecom: {
+        label: 'E-Commerce Price Monitor',
+        pagesPerRun: 6000,
+        cadence: 30,
+        avgPageKb: 240,
+        chunksPerPage: 4,
+        jsPct: 75,
+        antiBot: 'medium',
+        opsHours: 6,
+        opsRate: 75,
+        apiPer1k: 1.60,
+        apifyCuRate: 0.30,
+        proxyGbRate: 6.00,
+        vpsBase: 48
+      },
+      enterprise: {
+        label: 'Enterprise Lead/Market Crawler',
+        pagesPerRun: 50000,
+        cadence: 30,
+        avgPageKb: 320,
+        chunksPerPage: 8,
+        jsPct: 65,
+        antiBot: 'high',
+        opsHours: 16,
+        opsRate: 90,
+        apiPer1k: 1.50,
+        apifyCuRate: 0.28,
+        proxyGbRate: 5.50,
+        vpsBase: 140
+      }
+    };
+
+    const ANTIBOT_PROFILES = {
+      low: {
+        label: 'Low (Datacenter / Docs)',
+        apiMult: 1.0,
+        retryFactor: 1.05,
+        proxyMode: 'datacenter',
+        dcGbRate: 0.60,
+        stealthSurchargePer1k: 0.0
+      },
+      medium: {
+        label: 'Medium (Residential Proxies)',
+        apiMult: 2.0,
+        retryFactor: 1.25,
+        proxyMode: 'residential',
+        dcGbRate: 0.60,
+        stealthSurchargePer1k: 0.15
+      },
+      high: {
+        label: 'High (Stealth / WAF Anti-Bot)',
+        apiMult: 4.2,
+        retryFactor: 1.55,
+        proxyMode: 'stealth',
+        dcGbRate: 0.60,
+        stealthSurchargePer1k: 0.45
+      }
+    };
+
+    const els = {
+      pagesPerRun: document.getElementById('pagesPerRun'),
+      cadence: document.getElementById('cadence'),
+      avgPageKb: document.getElementById('avgPageKb'),
+      chunksPerPage: document.getElementById('chunksPerPage'),
+      jsPct: document.getElementById('jsPct'),
+      jsPctVal: document.getElementById('jsPctVal'),
+      antiBot: document.getElementById('antiBot'),
+      opsHours: document.getElementById('opsHours'),
+      opsRate: document.getElementById('opsRate'),
+      apiPer1k: document.getElementById('apiPer1k'),
+      apifyCuRate: document.getElementById('apifyCuRate'),
+      proxyGbRate: document.getElementById('proxyGbRate'),
+      vpsBase: document.getElementById('vpsBase')
+    };
+
+    let lastResult = null;
+    let activePreset = 'indie';
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      if (v >= 10000) return '$' + Math.round(v).toLocaleString('en-US');
+      if (v >= 100) return '$' + Math.round(v).toLocaleString('en-US');
+      return '$' + v.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtInt(v) {
+      return Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtCompactPages(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M/mo';
+      if (n >= 1000) return Math.round(n / 1000).toLocaleString('en-US') + 'K/mo';
+      return Math.round(n).toLocaleString('en-US') + '/mo';
+    }
+
+    function computeAtVolume(monthlyPages, cfg) {
+      const prof = ANTIBOT_PROFILES[cfg.antiBot] || ANTIBOT_PROFILES.low;
+      const jsShare = cfg.jsPct / 100;
+      const effectivePages = monthlyPages * prof.retryFactor;
+
+      // Raw GB transferred (with 0.55x asset blocking optimization on self-hosted/apify when JS enabled)
+      const rawGb = (effectivePages * cfg.avgPageKb) / (1024 * 1024);
+      const jsAssetMult = 1 + jsShare * 1.4; // JS pages load extra XHR/script payloads
+      const transferGb = rawGb * jsAssetMult;
+
+      // 1. Firecrawl-style API Credits
+      // Static = 1 credit, JS = 1.5x credit blend, times anti-bot multiplier
+      const creditMult = (1 + jsShare * 0.5) * prof.apiMult;
+      const apiCredits = effectivePages * creditMult;
+      const apiVariable = (apiCredits / 1000) * cfg.apiPer1k;
+      const apiMonthly = Math.max(16, apiVariable); // entry starter floor when active
+
+      // 2. Apify-style Compute Units + Proxy
+      // Static: ~0.08 CU / 1K pages; Headless JS: ~1.15 CU / 1K pages
+      const cuPer1k = (1 - jsShare) * 0.08 + jsShare * 1.15;
+      const totalCu = (effectivePages / 1000) * cuPer1k;
+      const apifyCompute = totalCu * cfg.apifyCuRate;
+      const apifyProxyRate = prof.proxyMode === 'datacenter'
+        ? 0.40
+        : (prof.proxyMode === 'residential' ? cfg.proxyGbRate * 1.25 : cfg.proxyGbRate * 1.65);
+      const apifyProxy = transferGb * apifyProxyRate;
+      const apifyPlatformFloor = monthlyPages > 50000 ? 49 : 0;
+      const apifyMonthly = apifyPlatformFloor + apifyCompute + apifyProxy;
+
+      // 3. Self-Hosted Playwright + VPS + Proxy + DevOps Ops
+      // VPS scales smoothly by worker load (base + $18 per 150K JS-equivalent pages)
+      const jsEqPages = effectivePages * (0.15 + jsShare * 0.85);
+      const vpsScale = Math.floor(jsEqPages / 150000) * 18;
+      const selfVps = cfg.vpsBase + vpsScale;
+      const selfProxyRate = prof.proxyMode === 'datacenter'
+        ? prof.dcGbRate
+        : (prof.proxyMode === 'residential' ? cfg.proxyGbRate : cfg.proxyGbRate * 1.25);
+      // Playwright route interception cuts asset transfer by ~35% vs unblocked
+      const selfProxy = transferGb * 0.65 * selfProxyRate + (effectivePages / 1000) * prof.stealthSurchargePer1k;
+      const selfOps = cfg.opsHours * cfg.opsRate;
+      const selfMonthly = selfVps + selfProxy + selfOps;
+
+      return {
+        monthlyPages,
+        effectivePages,
+        transferGb,
+        apiCredits,
+        totalCu,
+        apiMonthly,
+        apifyMonthly,
+        selfMonthly,
+        selfVps,
+        selfProxy,
+        selfOps
+      };
+    }
+
+    function findBreakEvenPages(cfg) {
+      // Find monthly page volume where selfMonthly <= apiMonthly (scan 1K to 3M)
+      const low = computeAtVolume(1000, cfg);
+      if (low.selfMonthly <= low.apiMonthly) return 1000;
+      const high = computeAtVolume(5000000, cfg);
+      if (high.selfMonthly > high.apiMonthly) return null;
+
+      let lo = 1000;
+      let hi = 5000000;
+      for (let i = 0; i < 28; i++) {
+        const mid = (lo + hi) / 2;
+        const r = computeAtVolume(mid, cfg);
+        if (r.selfMonthly <= r.apiMonthly) hi = mid;
+        else lo = mid;
+      }
+      return Math.round((lo + hi) / 2);
+    }
+
+    function renderSvgChart(cfg, curPages, bePages) {
+      const maxX = Math.max(curPages * 1.8, bePages ? bePages * 1.5 : 100000, 50000);
+      const steps = 10;
+      const ptsApi = [];
+      const ptsApify = [];
+      const ptsSelf = [];
+      let maxY = 100;
+
+      for (let i = 0; i <= steps; i++) {
+        const p = Math.max(1000, (maxX / steps) * i);
+        const r = computeAtVolume(p, cfg);
+        ptsApi.push({ x: p, y: r.apiMonthly });
+        ptsApify.push({ x: p, y: r.apifyMonthly });
+        ptsSelf.push({ x: p, y: r.selfMonthly });
+        maxY = Math.max(maxY, r.apiMonthly, r.apifyMonthly, r.selfMonthly);
+      }
+      maxY = maxY * 1.12;
+
+      const W = 560, H = 220;
+      const padL = 56, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+
+      const sx = (v) => padL + (v / maxX) * cw;
+      const sy = (v) => padT + ch - (v / maxY) * ch;
+
+      const toPath = (arr) => arr.map((pt, i) => (i === 0 ? 'M' : 'L') + sx(pt.x).toFixed(1) + ',' + sy(pt.y).toFixed(1)).join(' ');
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      for (let t = 0; t <= 4; t++) {
+        const pv = (maxX / 4) * t;
+        const x = sx(pv).toFixed(1);
+        grid += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">${t === 0 ? '0' : fmtCompactPages(pv).replace('/mo', '')}</text>`;
+      }
+
+      const curX = sx(curPages).toFixed(1);
+      const curMarker = `
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${H - padB}" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="1.3" />
+        <rect x="${Math.min(Math.max(parseFloat(curX) - 34, padL), W - padR - 68).toFixed(1)}" y="${padT + 2}" width="68" height="17" rx="4" fill="#0f172a" />
+        <text x="${Math.min(Math.max(parseFloat(curX), padL + 34), W - padR - 34).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Your Scale</text>
+      `;
+
+      let beMarker = '';
+      if (bePages && bePages <= maxX) {
+        const beRes = computeAtVolume(bePages, cfg);
+        const bx = sx(bePages).toFixed(1);
+        const by = sy(beRes.selfMonthly).toFixed(1);
+        beMarker = `<circle cx="${bx}" cy="${by}" r="5" fill="#059669" stroke="#ffffff" stroke-width="2" />`;
+      }
+
+      const svg = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly crawling cost break-even curves across API, Apify, and Self-Hosted">
+          ${grid}
+          <path d="${toPath(ptsApi)}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="${toPath(ptsApify)}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="${toPath(ptsSelf)}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" />
+          ${curMarker}
+          ${beMarker}
+        </svg>
+      `;
+      document.getElementById('beChart').innerHTML = svg;
+    }
+
+    function readConfig() {
+      return {
+        pagesPerRun: Math.max(100, num(els.pagesPerRun, 3000)),
+        cadence: parseFloat(els.cadence.value) || 4.33,
+        avgPageKb: Math.max(10, num(els.avgPageKb, 85)),
+        chunksPerPage: Math.max(1, num(els.chunksPerPage, 5)),
+        jsPct: Math.min(100, Math.max(0, num(els.jsPct, 20))),
+        antiBot: els.antiBot.value || 'low',
+        opsHours: num(els.opsHours, 2),
+        opsRate: num(els.opsRate, 65),
+        apiPer1k: Math.max(0.1, num(els.apiPer1k, 1.60)),
+        apifyCuRate: Math.max(0.05, num(els.apifyCuRate, 0.30)),
+        proxyGbRate: Math.max(0.5, num(els.proxyGbRate, 6.00)),
+        vpsBase: Math.max(5, num(els.vpsBase, 24))
+      };
+    }
+
+    function update() {
+      const cfg = readConfig();
+      els.jsPctVal.textContent = Math.round(cfg.jsPct) + '%';
+
+      const monthlyPages = Math.round(cfg.pagesPerRun * cfg.cadence);
+      const monthlyChunks = monthlyPages * cfg.chunksPerPage;
+      const res = computeAtVolume(monthlyPages, cfg);
+      const bePages = findBreakEvenPages(cfg);
+
+      document.getElementById('chip-pages').textContent = fmtInt(monthlyPages);
+      document.getElementById('chip-chunks').textContent = fmtInt(monthlyChunks);
+      document.getElementById('chip-gb').textContent = res.transferGb.toFixed(2) + ' GB';
+
+      const rows = [
+        {
+          id: 'api',
+          name: 'Firecrawl-Style API Credits',
+          detail: fmtInt(res.apiCredits) + ' credits/mo',
+          mo: res.apiMonthly,
+          yr: res.apiMonthly * 12,
+          per1k: (res.apiMonthly / monthlyPages) * 1000
+        },
+        {
+          id: 'apify',
+          name: 'Apify-Style Compute + Proxy',
+          detail: res.totalCu.toFixed(1) + ' CU/mo',
+          mo: res.apifyMonthly,
+          yr: res.apifyMonthly * 12,
+          per1k: (res.apifyMonthly / monthlyPages) * 1000
+        },
+        {
+          id: 'self',
+          name: 'Self-Hosted Playwright + VPS + Ops',
+          detail: 'VPS ' + fmtMoney(res.selfVps) + ' + Proxy ' + fmtMoney(res.selfProxy) + ' + Ops ' + fmtMoney(res.selfOps),
+          mo: res.selfMonthly,
+          yr: res.selfMonthly * 12,
+          per1k: (res.selfMonthly / monthlyPages) * 1000
+        }
+      ];
+
+      const sorted = [...rows].sort((a, b) => a.mo - b.mo);
+      const winner = sorted[0];
+      const priciest = sorted[sorted.length - 1];
+      const yrSavings = (priciest.mo - winner.mo) * 12;
+      const cutPct = priciest.mo > 0 ? ((priciest.mo - winner.mo) / priciest.mo) * 100 : 0;
+
+      document.getElementById('k-win-mo').textContent = fmtMoney(winner.mo) + '/mo';
+      document.getElementById('k-win-name').textContent = winner.name + ' wins';
+      document.getElementById('k-unit-1k').textContent = fmtExact(winner.per1k);
+      document.getElementById('k-save-vs').textContent = cutPct.toFixed(0) + '% below ' + priciest.name.split(' ')[0];
+      document.getElementById('k-yr-save').textContent = fmtMoney(yrSavings) + '/yr';
+      document.getElementById('k-yr-tco').textContent = 'Winner 12-mo TCO: ' + fmtMoney(winner.yr);
+
+      if (bePages === null) {
+        document.getElementById('k-be-pages').textContent = 'API Wins';
+        document.getElementById('k-be-sub').textContent = 'API stays cheaper past 5M/mo';
+        document.getElementById('chartNote').textContent = 'API credits outperform across modeled scale.';
+      } else {
+        document.getElementById('k-be-pages').textContent = fmtCompactPages(bePages);
+        document.getElementById('k-be-sub').textContent = monthlyPages >= bePages ? 'Past break-even (self-host wins)' : 'Below break-even (API wins)';
+        document.getElementById('chartNote').textContent = 'Self-host crosses API at ~' + fmtCompactPages(bePages);
+      }
+
+      const maxBar = Math.max(res.apiMonthly, res.apifyMonthly, res.selfMonthly, 1);
+      document.getElementById('bar-api').style.width = Math.max(4, (res.apiMonthly / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('bar-apify').style.width = Math.max(4, (res.apifyMonthly / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('bar-self').style.width = Math.max(4, (res.selfMonthly / maxBar) * 100).toFixed(1) + '%';
+      document.getElementById('val-api').textContent = fmtMoney(res.apiMonthly) + '/mo';
+      document.getElementById('val-apify').textContent = fmtMoney(res.apifyMonthly) + '/mo';
+      document.getElementById('val-self').textContent = fmtMoney(res.selfMonthly) + '/mo';
+
+      const tbody = document.getElementById('compRows');
+      tbody.innerHTML = rows.map((r) => {
+        const isBest = r.id === winner.id;
+        const badge = isBest ? '<span class="tag win">Lowest TCO</span>' : '<span class="tag">+' + fmtMoney(r.mo - winner.mo) + '/mo</span>';
+        return `<tr class="${isBest ? 'row-best' : ''}">
+          <td><strong>${r.name}</strong><div style="font-size:11.5px;color:var(--muted);">${r.detail}</div></td>
+          <td class="num">${fmtExact(r.mo)}</td>
+          <td class="num">${fmtMoney(r.yr)}</td>
+          <td class="num">${fmtExact(r.per1k)}</td>
+          <td class="num">${badge}</td>
+        </tr>`;
+      }).join('');
+
+      const estEmbedTokensM = (monthlyChunks * 500) / 1000000;
+      const estEmbedCost = estEmbedTokensM * 0.02; // ~$0.02 / 1M small embedding tokens
+      document.getElementById('ragNote').textContent =
+        `Downstream RAG Estimate: ${fmtInt(monthlyChunks)} chunks/mo (~${estEmbedTokensM.toFixed(1)}M tokens, ~${fmtExact(estEmbedCost)}/mo at $0.02/1M embedding tokens).`;
+
+      renderSvgChart(cfg, monthlyPages, bePages);
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          pages_per_run: cfg.pagesPerRun,
+          cadence_multiplier_per_month: cfg.cadence,
+          monthly_crawled_pages: monthlyPages,
+          avg_page_kb: cfg.avgPageKb,
+          rag_chunks_per_page: cfg.chunksPerPage,
+          monthly_rag_chunks: monthlyChunks,
+          js_rendering_pct: cfg.jsPct,
+          anti_bot_tier: cfg.antiBot,
+          devops_hours_per_month: cfg.opsHours,
+          devops_hourly_rate_usd: cfg.opsRate
+        },
+        comparison: rows.map((r) => ({
+          architecture: r.name,
+          monthly_usd: Number(r.mo.toFixed(2)),
+          annual_tco_usd: Number(r.yr.toFixed(2)),
+          cost_per_1k_pages_usd: Number(r.per1k.toFixed(2)),
+          is_lowest_tco: r.id === winner.id
+        })),
+        summary: {
+          lowest_tco_option: winner.name,
+          lowest_monthly_usd: Number(winner.mo.toFixed(2)),
+          annual_savings_vs_highest_usd: Number(yrSavings.toFixed(2)),
+          self_hosted_breakeven_monthly_pages: bePages,
+          estimated_transfer_gb: Number(res.transferGb.toFixed(2))
+        }
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      els.pagesPerRun.value = p.pagesPerRun;
+      els.cadence.value = String(p.cadence);
+      els.avgPageKb.value = p.avgPageKb;
+      els.chunksPerPage.value = p.chunksPerPage;
+      els.jsPct.value = p.jsPct;
+      els.antiBot.value = p.antiBot;
+      els.opsHours.value = p.opsHours;
+      els.opsRate.value = p.opsRate;
+      els.apiPer1k.value = p.apiPer1k;
+      els.apifyCuRate.value = p.apifyCuRate;
+      els.proxyGbRate.value = p.proxyGbRate;
+      els.vpsBase.value = p.vpsBase;
+
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      const lines = [
+        '## AI Web Scraping & RAG Crawling Cost Estimate (2026)',
+        `- **Workload:** ${fmtInt(r.inputs.monthly_crawled_pages)} pages/mo (${fmtInt(r.inputs.monthly_rag_chunks)} RAG chunks, ${r.inputs.js_rendering_pct}% JS, anti-bot: ${r.inputs.anti_bot_tier})`,
+        `- **Lowest TCO Winner:** ${r.summary.lowest_tco_option} (${fmtExact(r.summary.lowest_monthly_usd)}/mo)`,
+        `- **12-Month Savings vs Priciest:** ${fmtMoney(r.summary.annual_savings_vs_highest_usd)}/yr`,
+        `- **Self-Hosted Break-Even:** ${r.summary.self_hosted_breakeven_monthly_pages ? fmtCompactPages(r.summary.self_hosted_breakeven_monthly_pages) : 'API wins >5M/mo'}`,
+        '',
+        '| Architecture | Monthly | 12-Month TCO | $/1K Pages |',
+        '|---|---:|---:|---:|',
+        ...r.comparison.map((c) => `| ${c.architecture}${c.is_lowest_tco ? ' (Winner)' : ''} | ${fmtExact(c.monthly_usd)} | ${fmtMoney(c.annual_tco_usd)} | ${fmtExact(c.cost_per_1k_pages_usd)} |`)
+      ];
+      return lines.join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && el.tagName && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      copyText(JSON.stringify(lastResult, null, 2), 'JSON summary');
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => {
+      copyText(buildMarkdown(), 'Markdown summary');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Architecture', 'Monthly_USD', 'Annual_TCO_USD', 'Cost_Per_1K_Pages_USD', 'Is_Lowest_TCO'],
+        ...r.comparison.map((c) => [c.architecture, c.monthly_usd, c.annual_tco_usd, c.cost_per_1k_pages_usd, c.is_lowest_tco])
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-web-scraping-tco-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        p: els.pagesPerRun.value,
+        c: els.cadence.value,
+        kb: els.avgPageKb.value,
+        ch: els.chunksPerPage.value,
+        js: els.jsPct.value,
+        ab: els.antiBot.value,
+        oh: els.opsHours.value,
+        or: els.opsRate.value
+      });
+      const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+      copyText(shareUrl, 'Scenario URL');
+    });
+
+    // Hydrate from URL query parameters if present
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('p')) {
+      if (q.get('p')) els.pagesPerRun.value = q.get('p');
+      if (q.get('c')) els.cadence.value = q.get('c');
+      if (q.get('kb')) els.avgPageKb.value = q.get('kb');
+      if (q.get('ch')) els.chunksPerPage.value = q.get('ch');
+      if (q.get('js')) els.jsPct.value = q.get('js');
+      if (q.get('ab')) els.antiBot.value = q.get('ab');
+      if (q.get('oh')) els.opsHours.value = q.get('oh');
+      if (q.get('or')) els.opsRate.value = q.get('or');
+      update();
+    } else {
+      applyPreset('indie');
+    }
+  })();
+  </script>
+</body>
+</html>
