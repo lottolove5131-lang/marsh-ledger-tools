@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Newsletter Fee &amp; Revenue Calculator: Substack vs beehiiv vs Kit</title>
+  <meta name="description" content="Compare 2026 paid newsletter net income &amp; fees across Substack (10%), beehiiv (0% fee), and Kit—including Stripe fees, sponsorships, and break-even math." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/newsletter-monetization-beehiiv-roi-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="Newsletter Fee &amp; Revenue Calculator: Substack vs beehiiv vs Kit" />
+  <meta property="og:description" content="Model 2026 Substack vs beehiiv vs Kit platform fees, Stripe processing, newsletter sponsorship CPM revenue, break-even paid subscribers, and 12-month net income." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/newsletter-monetization-beehiiv-roi-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Newsletter Fee &amp; Revenue Calculator: Substack vs beehiiv vs Kit" />
+  <meta name="twitter:description" content="Free client-side Substack vs beehiiv vs Kit fee calculator with sponsorship CPM revenue, break-even subscriber math, and 12-month cumulative net income chart." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .range-pill { min-width: 56px; text-align: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 8px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bar-row { grid-template-columns: 155px 1fr 104px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 112px 1fr 84px; } }
+    .bar-fill.purple { background: #7c3aed; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .upsell-hero { margin: 0 0 24px; background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 22px 24px; }
+    .upsell-hero h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .upsell-hero p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .hero-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .hero-pack { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(45, 212, 191, 0.50); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hero-pack h3 { color: #ffffff; margin: 0 0 5px; font-size: 16px; }
+    .hero-pack p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .pack-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Newsletter Revenue & Platform Fee Calculator (Substack vs beehiiv vs Kit, 2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/newsletter-monetization-beehiiv-roi-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side newsletter monetization and platform fee calculator comparing Substack (10% cut + Stripe), beehiiv (0% paid sub fee + monthly tier), and Kit across subscriptions and sponsorship CPM revenue."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "At how many paid subscribers does beehiiv become cheaper than Substack in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Substack charges a 10% platform fee on paid subscriptions plus Stripe processing, while beehiiv charges 0% on paid subscriptions with a flat monthly tier fee. At a $10/month subscription, Substack costs $1.00 per paid subscriber, so beehiiv breaks even around 49 to 179 paid subscribers depending on your total list size tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is newsletter sponsorship revenue calculated using open rate and CPM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Newsletter sponsors typically buy based on unique opens rather than raw subscriber count. Multiply total subscribers by your average open rate, divide by 1,000, multiply by your niche CPM ($20 to $65+), then multiply by ad slots per issue and monthly send frequency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Kit compare with Substack and beehiiv for paid newsletters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kit combines a subscriber-tiered monthly subscription with a 3.5% + $0.30 commerce processing fee (roughly 0.6% above standard Stripe rates). It usually costs slightly more than beehiiv on pure paid-newsletter fees but excels for creators selling digital products and multi-step email automations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this newsletter revenue calculator upload my subscriber list or pricing data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every platform fee comparison, break-even calculation, 12-month SVG cumulative net income chart, and JSON or Markdown export executes 100% locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="newsletter-monetization-beehiiv-roi-calculator.html" class="active">Newsletter ROI</a>
+        <a href="docker-container-cloud-cost-calculator.html">Docker Cost</a>
+        <a href="youtube-sponsorship-rate-calculator.html">Sponsor Rate</a>
+        <a href="ai-content-stack-roi-calculator.html">AI Stack ROI</a>
+        <a href="creator-funnel-cost-calculator.html">Creator Stack</a>
+        <a href="seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Creator FinOps &middot; Paid Newsletter &amp; Sponsorship Math &middot; 100% Client-Side</span>
+      <h1>Newsletter Revenue &amp; Platform Fee Calculator (Substack vs beehiiv vs Kit, 2026)</h1>
+      <p class="lead">Run an instant <strong>Substack vs. beehiiv vs. Kit fee calculator</strong> combining paid subscriptions and <strong>newsletter sponsorship revenue</strong>. Model <strong>paid newsletter net income for 2026</strong>, annual fee savings, and exact break-even subscriber counts.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Audience, Paid Tier &amp; Sponsorship Inputs</h2>
+        <div class="preset-bar" role="group" aria-label="Newsletter scale presets">
+          <button type="button" class="pill-btn active" data-preset="indie">Indie 2K Newsletter</button>
+          <button type="button" class="pill-btn" data-preset="growing">Growing 15K Media</button>
+          <button type="button" class="pill-btn" data-preset="pro">Pro 60K B2B Publication</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="totalSubs">Total Email Subscribers</label>
+            <input id="totalSubs" type="number" min="100" max="5000000" step="500" value="2000" />
+          </div>
+          <div class="field">
+            <label for="monthlyPrice">Monthly Paid Subscription ($)</label>
+            <input id="monthlyPrice" type="number" min="1" max="500" step="1" value="8" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paidConvPct">Paid Conversion Rate (%) <small>(free-to-paid)</small></label>
+          <div class="range-wrap">
+            <input id="paidConvPct" type="range" min="0" max="25" step="0.5" value="4" />
+            <span class="range-pill" id="paidConvPctVal">4.0%</span>
+          </div>
+        </div>
+
+        <div class="sec-label">Sponsorship &amp; Ad Inventory</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="issuesPerWeek">Weekly Issues Sent</label>
+            <input id="issuesPerWeek" type="number" min="0.5" max="14" step="0.5" value="1" />
+          </div>
+          <div class="field">
+            <label for="adSlots">Sponsor Slots / Issue</label>
+            <input id="adSlots" type="number" min="0" max="10" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="openRatePct">Average Open Rate (%)</label>
+            <input id="openRatePct" type="number" min="5" max="90" step="1" value="45" />
+          </div>
+          <div class="field">
+            <label for="sponsorCpm">Sponsorship CPM ($ / 1K opens)</label>
+            <input id="sponsorCpm" type="number" min="0" max="250" step="5" value="25" />
+          </div>
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Paid Subs: <strong id="chip-paid-subs">80</strong></span>
+          <span class="vol-chip">Opens / Issue: <strong id="chip-opens">900</strong></span>
+          <span class="vol-chip">Gross Mo: <strong id="chip-gross">$737/mo</strong></span>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 Platform Fee &amp; Stripe Assumptions</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="substackFeePct">Substack Platform Fee (%)</label>
+              <input id="substackFeePct" type="number" min="0" max="30" step="0.5" value="10" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="beehiivFeePct">beehiiv Paid Sub Fee (%)</label>
+              <input id="beehiivFeePct" type="number" min="0" max="15" step="0.5" value="0" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="kitMarkupPct">Kit Commerce Fee Above Stripe (%)</label>
+              <input id="kitMarkupPct" type="number" min="0" max="15" step="0.1" value="0.6" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="stripePct">Stripe Card Fee (%)</label>
+              <input id="stripePct" type="number" min="0" max="10" step="0.1" value="2.9" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="stripeFixed">Stripe Fixed Fee ($ / paid tx)</label>
+              <input id="stripeFixed" type="number" min="0" max="2" step="0.05" value="0.30" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="customBeehiivMo">Custom beehiiv Plan ($ / mo, 0=Auto)</label>
+              <input id="customBeehiivMo" type="number" min="0" max="5000" step="10" value="0" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>3-Platform Net Income, Fees &amp; Break-Even</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Highest Annual Net Income</div>
+            <div class="kpi-val" id="k-best-yr">$0</div>
+            <div class="kpi-sub" id="k-best-name">Winner platform</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Annual Savings vs Substack</div>
+            <div class="kpi-val" id="k-save-yr">$0</div>
+            <div class="kpi-sub" id="k-save-sub">beehiiv vs Substack 10% cut</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Break-Even Paid Subs</div>
+            <div class="kpi-val" id="k-be-subs">0</div>
+            <div class="kpi-sub" id="k-be-sub">where beehiiv beats Substack</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Gross Revenue</div>
+            <div class="kpi-val" id="k-gross-mo">$0</div>
+            <div class="kpi-sub" id="k-gross-split">$0 subs + $0 ads</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px;">Annual Net Take-Home Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>beehiiv (0% Cut)</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-beehiiv" style="width:92%"></div></div>
+            <strong id="val-beehiiv">$0/yr</strong>
+          </div>
+          <div class="bar-row">
+            <span>Kit (Commerce)</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-kit" style="width:88%"></div></div>
+            <strong id="val-kit">$0/yr</strong>
+          </div>
+          <div class="bar-row">
+            <span>Substack (10% Cut)</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-substack" style="width:80%"></div></div>
+            <strong id="val-substack">$0/yr</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">12-Month Cumulative Net Income (M1&ndash;M12)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="netChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>beehiiv</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>Kit</span>
+            <span><span class="leg-dot" style="background:#d97706;"></span>Substack</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Substack vs. beehiiv vs. Kit Fee Ledger</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th class="num">SaaS / Mo</th>
+                <th class="num">Rev + Stripe / Mo</th>
+                <th class="num">Annual Fees</th>
+                <th class="num">Annual Net</th>
+                <th class="num">Eff. Fee</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="insightNote"></p>
+      </div>
+    </section>
+
+    <section class="upsell-hero">
+      <div class="pack-tag">Offline Desk Packs #1&ndash;#6 &middot; One-Time License &middot; Zero Subscriptions</div>
+      <h2>Protect Your Newsletter Archives, SEO Pages &amp; Automation Scripts Offline</h2>
+      <p class="sub">Running an independent media business means keeping subscriber CSVs clean, web archives SEO-ready, and API/automation secrets locked down without adding yet another monthly SaaS bill.</p>
+      <div class="hero-pair">
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Pack #5 &middot; $5.99 One-Time</div>
+            <h3>Static Site &amp; Markdown SEO Auditor CLI</h3>
+            <p>Audit your newsletter archive site and Markdown posts locally for meta length drift, invalid JSON-LD, duplicate H1s, and broken links with CI exit code 2.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 SEO CLI ($5.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Pack #2 &middot; $5.00 &middot; Pack #4 &middot; $7.99 &middot; Pack #6 &middot; $6.99</div>
+            <h3>CSV Hygiene, LLM Spend &amp; .env Secret Auditors</h3>
+            <p>Clean subscriber exports before platform migration (<a style="color:#5eead4;" href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Pack #2 CSV</a>), audit AI writing/research logs (<a style="color:#5eead4;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Pack #4 LLM</a>), and catch leaked API keys (<a style="color:#5eead4;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Pack #6 Env</a>).</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Secret CLI ($6.99) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Complete Offline Desk Suite (#1&ndash;#6) &amp; Newsletter Growth Partners</div>
+      <h2 style="margin:0 0 6px;">Offline Creator QA Packs + High-Leverage Newsletter Stack</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Turn written issues into audio editions, vertical clips, and sponsor intake funnels while keeping local QA offline.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>All 6 Offline Desk Packs ($5&ndash;$7.99)</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Pack #1 SRT ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Pack #2 CSV ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Pack #3 i18n ($7.99)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Pack #4 LLM ($7.99)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Pack #5 SEO ($5.99)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Pack #6 Env ($6.99)</a>.
+            </p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Get Pack #2 CSV QA ($5) &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>ElevenLabs &mdash; Narrated Audio Newsletters</h4>
+            <p>Turn weekly deep-dive issues into studio-grade audio editions and multilingual podcasts to boost paid subscriber retention.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>OpusClip &mdash; Grow Subs via Shorts &amp; Reels</h4>
+            <p>Repurpose newsletter author interviews and video companion episodes into captioned vertical clips that funnel new readers to your signup page.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Tally &mdash; Sponsor Booking &amp; Reader Surveys</h4>
+            <p>Build unlimited free sponsor booking forms, reader onboarding polls, and paid-tier feedback surveys&mdash;50% off Pro for 3 months.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Substack vs. beehiiv vs. Kit: 2026 Paid Newsletter Fee &amp; Sponsorship Economics</h2>
+      <p>Choosing a newsletter platform in 2026 is a straightforward margin trade-off between <strong>percentage revenue share</strong> and <strong>flat monthly SaaS tiers</strong>. At launch with zero paid subscribers, Substack is $0/month. Once paid memberships cross 100 to 250 subscribers, a 10% platform tax becomes your single largest software expense.</p>
+      <ul>
+        <li><strong>Substack (10% Platform Fee + Stripe):</strong> Zero monthly fixed fee regardless of list size, paired with organic recommendation discovery. However, the 10% revenue share applies forever on every paid member—costing $4,500/year at $3,750/mo paid MRR and $48,600/year at $40,500/mo paid MRR.</li>
+        <li><strong>beehiiv (0% Paid Sub Fee + Flat Monthly Tier):</strong> Charges $0 percentage cut on paid subscriptions (only standard Stripe 2.9% + $0.30 processing), replacing rev-share with predictable subscriber-tier SaaS pricing plus built-in Boosts and Ad Network tooling.</li>
+        <li><strong>Kit (Monthly Tier + 3.5% + $0.30 Commerce):</strong> Strongest for creators combining paid newsletters with digital courses, evergreen email sequences, and custom segmentation. Its ~0.6% commerce fee markup over Stripe sits between beehiiv and Substack on subscription margin.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>At how many paid subscribers does beehiiv become cheaper than Substack in 2026?</h3>
+        <p>Divide your monthly beehiiv tier cost by 10% of your monthly subscription price. For a $10/month newsletter (where Substack takes $1.00/sub), a $49/month beehiiv tier breaks even at 49 paid subscribers, and a $179/month tier (for 15K&ndash;25K total subscribers) breaks even at 179 paid subscribers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is newsletter sponsorship revenue calculated using open rate and CPM?</h3>
+        <p>Sponsors pay per thousand unique opens (CPM). A 15,000-subscriber newsletter with a 42% open rate delivers 6,300 opens per send; at a $35 CPM and 1 ad slot twice a week (~8.67 issues/month), direct sponsorship revenue totals ~$1,911/month on top of paid subscriptions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does Kit compare with Substack and beehiiv for paid newsletters?</h3>
+        <p>Kit charges a subscriber-tier SaaS fee plus 3.5% + $0.30 via Kit Commerce. On high-volume paid subscriptions alone, beehiiv usually nets slightly more cash because of its 0% cut, whereas Kit remains vastly cheaper than Substack's 10% rev-share at scale.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this newsletter revenue calculator upload my subscriber list or pricing data?</h3>
+        <p>No. Every formula, SVG 12-month net income chart, CSV download, and Markdown/JSON export runs 100% locally in your browser with zero tracking or backend calls.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Creator &amp; Monetization Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="docker-container-cloud-cost-calculator.html">Docker Container Cloud Cost<small>VPS vs Fly.io vs Railway vs Render</small></a>
+        <a class="cross-link" href="youtube-sponsorship-rate-calculator.html">YouTube Sponsor Rate Card<small>Brand deals, CPM &amp; usage rights</small></a>
+        <a class="cross-link" href="creator-funnel-cost-calculator.html">Creator SaaS Stack Audit<small>Consolidate monthly tool spend</small></a>
+        <a class="cross-link" href="ai-content-stack-roi-calculator.html">AI Creator Stack ROI<small>Voice, clips &amp; pipeline payback</small></a>
+        <a class="cross-link" href="csv-hygiene-qa-checker.html">CSV Data Hygiene QA<small>Clean subscriber exports locally</small></a>
+        <a class="cross-link" href="index.html">All 30 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational revenue estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      indie: {
+        label: 'Indie 2K Newsletter',
+        totalSubs: 2000,
+        paidConvPct: 4.0,
+        monthlyPrice: 8,
+        issuesPerWeek: 1,
+        openRatePct: 45,
+        sponsorCpm: 25,
+        adSlots: 1,
+        substackFeePct: 10,
+        beehiivFeePct: 0,
+        kitMarkupPct: 0.6,
+        stripePct: 2.9,
+        stripeFixed: 0.30,
+        customBeehiivMo: 0
+      },
+      growing: {
+        label: 'Growing 15K Media',
+        totalSubs: 15000,
+        paidConvPct: 5.0,
+        monthlyPrice: 10,
+        issuesPerWeek: 2,
+        openRatePct: 42,
+        sponsorCpm: 35,
+        adSlots: 1,
+        substackFeePct: 10,
+        beehiivFeePct: 0,
+        kitMarkupPct: 0.6,
+        stripePct: 2.9,
+        stripeFixed: 0.30,
+        customBeehiivMo: 0
+      },
+      pro: {
+        label: 'Pro 60K B2B Publication',
+        totalSubs: 60000,
+        paidConvPct: 4.5,
+        monthlyPrice: 15,
+        issuesPerWeek: 3,
+        openRatePct: 40,
+        sponsorCpm: 55,
+        adSlots: 2,
+        substackFeePct: 10,
+        beehiivFeePct: 0,
+        kitMarkupPct: 0.6,
+        stripePct: 2.9,
+        stripeFixed: 0.30,
+        customBeehiivMo: 0
+      }
+    };
+
+    const els = {
+      totalSubs: document.getElementById('totalSubs'),
+      monthlyPrice: document.getElementById('monthlyPrice'),
+      paidConvPct: document.getElementById('paidConvPct'),
+      paidConvPctVal: document.getElementById('paidConvPctVal'),
+      issuesPerWeek: document.getElementById('issuesPerWeek'),
+      adSlots: document.getElementById('adSlots'),
+      openRatePct: document.getElementById('openRatePct'),
+      sponsorCpm: document.getElementById('sponsorCpm'),
+      substackFeePct: document.getElementById('substackFeePct'),
+      beehiivFeePct: document.getElementById('beehiivFeePct'),
+      kitMarkupPct: document.getElementById('kitMarkupPct'),
+      stripePct: document.getElementById('stripePct'),
+      stripeFixed: document.getElementById('stripeFixed'),
+      customBeehiivMo: document.getElementById('customBeehiivMo')
+    };
+
+    let activePreset = 'indie';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      const sign = v < 0 ? '-' : '';
+      const a = Math.abs(v);
+      if (a >= 100) return sign + '$' + Math.round(a).toLocaleString('en-US');
+      return sign + '$' + a.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      const sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function beehiivTierCost(subs) {
+      if (subs <= 2500) return { cost: 49, tier: 'Scale (up to 2.5K)' };
+      if (subs <= 10000) return { cost: 99, tier: 'Scale (up to 10K)' };
+      if (subs <= 25000) return { cost: 179, tier: 'Scale (up to 25K)' };
+      if (subs <= 50000) return { cost: 259, tier: 'Scale (up to 50K)' };
+      if (subs <= 100000) return { cost: 399, tier: 'Max (up to 100K)' };
+      const extraBlocks = Math.ceil((subs - 100000) / 50000);
+      return { cost: 399 + extraBlocks * 150, tier: 'Enterprise (' + Math.round(subs / 1000) + 'K)' };
+    }
+
+    function kitTierCost(subs) {
+      if (subs <= 1000) return { cost: 29, tier: 'Creator (up to 1K)' };
+      if (subs <= 3000) return { cost: 49, tier: 'Creator (up to 3K)' };
+      if (subs <= 10000) return { cost: 119, tier: 'Creator (up to 10K)' };
+      if (subs <= 25000) return { cost: 199, tier: 'Creator Pro (up to 25K)' };
+      if (subs <= 50000) return { cost: 319, tier: 'Creator Pro (up to 50K)' };
+      if (subs <= 100000) return { cost: 559, tier: 'Creator Pro (up to 100K)' };
+      const extraBlocks = Math.ceil((subs - 100000) / 50000);
+      return { cost: 559 + extraBlocks * 200, tier: 'Scale (' + Math.round(subs / 1000) + 'K)' };
+    }
+
+    function renderCumulativeChart(platforms) {
+      const W = 560, H = 220;
+      const padL = 66, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+      const maxY = Math.max(...platforms.map((p) => Math.max(0, p.netYr)), 1000) * 1.12;
+
+      const sx = (m) => padL + ((m - 1) / 11) * cw;
+      const sy = (v) => padT + ch - (Math.max(0, v) / maxY) * ch;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      for (let m = 1; m <= 12; m += 2) {
+        grid += `<text x="${sx(m).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M${m}</text>`;
+      }
+      grid += `<text x="${sx(12).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">M12</text>`;
+
+      const lines = platforms.map((p) => {
+        const pts = [];
+        for (let m = 1; m <= 12; m++) {
+          pts.push(`${sx(m).toFixed(1)},${sy(p.netMo * m).toFixed(1)}`);
+        }
+        const sw = p.isBest ? '3.2' : '2.2';
+        const dash = p.id === 'kit' ? ' stroke-dasharray="5 3"' : '';
+        return `<polyline points="${pts.join(' ')}" fill="none" stroke="${p.color}" stroke-width="${sw}"${dash} />
+                <circle cx="${sx(12).toFixed(1)}" cy="${sy(p.netYr).toFixed(1)}" r="${p.isBest ? 4.5 : 3.4}" fill="${p.color}" />`;
+      }).join('');
+
+      document.getElementById('netChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month cumulative net newsletter income comparing beehiiv, Kit, and Substack">
+          ${grid}
+          ${lines}
+        </svg>
+      `;
+    }
+
+    function update() {
+      const totalSubs = Math.max(100, Math.round(num(els.totalSubs, 2000)));
+      const paidConvPct = Math.min(50, Math.max(0, num(els.paidConvPct, 4.0)));
+      const monthlyPrice = Math.max(1, num(els.monthlyPrice, 8));
+      const issuesPerWeek = Math.max(0, num(els.issuesPerWeek, 1));
+      const openRatePct = Math.min(100, Math.max(1, num(els.openRatePct, 45)));
+      const sponsorCpm = Math.max(0, num(els.sponsorCpm, 25));
+      const adSlots = Math.max(0, num(els.adSlots, 1));
+
+      const substackFeePct = num(els.substackFeePct, 10);
+      const beehiivFeePct = num(els.beehiivFeePct, 0);
+      const kitMarkupPct = num(els.kitMarkupPct, 0.6);
+      const stripePct = num(els.stripePct, 2.9);
+      const stripeFixed = num(els.stripeFixed, 0.30);
+      const customBeehiivMo = num(els.customBeehiivMo, 0);
+
+      els.paidConvPctVal.textContent = paidConvPct.toFixed(1) + '%';
+
+      const paidSubs = Math.round(totalSubs * (paidConvPct / 100));
+      const grossSubMo = paidSubs * monthlyPrice;
+
+      const monthlyIssues = issuesPerWeek * 4.333;
+      const opensPerIssue = Math.round(totalSubs * (openRatePct / 100));
+      const sponsorPerIssue = (opensPerIssue / 1000) * sponsorCpm * adSlots;
+      const grossSponsorMo = sponsorPerIssue * monthlyIssues;
+      const grossTotalMo = grossSubMo + grossSponsorMo;
+
+      const stripeFeeMo = paidSubs > 0 ? (grossSubMo * (stripePct / 100) + paidSubs * stripeFixed) : 0;
+
+      // Substack
+      const subSaaS = 0;
+      const subRevFee = grossSubMo * (substackFeePct / 100);
+      const subTotalFeeMo = subSaaS + subRevFee + stripeFeeMo;
+      const subNetMo = grossTotalMo - subTotalFeeMo;
+
+      // beehiiv
+      const autoBee = beehiivTierCost(totalSubs);
+      const beeSaaS = customBeehiivMo > 0 ? customBeehiivMo : autoBee.cost;
+      const beeTierLabel = customBeehiivMo > 0 ? 'Custom plan' : autoBee.tier;
+      const beeRevFee = grossSubMo * (beehiivFeePct / 100);
+      const beeTotalFeeMo = beeSaaS + beeRevFee + stripeFeeMo;
+      const beeNetMo = grossTotalMo - beeTotalFeeMo;
+
+      // Kit
+      const autoKit = kitTierCost(totalSubs);
+      const kitSaaS = autoKit.cost;
+      const kitRevFee = grossSubMo * (kitMarkupPct / 100);
+      const kitTotalFeeMo = kitSaaS + kitRevFee + stripeFeeMo;
+      const kitNetMo = grossTotalMo - kitTotalFeeMo;
+
+      const rawPlatforms = [
+        {
+          id: 'beehiiv',
+          name: 'beehiiv',
+          detail: beeTierLabel + ' + ' + beehiivFeePct.toFixed(1) + '% cut',
+          saasMo: beeSaaS,
+          varFeeMo: beeRevFee + stripeFeeMo,
+          totalFeeMo: beeTotalFeeMo,
+          netMo: beeNetMo,
+          netYr: beeNetMo * 12,
+          feeYr: beeTotalFeeMo * 12,
+          color: '#059669'
+        },
+        {
+          id: 'kit',
+          name: 'Kit (ConvertKit)',
+          detail: autoKit.tier + ' + ' + (stripePct + kitMarkupPct).toFixed(1) + '% commerce',
+          saasMo: kitSaaS,
+          varFeeMo: kitRevFee + stripeFeeMo,
+          totalFeeMo: kitTotalFeeMo,
+          netMo: kitNetMo,
+          netYr: kitNetMo * 12,
+          feeYr: kitTotalFeeMo * 12,
+          color: '#2563eb'
+        },
+        {
+          id: 'substack',
+          name: 'Substack',
+          detail: '$0 SaaS + ' + substackFeePct.toFixed(1) + '% cut + Stripe',
+          saasMo: subSaaS,
+          varFeeMo: subRevFee + stripeFeeMo,
+          totalFeeMo: subTotalFeeMo,
+          netMo: subNetMo,
+          netYr: subNetMo * 12,
+          feeYr: subTotalFeeMo * 12,
+          color: '#d97706'
+        }
+      ];
+
+      const best = [...rawPlatforms].sort((a, b) => b.netYr - a.netYr)[0];
+      const platforms = rawPlatforms.map((p) => ({
+        ...p,
+        effFeePct: grossTotalMo > 0 ? (p.totalFeeMo / grossTotalMo) * 100 : 0,
+        isBest: p.id === best.id
+      }));
+
+      const beeVsSubYr = (beeNetMo - subNetMo) * 12;
+      const perSubSpread = monthlyPrice * ((substackFeePct - beehiivFeePct) / 100);
+      const breakEvenSubs = perSubSpread > 0 ? Math.ceil(beeSaaS / perSubSpread) : null;
+
+      document.getElementById('chip-paid-subs').textContent = paidSubs.toLocaleString('en-US');
+      document.getElementById('chip-opens').textContent = opensPerIssue.toLocaleString('en-US');
+      document.getElementById('chip-gross').textContent = fmtMoney(grossTotalMo) + '/mo';
+
+      document.getElementById('k-best-yr').textContent = fmtMoney(best.netYr) + '/yr';
+      document.getElementById('k-best-name').textContent = best.name + ' wins (' + fmtMoney(best.netMo) + '/mo net)';
+
+      document.getElementById('k-save-yr').textContent = (beeVsSubYr >= 0 ? '+' : '') + fmtMoney(beeVsSubYr) + '/yr';
+      document.getElementById('k-save-sub').textContent = beeVsSubYr >= 0
+        ? 'beehiiv saves ' + fmtMoney(beeVsSubYr / 12) + '/mo vs Substack'
+        : 'Substack saves ' + fmtMoney(Math.abs(beeVsSubYr) / 12) + '/mo at low paid scale';
+
+      document.getElementById('k-be-subs').textContent = breakEvenSubs ? breakEvenSubs.toLocaleString('en-US') + ' paid' : 'N/A';
+      document.getElementById('k-be-sub').textContent = breakEvenSubs
+        ? (paidSubs >= breakEvenSubs
+          ? 'Past break-even (+' + (paidSubs - breakEvenSubs).toLocaleString('en-US') + ' paid subs)'
+          : (breakEvenSubs - paidSubs).toLocaleString('en-US') + ' more paid subs needed')
+        : 'Adjust rev-share rates';
+
+      document.getElementById('k-gross-mo').textContent = fmtMoney(grossTotalMo) + '/mo';
+      document.getElementById('k-gross-split').textContent = fmtMoney(grossSubMo) + ' subs + ' + fmtMoney(grossSponsorMo) + ' ads';
+
+      const maxNet = Math.max(...platforms.map((p) => Math.max(0, p.netYr)), 1);
+      platforms.forEach((p) => {
+        const pct = Math.max(4, (Math.max(0, p.netYr) / maxNet) * 100);
+        document.getElementById('bar-' + p.id).style.width = pct.toFixed(1) + '%';
+        document.getElementById('val-' + p.id).textContent = fmtMoney(p.netYr) + '/yr';
+      });
+
+      const worst = [...platforms].sort((a, b) => a.netYr - b.netYr)[0];
+      document.getElementById('chartNote').textContent = '12-Mo Spread: ' + fmtMoney(best.netYr - worst.netYr) + ' (' + best.name + ' leads)';
+      renderCumulativeChart(platforms);
+
+      document.getElementById('compRows').innerHTML = platforms.map((p) => `
+        <tr class="${p.isBest ? 'row-best' : ''}">
+          <td><strong>${p.name}</strong><div style="font-size:11.5px;color:var(--muted);">${p.detail}</div></td>
+          <td class="num">${fmtMoney(p.saasMo)}</td>
+          <td class="num">${fmtMoney(p.varFeeMo)}</td>
+          <td class="num">${fmtMoney(p.feeYr)}</td>
+          <td class="num"><strong>${fmtMoney(p.netYr)}</strong></td>
+          <td class="num">${p.effFeePct.toFixed(1)}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('insightNote').textContent = paidSubs >= (breakEvenSubs || 0)
+        ? `Takeaway: At ${paidSubs.toLocaleString('en-US')} paid subscribers ($${monthlyPrice}/mo), Substack's ${substackFeePct}% cut costs ${fmtMoney(subRevFee * 12)}/yr in platform fees alone—${best.name} keeps ${fmtMoney(best.netYr - subNetMo * 12)}/yr more in your pocket.`
+        : `Takeaway: Below ${breakEvenSubs ? breakEvenSubs.toLocaleString('en-US') : 'break-even'} paid subscribers, Substack's $0 monthly plan minimizes fixed overhead until paid membership scales up.`;
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          total_subscribers: totalSubs,
+          paid_conversion_pct: paidConvPct,
+          paid_subscribers: paidSubs,
+          monthly_price_usd: monthlyPrice,
+          issues_per_week: issuesPerWeek,
+          open_rate_pct: openRatePct,
+          sponsor_cpm_usd: sponsorCpm,
+          ad_slots_per_issue: adSlots
+        },
+        revenue: {
+          monthly_subscription_gross_usd: Number(grossSubMo.toFixed(2)),
+          monthly_sponsorship_gross_usd: Number(grossSponsorMo.toFixed(2)),
+          monthly_total_gross_usd: Number(grossTotalMo.toFixed(2)),
+          annual_total_gross_usd: Number((grossTotalMo * 12).toFixed(2))
+        },
+        break_even_paid_subs_beehiiv_vs_substack: breakEvenSubs,
+        beehiiv_annual_savings_vs_substack_usd: Number(beeVsSubYr.toFixed(2)),
+        winner_platform: best.name,
+        comparison: platforms.map((p) => ({
+          platform: p.name,
+          saas_monthly_usd: Number(p.saasMo.toFixed(2)),
+          revshare_and_stripe_monthly_usd: Number(p.varFeeMo.toFixed(2)),
+          annual_fees_usd: Number(p.feeYr.toFixed(2)),
+          annual_net_income_usd: Number(p.netYr.toFixed(2)),
+          effective_fee_pct: Number(p.effFeePct.toFixed(2)),
+          is_winner: p.isBest
+        }))
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(els).forEach((k) => {
+        if (p[k] !== undefined) els[k].value = p[k];
+      });
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      return [
+        '## Newsletter Revenue & Platform Fee Comparison (2026)',
+        `- **Audience:** ${r.inputs.total_subscribers.toLocaleString('en-US')} subs (${r.inputs.paid_conversion_pct}% paid = **${r.inputs.paid_subscribers.toLocaleString('en-US')}** @ $${r.inputs.monthly_price_usd}/mo)`,
+        `- **Sponsorships:** ${r.inputs.issues_per_week} issues/wk, ${r.inputs.open_rate_pct}% open rate, $${r.inputs.sponsor_cpm_usd} CPM x ${r.inputs.ad_slots_per_issue} slot(s) = ${fmtMoney(r.revenue.monthly_sponsorship_gross_usd)}/mo`,
+        `- **Winner Platform:** ${r.winner_platform} | **beehiiv vs Substack Break-Even:** ${r.break_even_paid_subs_beehiiv_vs_substack} paid subs`,
+        `- **beehiiv Annual Savings vs Substack:** ${fmtMoney(r.beehiiv_annual_savings_vs_substack_usd)}/yr`,
+        '',
+        '| Platform | SaaS/Mo | Rev+Stripe/Mo | Annual Fees | Annual Net | Eff. Fee |',
+        '|---|---:|---:|---:|---:|---:|',
+        ...r.comparison.map((c) => `| ${c.platform}${c.is_winner ? ' (Best)' : ''} | ${fmtMoney(c.saas_monthly_usd)} | ${fmtMoney(c.revshare_and_stripe_monthly_usd)} | ${fmtMoney(c.annual_fees_usd)} | ${fmtMoney(c.annual_net_income_usd)} | ${c.effective_fee_pct}% |`)
+      ].join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => copyText(buildMarkdown(), 'Markdown summary'));
+    document.getElementById('btn-copy-json').addEventListener('click', () => copyText(JSON.stringify(lastResult, null, 2), 'JSON summary'));
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Platform', 'SaaS_Monthly_USD', 'RevShare_Stripe_Monthly_USD', 'Annual_Fees_USD', 'Annual_Net_Income_USD', 'Effective_Fee_Pct'],
+        ...r.comparison.map((c) => [c.platform, c.saas_monthly_usd, c.revshare_and_stripe_monthly_usd, c.annual_fees_usd, c.annual_net_income_usd, c.effective_fee_pct])
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'newsletter-fee-revenue-comparison-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        s: els.totalSubs.value,
+        c: els.paidConvPct.value,
+        p: els.monthlyPrice.value,
+        w: els.issuesPerWeek.value,
+        o: els.openRatePct.value,
+        cpm: els.sponsorCpm.value,
+        sl: els.adSlots.value
+      });
+      copyText(window.location.origin + window.location.pathname + '?' + params.toString(), 'Scenario URL');
+    });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('s')) {
+      if (q.get('s')) els.totalSubs.value = q.get('s');
+      if (q.get('c')) els.paidConvPct.value = q.get('c');
+      if (q.get('p')) els.monthlyPrice.value = q.get('p');
+      if (q.get('w')) els.issuesPerWeek.value = q.get('w');
+      if (q.get('o')) els.openRatePct.value = q.get('o');
+      if (q.get('cpm')) els.sponsorCpm.value = q.get('cpm');
+      if (q.get('sl')) els.adSlots.value = q.get('sl');
+      update();
+    } else {
+      applyPreset('indie');
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docker Container &amp; Hosting Cost Calculator (VPS vs Fly vs Railway)</title>
+  <meta name="description" content="Compare 2026 Docker container hosting costs across Self-Managed VPS (Hetzner/DO), Fly.io, Railway, and Render—with vCPU, RAM, egress, volumes, and PaaS math." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/docker-container-cloud-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="Docker Container &amp; App Hosting Cost Calculator (VPS vs Fly vs Railway)" />
+  <meta property="og:description" content="Estimate 2026 Fly.io vs Railway vs Render vs Self-Managed VPS Docker hosting bills across vCPU, RAM, outbound egress, persistent volumes, and uptime hours." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/docker-container-cloud-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Docker Container &amp; App Hosting Cost Calculator (VPS vs Fly vs Railway)" />
+  <meta name="twitter:description" content="Free client-side Docker container hosting cost calculator comparing Hetzner/DO VPS, Fly.io, Railway, and Render with PaaS management premium math." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .range-pill { min-width: 60px; text-align: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 8px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bar-row { grid-template-columns: 165px 1fr 98px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 120px 1fr 80px; } }
+    .bar-fill.purple { background: #7c3aed; }
+    .bar-fill.slate { background: #475569; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .upsell-hero { margin: 0 0 24px; background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 22px 24px; }
+    .upsell-hero h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .upsell-hero p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .hero-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .hero-pack { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(45, 212, 191, 0.50); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hero-pack.featured { background: rgba(20, 184, 166, 0.18); border-color: #2dd4bf; }
+    .hero-pack h3 { color: #ffffff; margin: 0 0 5px; font-size: 16px; }
+    .hero-pack p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .pack-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Docker Container & App Hosting Cost Calculator (VPS vs Fly vs Railway)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/docker-container-cloud-cost-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side Docker container hosting and PaaS vs VPS cloud bill estimator comparing Self-Managed VPS (Hetzner/DO), Fly.io, Railway, and Render across vCPU, RAM, egress, volumes, and daily uptime."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much cheaper is a self-managed Docker VPS (Hetzner/DO) than Fly.io, Railway, or Render in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On always-on multi-container stacks or high-RAM AI workers, a self-managed VPS running Docker Compose, Coolify, or Kamal typically cuts monthly infrastructure bills by 60% to 85% compared to metered PaaS platforms because RAM, vCPU, and terabytes of egress are bundled at commodity rates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do Fly.io or Railway beat an always-on VPS on cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fly.io auto-stop machines and Railway per-second usage billing excel for low-traffic side projects, staging environments, or bursty workers that run fewer than 8 to 12 hours per day—where paying zero for idle hours plus zero DevOps maintenance beats managing a VPS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What hidden charges cause Docker PaaS cloud bills to spike unexpectedly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three items drive most PaaS surprises: high-RAM containers billed 24/7 (such as 16 GB Python/AI workers), persistent volume attachments billed at $0.15 to $0.25/GB/month, and outbound egress transfer billed at $0.02 to $0.10/GB once free allowances run out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this Docker container hosting cost calculator upload my architecture specs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every compute, volume, egress formula, SVG scaling chart, CSV download, and JSON or Markdown summary executes 100% locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="docker-container-cloud-cost-calculator.html" class="active">Docker Cost</a>
+        <a href="newsletter-monetization-beehiiv-roi-calculator.html">Newsletter ROI</a>
+        <a href="static-site-hosting-bandwidth-cost-calculator.html">Jamstack Cost</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Cloud FinOps &middot; Docker PaaS vs. Self-Managed VPS &middot; 100% Client-Side</span>
+      <h1>Docker Container &amp; App Hosting Cost Calculator (VPS vs Fly vs Railway)</h1>
+      <p class="lead">Run a transparent <strong>Fly.io vs. Railway vs. Render vs. VPS cost calculator</strong> for <strong>2026 Docker container hosting pricing</strong>. Compare compute, persistent volumes, outbound egress, and the exact <strong>PaaS management premium</strong> in seconds.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Container Workload &amp; Uptime Specs</h2>
+        <div class="preset-bar" role="group" aria-label="Docker workload presets">
+          <button type="button" class="pill-btn active" data-preset="solo">Solo Side Project</button>
+          <button type="button" class="pill-btn" data-preset="startup">Startup Microservices</button>
+          <button type="button" class="pill-btn" data-preset="aiworker">High-Memory AI Worker</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="containers">Containers / Services</label>
+            <input id="containers" type="number" min="1" max="200" step="1" value="2" />
+          </div>
+          <div class="field">
+            <label for="vcpuPer">vCPU per Container</label>
+            <input id="vcpuPer" type="number" min="0.25" max="64" step="0.25" value="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ramPer">RAM per Container (GB)</label>
+            <input id="ramPer" type="number" min="0.25" max="256" step="0.25" value="1" />
+          </div>
+          <div class="field">
+            <label for="egressGb">Outbound Bandwidth / Mo (GB)</label>
+            <input id="egressGb" type="number" min="0" max="200000" step="50" value="150" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="volumeGb">Total Persistent Volume Storage (GB) <small>(DBs, uploads, caches)</small></label>
+          <input id="volumeGb" type="number" min="0" max="50000" step="10" value="10" />
+        </div>
+
+        <div class="field">
+          <label for="hoursPerDay">Daily Active Uptime (Hours / Day) <small>(Fly/Railway scale down when idle)</small></label>
+          <div class="range-wrap">
+            <input id="hoursPerDay" type="range" min="1" max="24" step="1" value="12" />
+            <span class="range-pill" id="hoursPerDayVal">12h/day</span>
+          </div>
+        </div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Total Fleet: <strong id="chip-fleet">2 vCPU &middot; 2 GB RAM</strong></span>
+          <span class="vol-chip">Duty Cycle: <strong id="chip-duty">50%</strong></span>
+          <span class="vol-chip">Egress + Disk: <strong id="chip-io">150 GB / 10 GB</strong></span>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 VPS, Fly.io, Railway &amp; Render Unit Rates</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="vpsCpuMo">VPS Rate ($ / vCPU / mo)</label>
+              <input id="vpsCpuMo" type="number" min="0.5" max="30" step="0.1" value="1.80" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="vpsRamMo">VPS Rate ($ / GB RAM / mo)</label>
+              <input id="vpsRamMo" type="number" min="0.2" max="20" step="0.1" value="0.90" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="flyCpuMo">Fly.io 24/7 ($ / vCPU / mo)</label>
+              <input id="flyCpuMo" type="number" min="1" max="80" step="0.5" value="6.50" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="flyRamMo">Fly.io 24/7 ($ / GB RAM / mo)</label>
+              <input id="flyRamMo" type="number" min="1" max="40" step="0.5" value="5.00" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="railwayCpuMo">Railway 24/7 ($ / vCPU / mo)</label>
+              <input id="railwayCpuMo" type="number" min="1" max="80" step="1" value="20" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="railwayRamMo">Railway 24/7 ($ / GB RAM / mo)</label>
+              <input id="railwayRamMo" type="number" min="1" max="40" step="1" value="10" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="renderCpuMo">Render 24/7 ($ / vCPU / mo)</label>
+              <input id="renderCpuMo" type="number" min="1" max="80" step="1" value="14" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="renderRamMo">Render 24/7 ($ / GB RAM / mo)</label>
+              <input id="renderRamMo" type="number" min="1" max="40" step="1" value="11" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>4-Way Cloud Bill &amp; PaaS Premium Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Lowest Monthly Cost</div>
+            <div class="kpi-val" id="k-low-mo">$0</div>
+            <div class="kpi-sub" id="k-low-name">Self-Managed VPS</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Lowest Managed PaaS</div>
+            <div class="kpi-val" id="k-paas-mo">$0</div>
+            <div class="kpi-sub" id="k-paas-name">Fly.io / Railway / Render</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Annual VPS Savings</div>
+            <div class="kpi-val" id="k-save-yr">$0</div>
+            <div class="kpi-sub" id="k-save-sub">vs highest PaaS bill</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">PaaS Mgmt Premium</div>
+            <div class="kpi-val" id="k-premium">$0/mo</div>
+            <div class="kpi-sub" id="k-premium-sub">lowest PaaS minus VPS</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px;">Monthly Infrastructure Bill Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>VPS (Hetzner/DO)</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-vps" style="width:18%"></div></div>
+            <strong id="val-vps">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Fly.io (Auto-Stop)</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-fly" style="width:45%"></div></div>
+            <strong id="val-fly">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Railway (Usage)</span>
+            <div class="bar-track"><div class="bar-fill purple" id="bar-railway" style="width:65%"></div></div>
+            <strong id="val-railway">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Render (Always-On)</span>
+            <div class="bar-track"><div class="bar-fill warn" id="bar-render" style="width:85%"></div></div>
+            <strong id="val-render">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Workload Scaling Curve (0.5&times; to 4&times; Fleet Size)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="scaleChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>Self-Managed VPS</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>Fly.io</span>
+            <span><span class="leg-dot" style="background:#7c3aed;"></span>Railway</span>
+            <span><span class="leg-dot" style="background:#d97706;"></span>Render</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Monthly &amp; 12-Month Cost Table</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Hosting Platform</th>
+                <th class="num">Compute/Mo</th>
+                <th class="num">Egress+Disk</th>
+                <th class="num">Monthly</th>
+                <th class="num">12-Month</th>
+                <th class="num">vs VPS</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="opsNote"></p>
+      </div>
+    </section>
+
+    <section class="upsell-hero">
+      <div class="pack-tag">Essential DevOps &amp; FinOps CLI Packs &middot; Zero Subscriptions &middot; Offline Python 3.10+</div>
+      <h2>Lock Down Docker Compose Secrets, AI API Spend &amp; Deploy SEO Before Shipping</h2>
+      <p class="sub">Whether you deploy on Hetzner VPS with Docker Compose or ship straight to Fly.io, Railway, and Render, audit your config files and logs locally before a leaked key or runaway agent hits production.</p>
+      <div class="hero-trio">
+        <div class="hero-pack featured">
+          <div>
+            <div class="pack-tag">Featured &middot; Offline Desk Pack #6 &middot; $6.99 One-Time</div>
+            <h3>.env, Docker &amp; CI Secret Auditor CLI</h3>
+            <p>Scan <code>.env</code>, <code>.env.example</code>, <code>docker-compose.yml</code>, GitHub Actions &amp; <code>config.json</code> offline. Auto-masks leaked cloud/API secrets, catches key drift, and flags <code>DEBUG=true</code> / <code>localhost</code> prod hazards with <code>--strict</code> CI exit code 2.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Docker/Env CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #4 &middot; $7.99 One-Time</div>
+            <h3>AI Agent &amp; LLM Cost Auditor CLI</h3>
+            <p>Running containerized AI workers? Audit OpenAI, Anthropic, and Gemini JSONL/CSV logs offline to catch runaway retry loops and 0% prompt-cache leaks before the invoice hits.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 LLM CLI ($7.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #5 &middot; $5.99 One-Time</div>
+            <h3>Static Site &amp; Markdown SEO Auditor CLI</h3>
+            <p>Gate your marketing site and docs containers in CI: verify title/meta lengths, canonicals, OpenGraph, JSON-LD syntax, and broken internal links offline.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 SEO CLI ($5.99) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">More Offline Desk Packs (#1&ndash;#3) &amp; DevRel / Product Launch Partners</div>
+      <h2 style="margin:0 0 6px;">Offline QA Utilities &amp; Recommended Partner Stack</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Complement lean Docker infrastructure with local data/i18n QA tools and fast partner utilities for launch videos, voice docs, and beta waitlists.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>Offline Desk Packs #1&ndash;#3</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Pack #1 SRT QA ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Pack #2 CSV QA ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Pack #3 JSON i18n ($7.99)</a>.
+            </p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Get Pack #3 i18n ($7.99) &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>ElevenLabs &mdash; AI Voice Agents &amp; Docs</h4>
+            <p>Power low-latency voice APIs inside your Docker workers or narrate developer walkthroughs across 29+ languages.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>OpusClip &mdash; Product Launch Demo Clips</h4>
+            <p>Slice long technical demos, architecture walkthroughs, and release streams into captioned vertical clips automatically.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Tally &mdash; Beta Waitlists &amp; Bug Intake</h4>
+            <p>Collect developer beta signups, enterprise hosting inquiries, and structured bug reports for free&mdash;50% off Pro for 3 months.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>Fly.io vs. Railway vs. Render vs. Self-Managed VPS: 2026 Docker Pricing Guide</h2>
+      <p>Choosing between a managed container PaaS and a self-managed VPS (running Docker Compose, Coolify, or Kamal) comes down to the <strong>PaaS Management Premium</strong>: how many dollars per month you pay to avoid OS patching, reverse-proxy setup, backups, and container scheduling.</p>
+      <ul>
+        <li><strong>Self-Managed VPS (Hetzner / DigitalOcean):</strong> Lowest raw compute and bandwidth economics by a wide margin. Packing 6 microservices or 64 GB of AI worker RAM onto dedicated VPS nodes routinely costs 65% to 85% less than per-container PaaS pricing, with generous 2 TB to 20 TB egress allowances.</li>
+        <li><strong>Fly.io:</strong> Standout choice for globally distributed containers and bursty workloads. Because Fly Machines auto-stop on idle and bill per second of active compute, a 12-hour/day side project stays remarkably inexpensive while keeping multi-region Anycast routing.</li>
+        <li><strong>Railway:</strong> Frictionless Git-to-Docker deployment with pure usage-based vCPU ($20/vCPU-mo 24/7) and RAM ($10/GB-mo 24/7) billing. Great developer velocity for small startups, though always-on high-RAM workers escalate rapidly.</li>
+        <li><strong>Render:</strong> Predictable always-on container tiers with managed Postgres and blueprint YAML deploys, plus seat fees on Team plans and $0.10/GB egress overages past 100 GB/month.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How much cheaper is a self-managed Docker VPS (Hetzner/DO) than Fly.io, Railway, or Render in 2026?</h3>
+        <p>For 24/7 microservices or high-memory AI workers, self-managed VPS nodes commonly save 60% to 85% ($2,500 to $10,000+ per year) compared to metered PaaS compute, volumes, and outbound egress charges.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When do Fly.io or Railway beat an always-on VPS on cost?</h3>
+        <p>When workloads run intermittently (such as 4 to 12 hours/day), Fly.io auto-stop machines and Railway per-second billing eliminate idle waste and zero out sysadmin overhead—making a $10&ndash;$35/month PaaS bill a bargain vs. engineering hours.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What hidden charges cause Docker PaaS cloud bills to spike unexpectedly?</h3>
+        <p>High-RAM containers running 24/7 (like headless Chromium, embedding workers, or Redis), persistent storage volumes billed at $0.15&ndash;$0.25/GB/mo, and outbound egress at $0.02&ndash;$0.10/GB are the top three surprise bill drivers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this Docker container hosting cost calculator upload my architecture specs?</h3>
+        <p>No. All pricing formulas, scaling charts, CSV downloads, and Markdown/JSON summaries run 100% locally in your browser with zero server calls.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related Cloud FinOps &amp; DevOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="static-site-hosting-bandwidth-cost-calculator.html">Static Site Hosting Cost<small>Cloudflare vs Vercel vs Netlify</small></a>
+        <a class="cross-link" href="cloud-hosting-cost-comparator.html">Cloud Hosting Comparator<small>AWS vs Vercel vs Hetzner TCO</small></a>
+        <a class="cross-link" href="cloud-gpu-cost-calculator.html">Cloud GPU Cost Calculator<small>H100/A100/L40S vs Serverless API</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Catch Docker/CI key leaks locally</small></a>
+        <a class="cross-link" href="newsletter-monetization-beehiiv-roi-calculator.html">Newsletter Fee &amp; ROI<small>Substack vs beehiiv vs Kit</small></a>
+        <a class="cross-link" href="index.html">All 30 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational cloud estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      solo: {
+        label: 'Solo Side Project',
+        containers: 2,
+        vcpuPer: 1,
+        ramPer: 1,
+        egressGb: 150,
+        volumeGb: 10,
+        hoursPerDay: 12,
+        vpsCpuMo: 1.80,
+        vpsRamMo: 0.90,
+        flyCpuMo: 6.50,
+        flyRamMo: 5.00,
+        railwayCpuMo: 20,
+        railwayRamMo: 10,
+        renderCpuMo: 14,
+        renderRamMo: 11
+      },
+      startup: {
+        label: 'Startup Microservices',
+        containers: 6,
+        vcpuPer: 2,
+        ramPer: 4,
+        egressGb: 1200,
+        volumeGb: 120,
+        hoursPerDay: 24,
+        vpsCpuMo: 1.80,
+        vpsRamMo: 0.90,
+        flyCpuMo: 6.50,
+        flyRamMo: 5.00,
+        railwayCpuMo: 20,
+        railwayRamMo: 10,
+        renderCpuMo: 14,
+        renderRamMo: 11
+      },
+      aiworker: {
+        label: 'High-Memory AI Worker',
+        containers: 4,
+        vcpuPer: 4,
+        ramPer: 16,
+        egressGb: 2500,
+        volumeGb: 400,
+        hoursPerDay: 18,
+        vpsCpuMo: 1.80,
+        vpsRamMo: 0.90,
+        flyCpuMo: 6.50,
+        flyRamMo: 5.00,
+        railwayCpuMo: 20,
+        railwayRamMo: 10,
+        renderCpuMo: 14,
+        renderRamMo: 11
+      }
+    };
+
+    const els = {
+      containers: document.getElementById('containers'),
+      vcpuPer: document.getElementById('vcpuPer'),
+      ramPer: document.getElementById('ramPer'),
+      egressGb: document.getElementById('egressGb'),
+      volumeGb: document.getElementById('volumeGb'),
+      hoursPerDay: document.getElementById('hoursPerDay'),
+      hoursPerDayVal: document.getElementById('hoursPerDayVal'),
+      vpsCpuMo: document.getElementById('vpsCpuMo'),
+      vpsRamMo: document.getElementById('vpsRamMo'),
+      flyCpuMo: document.getElementById('flyCpuMo'),
+      flyRamMo: document.getElementById('flyRamMo'),
+      railwayCpuMo: document.getElementById('railwayCpuMo'),
+      railwayRamMo: document.getElementById('railwayRamMo'),
+      renderCpuMo: document.getElementById('renderCpuMo'),
+      renderRamMo: document.getElementById('renderRamMo')
+    };
+
+    let activePreset = 'solo';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      const sign = v < 0 ? '-' : '';
+      const a = Math.abs(v);
+      if (a >= 100) return sign + '$' + Math.round(a).toLocaleString('en-US');
+      return sign + '$' + a.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      const sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function computeAtScale(scaleMult, cfg) {
+      const totalCpu = cfg.containers * cfg.vcpuPer * scaleMult;
+      const totalRam = cfg.containers * cfg.ramPer * scaleMult;
+      const egressGb = cfg.egressGb * scaleMult;
+      const volumeGb = cfg.volumeGb * scaleMult;
+      const duty = cfg.hoursPerDay / 24;
+      const effContainers = Math.max(1, Math.round(cfg.containers * scaleMult));
+
+      // 1. Self-Managed VPS (Hetzner / DO baseline, always-on nodes + 25% headroom for Docker bin-packing, min $4.50)
+      const vpsCompute = Math.max(4.50, (totalCpu * cfg.vpsCpuMo + totalRam * cfg.vpsRamMo) * 1.15);
+      // Generous included egress (2,000 GB baseline, $0.005/GB above) + $0.05/GB block storage
+      const vpsIo = Math.max(0, egressGb - 2000) * 0.005 + volumeGb * 0.05;
+      const vpsTotal = vpsCompute + vpsIo;
+
+      // 2. Fly.io (per-second compute scaled by active hours, $0.02/GB egress past 100GB, $0.15/GB NVMe volume)
+      const flyCompute = (totalCpu * cfg.flyCpuMo + totalRam * cfg.flyRamMo) * duty;
+      const flyIo = Math.max(0, egressGb - 100) * 0.02 + volumeGb * 0.15;
+      const flyTotal = flyCompute + flyIo;
+
+      // 3. Railway (usage-based $20/vCPU-mo + $10/GB-mo scaled by active hours, $5 Hobby or $20 Pro plan fee, $0.05/GB egress, $0.25/GB volume)
+      const railwayPlan = effContainers > 3 || totalRam > 8 ? 20 : 5;
+      const railwayCompute = railwayPlan + (totalCpu * cfg.railwayCpuMo + totalRam * cfg.railwayRamMo) * duty;
+      const railwayIo = egressGb * 0.05 + volumeGb * 0.25;
+      const railwayTotal = railwayCompute + railwayIo;
+
+      // 4. Render (always-on container tiers 24/7, $19/mo Pro workspace if >2 services, $0.10/GB egress past 100GB, $0.25/GB persistent disk)
+      const renderPlan = effContainers > 2 ? 19 : 0;
+      const renderCompute = renderPlan + Math.max(7 * effContainers, totalCpu * cfg.renderCpuMo + totalRam * cfg.renderRamMo);
+      const renderIo = Math.max(0, egressGb - 100) * 0.10 + volumeGb * 0.25;
+      const renderTotal = renderCompute + renderIo;
+
+      return {
+        vps: { id: 'vps', name: 'Self-Managed VPS (Hetzner/DO)', note: 'Always-on Docker / Coolify / Kamal', compute: vpsCompute, io: vpsIo, total: vpsTotal, color: '#059669' },
+        fly: { id: 'fly', name: 'Fly.io', note: 'Auto-stop machines (' + cfg.hoursPerDay + 'h/d billed)', compute: flyCompute, io: flyIo, total: flyTotal, color: '#2563eb' },
+        railway: { id: 'railway', name: 'Railway', note: 'Usage-metered (' + (railwayPlan === 20 ? 'Pro $20' : 'Hobby $5') + ')', compute: railwayCompute, io: railwayIo, total: railwayTotal, color: '#7c3aed' },
+        render: { id: 'render', name: 'Render', note: 'Always-on instances' + (renderPlan > 0 ? ' + Pro $19' : ''), compute: renderCompute, io: renderIo, total: renderTotal, color: '#d97706' }
+      };
+    }
+
+    function renderScaleChart(cfg) {
+      const mults = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+      const pts = { vps: [], fly: [], railway: [], render: [] };
+      let maxY = 50;
+
+      mults.forEach((m) => {
+        const r = computeAtScale(m, cfg);
+        Object.keys(pts).forEach((k) => {
+          pts[k].push({ x: m, y: r[k].total });
+          maxY = Math.max(maxY, r[k].total);
+        });
+      });
+      maxY = maxY * 1.12;
+
+      const W = 560, H = 220;
+      const padL = 62, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+
+      const sx = (m) => padL + ((m - 0.5) / 3.5) * cw;
+      const sy = (v) => padT + ch - (v / maxY) * ch;
+      const toPath = (arr) => arr.map((pt, i) => (i === 0 ? 'M' : 'L') + sx(pt.x).toFixed(1) + ',' + sy(pt.y).toFixed(1)).join(' ');
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      [0.5, 1, 2, 3, 4].forEach((m) => {
+        grid += `<text x="${sx(m).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">${m}&times;</text>`;
+      });
+
+      const curX = sx(1.0).toFixed(1);
+      const marker = `
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${H - padB}" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="1.3" />
+        <rect x="${(parseFloat(curX) - 34).toFixed(1)}" y="${padT + 2}" width="68" height="17" rx="4" fill="#0f172a" />
+        <text x="${curX}" y="${padT + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Current 1&times;</text>
+      `;
+
+      document.getElementById('scaleChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Docker container hosting monthly cost scaling curve from 0.5x to 4x fleet size across VPS, Fly.io, Railway, and Render">
+          ${grid}
+          <path d="${toPath(pts.render)}" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="${toPath(pts.railway)}" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="${toPath(pts.fly)}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="${toPath(pts.vps)}" fill="none" stroke="#059669" stroke-width="2.8" stroke-linejoin="round" />
+          ${marker}
+        </svg>
+      `;
+    }
+
+    function update() {
+      const cfg = {
+        containers: Math.max(1, Math.round(num(els.containers, 2))),
+        vcpuPer: Math.max(0.25, num(els.vcpuPer, 1)),
+        ramPer: Math.max(0.25, num(els.ramPer, 1)),
+        egressGb: Math.max(0, num(els.egressGb, 150)),
+        volumeGb: Math.max(0, num(els.volumeGb, 10)),
+        hoursPerDay: Math.min(24, Math.max(1, Math.round(num(els.hoursPerDay, 12)))),
+        vpsCpuMo: num(els.vpsCpuMo, 1.80),
+        vpsRamMo: num(els.vpsRamMo, 0.90),
+        flyCpuMo: num(els.flyCpuMo, 6.50),
+        flyRamMo: num(els.flyRamMo, 5.00),
+        railwayCpuMo: num(els.railwayCpuMo, 20),
+        railwayRamMo: num(els.railwayRamMo, 10),
+        renderCpuMo: num(els.renderCpuMo, 14),
+        renderRamMo: num(els.renderRamMo, 11)
+      };
+
+      els.hoursPerDayVal.textContent = cfg.hoursPerDay + 'h/day';
+
+      const totalCpu = cfg.containers * cfg.vcpuPer;
+      const totalRam = cfg.containers * cfg.ramPer;
+      const dutyPct = Math.round((cfg.hoursPerDay / 24) * 100);
+
+      document.getElementById('chip-fleet').textContent = `${totalCpu} vCPU \u00b7 ${totalRam} GB RAM`;
+      document.getElementById('chip-duty').textContent = dutyPct + '%';
+      document.getElementById('chip-io').textContent = `${cfg.egressGb.toLocaleString('en-US')} GB / ${cfg.volumeGb.toLocaleString('en-US')} GB`;
+
+      const res = computeAtScale(1.0, cfg);
+      const list = [res.vps, res.fly, res.railway, res.render];
+      const paasList = [res.fly, res.railway, res.render];
+
+      const sorted = [...list].sort((a, b) => a.total - b.total);
+      const winner = sorted[0];
+      const highest = sorted[sorted.length - 1];
+      const lowestPaas = [...paasList].sort((a, b) => a.total - b.total)[0];
+      const avgPaasMo = paasList.reduce((acc, p) => acc + p.total, 0) / paasList.length;
+
+      const paasPremiumMo = lowestPaas.total - res.vps.total;
+      const yrSaveVsMax = (highest.total - res.vps.total) * 12;
+      const yrSaveVsAvgPaas = (avgPaasMo - res.vps.total) * 12;
+      const eqOpsHrs = Math.max(0, paasPremiumMo / 85);
+
+      document.getElementById('k-low-mo').textContent = fmtMoney(winner.total) + '/mo';
+      document.getElementById('k-low-name').textContent = winner.name.split(' (')[0] + ' (' + fmtMoney(winner.total * 12) + '/yr)';
+
+      document.getElementById('k-paas-mo').textContent = fmtMoney(lowestPaas.total) + '/mo';
+      document.getElementById('k-paas-name').textContent = lowestPaas.name + ' (' + fmtMoney(lowestPaas.total * 12) + '/yr)';
+
+      document.getElementById('k-save-yr').textContent = fmtMoney(Math.max(0, yrSaveVsMax)) + '/yr';
+      document.getElementById('k-save-sub').textContent = 'vs ' + highest.name + ' (' + fmtMoney(Math.max(0, yrSaveVsAvgPaas)) + ' vs avg PaaS)';
+
+      document.getElementById('k-premium').textContent = (paasPremiumMo >= 0 ? '+' : '') + fmtMoney(paasPremiumMo) + '/mo';
+      document.getElementById('k-premium-sub').textContent = paasPremiumMo > 0
+        ? lowestPaas.name + ' vs VPS (~' + eqOpsHrs.toFixed(1) + ' DevOps hrs @ $85/hr)'
+        : lowestPaas.name + ' beats VPS at ' + cfg.hoursPerDay + 'h/day!';
+
+      const maxBar = Math.max(...list.map((p) => p.total), 1);
+      list.forEach((p) => {
+        document.getElementById('bar-' + p.id).style.width = Math.max(4, (p.total / maxBar) * 100).toFixed(1) + '%';
+        document.getElementById('val-' + p.id).textContent = fmtMoney(p.total) + '/mo';
+      });
+
+      document.getElementById('chartNote').textContent = '4x Scale Spread: ' + fmtMoney((computeAtScale(4.0, cfg).render.total - computeAtScale(4.0, cfg).vps.total)) + '/mo';
+      renderScaleChart(cfg);
+
+      document.getElementById('compRows').innerHTML = list.map((p) => {
+        const isBest = p.id === winner.id;
+        const delta = p.total - res.vps.total;
+        const vsLabel = p.id === 'vps'
+          ? '<span class="tag win">Baseline</span>'
+          : (delta <= 0
+            ? '<span class="tag win">' + fmtMoney(delta) + '/mo</span>'
+            : '<span class="tag">+' + fmtMoney(delta) + '/mo</span>');
+        return `<tr class="${isBest ? 'row-best' : ''}">
+          <td><strong>${p.name}</strong><div style="font-size:11.5px;color:var(--muted);">${p.note}</div></td>
+          <td class="num">${fmtMoney(p.compute)}</td>
+          <td class="num">${fmtMoney(p.io)}</td>
+          <td class="num"><strong>${fmtExact(p.total)}</strong></td>
+          <td class="num">${fmtMoney(p.total * 12)}</td>
+          <td class="num">${vsLabel}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('opsNote').textContent = paasPremiumMo <= 45
+        ? `Ops Verdict: The managed PaaS premium (${fmtMoney(Math.max(0, paasPremiumMo))}/mo on ${lowestPaas.name}) is worth less than ~${Math.max(0.5, eqOpsHrs).toFixed(1)} hours of engineer maintenance—stay on PaaS until traffic scales.`
+        : `Ops Verdict: You pay +${fmtMoney(paasPremiumMo)}/mo (+${fmtMoney(paasPremiumMo * 12)}/yr) on ${lowestPaas.name} (and +${fmtMoney(highest.total - res.vps.total)}/mo on ${highest.name}) above a self-managed Docker VPS—a strong candidate for Coolify/Kamal migration.`;
+
+      lastResult = {
+        preset: activePreset,
+        inputs: {
+          containers: cfg.containers,
+          vcpu_per_container: cfg.vcpuPer,
+          ram_gb_per_container: cfg.ramPer,
+          total_vcpu: totalCpu,
+          total_ram_gb: totalRam,
+          monthly_egress_gb: cfg.egressGb,
+          persistent_volume_gb: cfg.volumeGb,
+          daily_uptime_hours: cfg.hoursPerDay
+        },
+        summary: {
+          lowest_cost_platform: winner.name,
+          lowest_monthly_usd: Number(winner.total.toFixed(2)),
+          lowest_paas_platform: lowestPaas.name,
+          lowest_paas_monthly_usd: Number(lowestPaas.total.toFixed(2)),
+          paas_management_premium_monthly_usd: Number(paasPremiumMo.toFixed(2)),
+          annual_vps_savings_vs_highest_paas_usd: Number(Math.max(0, yrSaveVsMax).toFixed(2))
+        },
+        comparison: list.map((p) => ({
+          platform: p.name,
+          compute_monthly_usd: Number(p.compute.toFixed(2)),
+          egress_and_volume_monthly_usd: Number(p.io.toFixed(2)),
+          monthly_total_usd: Number(p.total.toFixed(2)),
+          annual_total_usd: Number((p.total * 12).toFixed(2)),
+          monthly_delta_vs_vps_usd: Number((p.total - res.vps.total).toFixed(2)),
+          is_lowest: p.id === winner.id
+        }))
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(els).forEach((k) => {
+        if (p[k] !== undefined) els[k].value = p[k];
+      });
+      document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast('Copy ready (clipboard blocked in preview).'));
+      } else {
+        showToast('Clipboard API unavailable in this browser.');
+      }
+    }
+
+    function buildMarkdown() {
+      const r = lastResult;
+      return [
+        '## Docker Container & App Hosting Cost Comparison (2026)',
+        `- **Workload:** ${r.inputs.containers} containers (${r.inputs.total_vcpu} vCPU, ${r.inputs.total_ram_gb} GB RAM), ${r.inputs.monthly_egress_gb} GB egress, ${r.inputs.persistent_volume_gb} GB volumes, ${r.inputs.daily_uptime_hours}h/day uptime`,
+        `- **Lowest Overall:** ${r.summary.lowest_cost_platform} (${fmtExact(r.summary.lowest_monthly_usd)}/mo)`,
+        `- **Lowest Managed PaaS:** ${r.summary.lowest_paas_platform} (${fmtExact(r.summary.lowest_paas_monthly_usd)}/mo | PaaS premium: ${fmtMoney(r.summary.paas_management_premium_monthly_usd)}/mo)`,
+        `- **Annual VPS Savings vs Highest PaaS:** ${fmtMoney(r.summary.annual_vps_savings_vs_highest_paas_usd)}/yr`,
+        '',
+        '| Platform | Compute/Mo | Egress+Disk | Monthly | 12-Month | vs VPS |',
+        '|---|---:|---:|---:|---:|---:|',
+        ...r.comparison.map((c) => `| ${c.platform}${c.is_lowest ? ' (Lowest)' : ''} | ${fmtMoney(c.compute_monthly_usd)} | ${fmtMoney(c.egress_and_volume_monthly_usd)} | ${fmtExact(c.monthly_total_usd)} | ${fmtMoney(c.annual_total_usd)} | ${c.monthly_delta_vs_vps_usd === 0 ? 'Baseline' : fmtMoney(c.monthly_delta_vs_vps_usd)} |`)
+      ].join('\n');
+    }
+
+    document.querySelectorAll('.preset-bar .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => copyText(buildMarkdown(), 'Markdown summary'));
+    document.getElementById('btn-copy-json').addEventListener('click', () => copyText(JSON.stringify(lastResult, null, 2), 'JSON summary'));
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const r = lastResult;
+      const rows = [
+        ['Platform', 'Compute_Monthly_USD', 'Egress_Volume_Monthly_USD', 'Monthly_Total_USD', 'Annual_Total_USD', 'Delta_vs_VPS_USD'],
+        ...r.comparison.map((c) => [c.platform, c.compute_monthly_usd, c.egress_and_volume_monthly_usd, c.monthly_total_usd, c.annual_total_usd, c.monthly_delta_vs_vps_usd])
+      ];
+      const csv = rows.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'docker-container-cloud-cost-2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const params = new URLSearchParams({
+        n: els.containers.value,
+        c: els.vcpuPer.value,
+        r: els.ramPer.value,
+        e: els.egressGb.value,
+        v: els.volumeGb.value,
+        h: els.hoursPerDay.value
+      });
+      copyText(window.location.origin + window.location.pathname + '?' + params.toString(), 'Scenario URL');
+    });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('n')) {
+      if (q.get('n')) els.containers.value = q.get('n');
+      if (q.get('c')) els.vcpuPer.value = q.get('c');
+      if (q.get('r')) els.ramPer.value = q.get('r');
+      if (q.get('e')) els.egressGb.value = q.get('e');
+      if (q.get('v')) els.volumeGb.value = q.get('v');
+      if (q.get('h')) els.hoursPerDay.value = q.get('h');
+      update();
+    } else {
+      applyPreset('solo');
+    }
+  })();
+  </script>
+</body>
+</html>
