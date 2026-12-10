@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Client-Side SEO Meta, OpenGraph &amp; JSON-LD Auditor (2026)</title>
+  <meta name="description" content="Audit HTML title pixel width, meta description, canonical, OpenGraph, Twitter Cards, JSON-LD syntax, H1 headings, and image alt tags 100% locally in-browser." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/seo-meta-jsonld-auditor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Client-Side SEO Meta, OpenGraph &amp; JSON-LD Auditor (2026)" />
+  <meta property="og:description" content="Paste HTML or meta blocks to validate title pixel width, canonical, OpenGraph/Twitter tags, JSON-LD schema syntax, H1/alt health, and Google SERP preview locally." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/seo-meta-jsonld-auditor.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Client-Side SEO Meta, OpenGraph &amp; JSON-LD Auditor (2026)" />
+  <meta name="twitter:description" content="Browser-only HTML SEO meta, OpenGraph, Twitter Card, and JSON-LD schema validator with live Google SERP preview and JSON report export." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    textarea.code-box {
+      width: 100%;
+      min-height: 270px;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #0f172a;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+    textarea.code-box:focus { outline: 2px solid rgba(5, 150, 105, 0.35); border-color: var(--accent); }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    @media (max-width: 760px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    .preview-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin: 18px 0; }
+    @media (max-width: 860px) { .preview-grid { grid-template-columns: 1fr; } }
+    .serp-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: Arial, sans-serif;
+    }
+    .serp-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .serp-site { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .serp-fav {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #ecfdf5; border: 1px solid #a7f3d0;
+      color: #047857; font-weight: 700; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto;
+    }
+    .serp-domain { font-size: 13px; color: #202124; line-height: 1.2; }
+    .serp-url { font-size: 12px; color: #4d5156; line-height: 1.2; word-break: break-all; }
+    .serp-title {
+      font-size: 20px; line-height: 1.3; color: #1a0dab; font-weight: 400;
+      margin: 4px 0 4px; word-break: break-word;
+    }
+    .serp-desc { font-size: 14px; line-height: 1.55; color: #4d5156; word-break: break-word; }
+    .meter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-family: system-ui, sans-serif; font-size: 12px; color: #475569; }
+    .meter-pill { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+    .meter-pill.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .meter-pill.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .meter-pill.err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .og-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .og-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #cbd5e1;
+      padding: 16px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .og-body { padding: 14px 16px; background: #fff; flex: 1; }
+    .og-host { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .og-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px; line-height: 1.35; }
+    .og-desc { font-size: 13px; color: #475569; line-height: 1.45; }
+    .tag.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .tag.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .tag.ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; word-break: break-word; }
+    .upsell-hero {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #07101b 0%, #0e2030 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .upsell-hero h3 { color: #ffffff; margin: 0 0 6px; font-size: 18px; }
+    .upsell-hero p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .stack-item {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stack-item h4 { margin: 0 0 5px; font-size: 15px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .jsonld-list { display: grid; gap: 10px; margin: 14px 0; }
+    .jsonld-item {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .jsonld-item.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .jsonld-item.good { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Client-Side SEO Meta, OpenGraph & JSON-LD Auditor (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/seo-meta-jsonld-auditor.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% browser-local HTML SEO auditor for title pixel width, meta descriptions, canonical links, OpenGraph/Twitter tags, JSON-LD syntax, H1 headings, and image alt attributes."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why measure Google title length in pixels instead of only character count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search truncates desktop titles around 580 to 600 pixels wide rather than at a fixed character count. Wide characters like W, M, and uppercase letters consume far more width than narrow letters like i and l."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this SEO meta and JSON-LD auditor upload my HTML to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Parsing, pixel width measurement, JSON-LD syntax checking, and report generation run 100% client-side in your browser tab with zero network requests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What breaks application/ld+json structured data most often?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trailing commas, unescaped quotes inside product descriptions, missing @context or @type fields, and template variable leaks are the most common syntax errors that invalidate JSON-LD."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I audit an entire static HTML or Markdown repository in CI/CD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Offline Desk Pack #5 (Static Site & Markdown SEO Auditor CLI), a zero-dependency Python 3.10+ command-line tool that scans full folders, verifies YAML frontmatter and relative internal links, and exits with code 2 on violations."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="seo-meta-jsonld-auditor.html" class="active">SEO Meta QA</a>
+        <a href="json-i18n-diff-checker.html">JSON i18n QA</a>
+        <a href="srt-subtitle-qa-checker.html">SRT QA</a>
+        <a href="csv-hygiene-qa-checker.html">CSV QA</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">Technical SEO Utility &middot; 100% Client-Side &middot; Zero Server Uploads</span>
+      <h1>Free Client-Side SEO Meta, OpenGraph &amp; JSON-LD Auditor (2026)</h1>
+      <p class="lead">Paste any HTML document or <code>&lt;head&gt;</code> meta snippet to audit <code>&lt;title&gt;</code> pixel &amp; character width, <code>&lt;meta description&gt;</code>, <code>canonical</code>, OpenGraph &amp; Twitter Cards, <code>application/ld+json</code> schema syntax, <code>&lt;h1&gt;</code>/image <code>alt</code> tags, and a live Google SERP preview—all locally in your browser.</p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">1. Paste HTML Source or Meta Block</h2>
+        <div class="preset-bar" style="margin:0;" role="group" aria-label="Sample HTML presets">
+          <button type="button" class="pill-btn active" data-preset="cleanBlog">Clean Blog Post</button>
+          <button type="button" class="pill-btn" data-preset="brokenSaas">Broken SaaS Landing</button>
+          <button type="button" class="pill-btn" data-preset="ecomProduct">E-Commerce Product</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:12px;">
+        <label for="page-url">Fallback Page URL for SERP Preview <small>(used only if canonical tag is missing)</small></label>
+        <input id="page-url" type="url" value="https://example.org/blog/offline-seo-audit-checklist" placeholder="https://yourdomain.com/page" />
+      </div>
+
+      <div class="field" style="margin-bottom:12px;">
+        <label for="html-input">HTML Document or <code>&lt;head&gt;</code> Snippet <small id="input-stats"></small></label>
+        <textarea id="html-input" class="code-box" spellcheck="false" aria-label="HTML source input"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-audit">Run SEO &amp; JSON-LD Audit</button>
+        <button type="button" class="btn btn-sec" id="btn-download-json">Download JSON Report (.json)</button>
+        <button type="button" class="btn btn-sec" id="btn-copy-summary">Copy Audit Summary</button>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi primary">
+          <div class="kpi-label">SEO Health Score</div>
+          <div class="kpi-val" id="kpi-score">&mdash;</div>
+          <div class="kpi-sub" id="kpi-grade">Run audit</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Errors / Warnings</div>
+          <div class="kpi-val" id="kpi-issues">&mdash;</div>
+          <div class="kpi-sub" id="kpi-passed">0 checks passed</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">JSON-LD Schema</div>
+          <div class="kpi-val" id="kpi-jsonld">&mdash;</div>
+          <div class="kpi-sub" id="kpi-jsonld-sub">0 blocks found</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">H1 &amp; Image Alt</div>
+          <div class="kpi-val" id="kpi-dom">&mdash;</div>
+          <div class="kpi-sub" id="kpi-dom-sub">0 H1 &middot; 0 imgs</div>
+        </div>
+      </div>
+
+      <h2 style="margin:18px 0 8px;">2. Live Google SERP &amp; Social Card Preview</h2>
+      <div class="preview-grid">
+        <div class="serp-box">
+          <div class="serp-label">
+            <span>Google Desktop SERP Preview</span>
+            <span id="serp-trunc-note">Approx. 600px title / 920px snippet</span>
+          </div>
+          <div class="serp-site">
+            <span class="serp-fav" id="serp-fav">E</span>
+            <div>
+              <div class="serp-domain" id="serp-domain">example.org</div>
+              <div class="serp-url" id="serp-url">https://example.org/</div>
+            </div>
+          </div>
+          <div class="serp-title" id="serp-title">Missing &lt;title&gt; tag</div>
+          <div class="serp-desc" id="serp-desc">No meta description provided. Search engines will pull arbitrary body text.</div>
+          <div class="meter-row">
+            <span class="meter-pill" id="pill-title-len">Title: 0 chars / 0px</span>
+            <span class="meter-pill" id="pill-desc-len">Description: 0 chars / 0px</span>
+            <span class="meter-pill" id="pill-canon">Canonical: —</span>
+          </div>
+        </div>
+
+        <div class="og-card">
+          <div class="og-banner">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#5eead4; font-weight:700; margin-bottom:4px;">OpenGraph / Twitter Card</div>
+            <div id="og-img-status" class="mono" style="color:#e2e8f0;">og:image: not set</div>
+            <div id="tw-card-status" class="mono" style="color:#94a3b8; margin-top:4px;">twitter:card: not set</div>
+          </div>
+          <div class="og-body">
+            <div class="og-host" id="og-host">EXAMPLE.ORG</div>
+            <div class="og-title" id="og-title">Missing og:title</div>
+            <div class="og-desc" id="og-desc">Missing og:description</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin:20px 0 8px;">3. JSON-LD Structured Data Inspection</h2>
+      <div id="jsonld-container" class="jsonld-list"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px;">
+        <h2 style="margin:0;">4. Detailed Audit Checklist</h2>
+        <div class="preset-bar" style="margin:0;">
+          <button type="button" class="pill-btn active" data-filter="all">All Checks</button>
+          <button type="button" class="pill-btn" data-filter="error">Errors</button>
+          <button type="button" class="pill-btn" data-filter="warning">Warnings</button>
+          <button type="button" class="pill-btn" data-filter="pass">Passed</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Category</th>
+              <th>Rule</th>
+              <th>Observed Value &amp; Recommendation</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+
+      <div class="upsell-hero">
+        <div style="flex:1 1 360px;">
+          <div style="font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#5eead4; margin-bottom:6px;">Offline Desk Pack #5 &middot; $5.99 One-Time License &middot; Zero Subscription</div>
+          <h3>Need to Audit Entire HTML &amp; Markdown Folders in CI/CD?</h3>
+          <p>Run <strong>Static Site &amp; Markdown SEO Auditor CLI</strong> locally on Hugo, Astro, Jekyll, GitHub Pages, or Docs repos. Catches title/meta drift, broken relative internal links (404), invalid JSON-LD, duplicate H1s, and missing YAML frontmatter keys—with JSON/CSV exports and <code>--strict</code> exit code 2 CI gating. Pure Python 3.10+ stdlib, zero cloud uploads.</p>
+        </div>
+        <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Offline Desk Pack #5 ($5.99) &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Recommended Offline CLI Packs &amp; 2026 Content Stack</div>
+      <h2 style="margin:0 0 6px;">Offline QA Toolkits &amp; Creator/Growth Utilities</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Pair deterministic local release gates with lightweight creator &amp; lead-capture tools—no bloated enterprise seats.</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Packs #1–#5 (itch.io)</h4>
+            <p>
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener"><strong>Pack #5: Static Site &amp; Markdown SEO CLI ($5.99)</strong></a> &middot;
+              <a href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Pack #4: LLM Cost Auditor ($7.99)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/json-localization-qa-guard" target="_blank" rel="noopener">Pack #3: JSON i18n QA ($7.99)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/caption-check-desk" target="_blank" rel="noopener">Pack #1: SRT Caption QA ($5)</a> &middot;
+              <a href="https://offline-desk-tools.itch.io/table-check-desk" target="_blank" rel="noopener">Pack #2: CSV Table QA ($5)</a>.
+            </p>
+          </div>
+          <a class="btn" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 on itch.io &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs &mdash; Neural Voice &amp; Dubbing</h4>
+            <p>Turn blog posts and landing scripts into natural voiceovers and 29-language video dubs without per-minute studio booking fees.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip &mdash; AI Short-Form Clipping</h4>
+            <p>Repurpose webinars, demos, and YouTube explainers into captioned vertical Shorts and Reels to drive organic search &amp; social traffic.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally &mdash; Fast Lead &amp; Audit Intake Forms</h4>
+            <p>Build unlimited free forms for SEO audit requests, newsletter signups, and client onboarding—with 50% off Pro for 3 months via partner link.</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>What This Client-Side SEO Meta &amp; JSON-LD Auditor Checks</h2>
+      <ul>
+        <li><strong>Title Character &amp; Pixel Width:</strong> Measures both raw character length (target 30&ndash;60 chars) and rendered desktop SERP width using canvas font metrics (~580&ndash;600px threshold) so wide uppercase titles don&rsquo;t get clipped unexpectedly.</li>
+        <li><strong>Meta Description &amp; Canonical Hygiene:</strong> Flags missing, short (&lt;120 chars), or truncated (&gt;160 chars / &gt;920px) descriptions and checks that <code>&lt;link rel="canonical"&gt;</code> specifies a valid absolute <code>https://</code> URL.</li>
+        <li><strong>OpenGraph &amp; Twitter Cards:</strong> Verifies <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>og:url</code>, and <code>twitter:card</code> so shared links render crisp previews on X, LinkedIn, Slack, and Discord.</li>
+        <li><strong>JSON-LD Syntax &amp; Structure:</strong> Parses every <code>&lt;script type="application/ld+json"&gt;</code> block with native <code>JSON.parse</code>, highlighting exact syntax errors and checking for <code>@context</code> and <code>@type</code> / <code>@graph</code>.</li>
+        <li><strong>DOM Accessibility &amp; Heading Sanity:</strong> Counts <code>&lt;h1&gt;</code> elements (exactly 1 recommended) and flags <code>&lt;img&gt;</code> tags missing an <code>alt</code> attribute.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why measure Google title length in pixels instead of only character count?</h3>
+        <p>Google Search clips desktop titles by pixel width (~580&ndash;600px in 20px Arial), not strictly at 60 characters. A 52-character title full of capital letters and <code>W</code>/<code>M</code> can truncate, while a 62-character title with narrow letters often displays cleanly.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this auditor upload my staging HTML or draft pages anywhere?</h3>
+        <p>No. Everything parses locally inside your browser tab using <code>DOMParser</code> and <code>JSON.parse</code>. You can even disconnect from the internet after loading the page and keep auditing sensitive drafts safely.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I check broken internal links and Markdown frontmatter across 100+ files?</h3>
+        <p>A single-page browser box cannot read your local filesystem tree. For full static-site folder audits, YAML frontmatter checks, CSV/JSON reports, and CI exit-code gating, grab <a href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Offline Desk Pack #5 ($5.99 one-time)</a>.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>More Free Developer &amp; FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="json-i18n-diff-checker.html">JSON / i18n Key Diff QA<small>Missing keys &amp; placeholders</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Timing overlaps &amp; CPS speed</small></a>
+        <a class="cross-link" href="csv-hygiene-qa-checker.html">CSV Hygiene QA Checker<small>Ragged rows &amp; header drift</small></a>
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache math</small></a>
+        <a class="cross-link" href="index.html">All 23 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; zero server uploads, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var PRESETS = {
+      cleanBlog: {
+        url: "https://example.org/blog/offline-seo-audit-checklist",
+        html: [
+          '<!doctype html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8" />',
+          '  <title>Offline Static Site SEO Audit Checklist (2026 Guide)</title>',
+          '  <meta name="description" content="Technical SEO checklist for static HTML and Markdown sites: validate title pixel width, canonical URLs, OpenGraph cards, JSON-LD, and internal links." />',
+          '  <link rel="canonical" href="https://example.org/blog/offline-seo-audit-checklist" />',
+          '  <meta property="og:type" content="article" />',
+          '  <meta property="og:title" content="Offline Static Site SEO Audit Checklist (2026 Guide)" />',
+          '  <meta property="og:description" content="Validate meta tags, JSON-LD schemas, H1 structure, and relative links before every static deploy." />',
+          '  <meta property="og:url" content="https://example.org/blog/offline-seo-audit-checklist" />',
+          '  <meta property="og:image" content="https://example.org/assets/seo-checklist-og.png" />',
+          '  <meta name="twitter:card" content="summary_large_image" />',
+          '  <meta name="twitter:title" content="Offline Static Site SEO Audit Checklist (2026 Guide)" />',
+          '  <meta name="twitter:description" content="Catch technical SEO regressions in CI before deploying static HTML and Markdown." />',
+          '  <meta name="twitter:image" content="https://example.org/assets/seo-checklist-og.png" />',
+          '  <script type="application/ld+json">',
+          '  {',
+          '    "@context": "https://schema.org",',
+          '    "@type": "BlogPosting",',
+          '    "headline": "Offline Static Site SEO Audit Checklist (2026 Guide)",',
+          '    "datePublished": "2026-12-10",',
+          '    "author": { "@type": "Organization", "name": "Example Docs Engineering" }',
+          '  }',
+          '  <\/script>',
+          '</head>',
+          '<body>',
+          '  <article>',
+          '    <h1>Offline Static Site SEO Audit Checklist (2026)</h1>',
+          '    <img src="/assets/serp-diagram.png" alt="Diagram showing Google SERP title pixel width threshold" />',
+          '    <p>Run automated metadata and link validation locally before pushing to production.</p>',
+          '  </article>',
+          '</body>',
+          '</html>'
+        ].join("\n")
+      },
+      brokenSaas: {
+        url: "https://acme-saas.example/pricing",
+        html: [
+          '<!doctype html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8" />',
+          '  <title>Acme App</title>',
+          '  <script type="application/ld+json">',
+          '  {',
+          '    "@context": "https://schema.org",',
+          '    "@type": "SoftwareApplication",',
+          '    "name": "Acme Workflow Cloud",',
+          '    "offers": { "@type": "Offer", "price": "29", },',
+          '  }',
+          '  <\/script>',
+          '</head>',
+          '<body>',
+          '  <h1>Ship Faster With Acme</h1>',
+          '  <h1>Transparent Team Pricing</h1>',
+          '  <img src="/img/dashboard.png" />',
+          '  <img src="/img/logos.png" />',
+          '  <p>Start your workspace in minutes.</p>',
+          '</body>',
+          '</html>'
+        ].join("\n")
+      },
+      ecomProduct: {
+        url: "https://shop.example.com/products/ergonomic-desk-mat-xl",
+        html: [
+          '<!doctype html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8" />',
+          '  <title>Nordic Felt Ergonomic Desk Mat XL (90x40cm) — Waterproof Merino Wool Desk Pad Free Shipping</title>',
+          '  <meta name="description" content="Merino wool desk mat for mechanical keyboards and studio desks." />',
+          '  <link rel="canonical" href="https://shop.example.com/products/ergonomic-desk-mat-xl" />',
+          '  <meta property="og:type" content="product" />',
+          '  <meta property="og:title" content="Nordic Felt Ergonomic Desk Mat XL" />',
+          '  <meta property="og:description" content="Merino wool desk mat with anti-slip cork backing for minimalist desks." />',
+          '  <meta property="og:image" content="https://shop.example.com/images/mat-xl.jpg" />',
+          '  <meta name="twitter:card" content="summary_large_image" />',
+          '  <script type="application/ld+json">',
+          '  {',
+          '    "@context": "https://schema.org",',
+          '    "@type": "Product",',
+          '    "name": "Nordic Felt Ergonomic Desk Mat XL",',
+          '    "sku": "NF-MAT-9040",',
+          '    "offers": {',
+          '      "@type": "Offer",',
+          '      "priceCurrency": "USD",',
+          '      "price": "49.00",',
+          '      "availability": "https://schema.org/InStock"',
+          '    }',
+          '  }',
+          '  <\/script>',
+          '</head>',
+          '<body>',
+          '  <h1>Nordic Felt Ergonomic Desk Mat XL</h1>',
+          '  <img src="/images/mat-xl.jpg" alt="Nordic Felt Desk Mat XL on oak desk" />',
+          '  <img src="/images/mat-cork-closeup.jpg" />',
+          '</body>',
+          '</html>'
+        ].join("\n")
+      }
+    };
+
+    var htmlEl = document.getElementById("html-input");
+    var urlEl = document.getElementById("page-url");
+    var tbody = document.getElementById("findings-body");
+    var jsonldBox = document.getElementById("jsonld-container");
+    var activeFilter = "all";
+    var lastReport = null;
+
+    var measureCanvas = document.createElement("canvas");
+    var measureCtx = measureCanvas.getContext("2d");
+
+    function measurePx(text, font) {
+      if (!text) return 0;
+      if (measureCtx) {
+        measureCtx.font = font;
+        return Math.round(measureCtx.measureText(text).width);
+      }
+      return Math.round(text.length * (font.indexOf("20px") !== -1 ? 9.8 : 7.1));
+    }
+
+    function truncateToPx(text, maxPx, font) {
+      if (!text) return "";
+      if (measurePx(text, font) <= maxPx) return text;
+      var trimmed = text;
+      while (trimmed.length > 3 && measurePx(trimmed + " ...", font) > maxPx) {
+        trimmed = trimmed.slice(0, -1);
+      }
+      return trimmed.trim() + " ...";
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getMeta(doc, attrName, attrVal) {
+      var metas = doc.querySelectorAll("meta");
+      var target = attrVal.toLowerCase();
+      for (var i = 0; i < metas.length; i++) {
+        var v = metas[i].getAttribute(attrName);
+        if (v && v.trim().toLowerCase() === target) {
+          return (metas[i].getAttribute("content") || "").trim();
+        }
+      }
+      return "";
+    }
+
+    function extractHost(u) {
+      try {
+        return new URL(u).hostname || "example.org";
+      } catch (e) {
+        return "example.org";
+      }
+    }
+
+    function runAudit() {
+      var rawHtml = htmlEl.value || "";
+      document.getElementById("input-stats").textContent = rawHtml.length.toLocaleString("en-US") + " bytes";
+
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(rawHtml, "text/html");
+
+      var titleEl = doc.querySelector("title");
+      var title = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "";
+      var titleLen = title.length;
+      var titlePx = measurePx(title, "400 20px Arial, sans-serif");
+
+      var desc = getMeta(doc, "name", "description");
+      var descLen = desc.length;
+      var descPx = measurePx(desc, "400 14px Arial, sans-serif");
+
+      var canonEl = doc.querySelector('link[rel~="canonical"]');
+      var canonical = canonEl ? (canonEl.getAttribute("href") || "").trim() : "";
+
+      var ogTitle = getMeta(doc, "property", "og:title") || getMeta(doc, "name", "og:title");
+      var ogDesc = getMeta(doc, "property", "og:description") || getMeta(doc, "name", "og:description");
+      var ogImg = getMeta(doc, "property", "og:image") || getMeta(doc, "name", "og:image");
+      var ogUrl = getMeta(doc, "property", "og:url") || getMeta(doc, "name", "og:url");
+      var ogType = getMeta(doc, "property", "og:type") || getMeta(doc, "name", "og:type");
+
+      var twCard = getMeta(doc, "name", "twitter:card") || getMeta(doc, "property", "twitter:card");
+      var twTitle = getMeta(doc, "name", "twitter:title") || getMeta(doc, "property", "twitter:title");
+      var twDesc = getMeta(doc, "name", "twitter:description") || getMeta(doc, "property", "twitter:description");
+      var twImg = getMeta(doc, "name", "twitter:image") || getMeta(doc, "property", "twitter:image");
+
+      var h1s = doc.querySelectorAll("h1");
+      var imgs = doc.querySelectorAll("img");
+      var imgsMissingAlt = [];
+      for (var i = 0; i < imgs.length; i++) {
+        if (!imgs[i].hasAttribute("alt")) {
+          imgsMissingAlt.push(imgs[i].getAttribute("src") || "(unnamed img)");
+        }
+      }
+
+      var ldScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+      var jsonLdResults = [];
+      for (var j = 0; j < ldScripts.length; j++) {
+        var rawBlock = (ldScripts[j].textContent || "").trim();
+        if (!rawBlock) {
+          jsonLdResults.push({ index: j + 1, valid: false, error: "Empty JSON-LD script block.", types: [] });
+          continue;
+        }
+        try {
+          var parsed = JSON.parse(rawBlock);
+          var types = [];
+          if (Array.isArray(parsed)) {
+            parsed.forEach(function (item) { if (item && item["@type"]) types.push(String(item["@type"])); });
+          } else if (parsed && typeof parsed === "object") {
+            if (parsed["@type"]) types.push(String(parsed["@type"]));
+            if (Array.isArray(parsed["@graph"])) {
+              parsed["@graph"].forEach(function (g) { if (g && g["@type"]) types.push(String(g["@type"])); });
+            }
+          }
+          var hasContext = Boolean(parsed && (parsed["@context"] || (Array.isArray(parsed) && parsed[0] && parsed[0]["@context"])));
+          jsonLdResults.push({
+            index: j + 1,
+            valid: true,
+            hasContext: hasContext,
+            types: types,
+            rawBytes: rawBlock.length
+          });
+        } catch (err) {
+          jsonLdResults.push({ index: j + 1, valid: false, error: err.message, types: [] });
+        }
+      }
+
+      var checks = [];
+      function addCheck(status, category, rule, detail) {
+        checks.push({ status: status, category: category, rule: rule, detail: detail });
+      }
+
+      // Title
+      if (!title) {
+        addCheck("error", "Meta", "Missing <title>", "Add a unique 30–60 character <title> tag (~580px max width).");
+      } else if (titleLen < 30) {
+        addCheck("warning", "Meta", "Title Too Short", '"' + title + '" (' + titleLen + " chars, " + titlePx + "px). Aim for 30–60 chars.");
+      } else if (titleLen > 60 || titlePx > 600) {
+        addCheck("warning", "Meta", "Title Truncation Risk", titleLen + " chars / ~" + titlePx + "px (Google clips ~600px). Consider tightening.");
+      } else {
+        addCheck("pass", "Meta", "Title Length & Pixel Width", titleLen + " chars / ~" + titlePx + "px — within optimal 30–60 chars & <=600px.");
+      }
+
+      // Description
+      if (!desc) {
+        addCheck("error", "Meta", "Missing Meta Description", 'Add <meta name="description" content="..."> between 120 and 160 characters.');
+      } else if (descLen < 120) {
+        addCheck("warning", "Meta", "Description Too Short", descLen + " chars (~" + descPx + "px). Target 120–160 chars for stronger CTR.");
+      } else if (descLen > 160 || descPx > 960) {
+        addCheck("warning", "Meta", "Description May Truncate", descLen + " chars (~" + descPx + "px). Keep core pitch within first 155 chars.");
+      } else {
+        addCheck("pass", "Meta", "Meta Description Length", descLen + " chars / ~" + descPx + "px — healthy SERP snippet length.");
+      }
+
+      // Canonical
+      if (!canonical) {
+        addCheck("error", "Indexing", "Missing Canonical Link", 'Add <link rel="canonical" href="https://..."> to prevent duplicate-URL dilution.');
+      } else if (!/^https?:\/\//i.test(canonical)) {
+        addCheck("warning", "Indexing", "Relative Canonical URL", 'Canonical "' + canonical + '" should be a full absolute https:// URL.');
+      } else {
+        addCheck("pass", "Indexing", "Absolute Canonical URL", canonical);
+      }
+
+      // OpenGraph
+      if (!ogTitle) {
+        addCheck("warning", "OpenGraph", "Missing og:title", 'Add <meta property="og:title" content="..."> for social link previews.');
+      } else {
+        addCheck("pass", "OpenGraph", "og:title Present", ogTitle);
+      }
+      if (!ogDesc) {
+        addCheck("warning", "OpenGraph", "Missing og:description", 'Add <meta property="og:description" content="...">.');
+      } else {
+        addCheck("pass", "OpenGraph", "og:description Present", ogDesc.slice(0, 110) + (ogDesc.length > 110 ? "..." : ""));
+      }
+      if (!ogImg) {
+        addCheck("warning", "OpenGraph", "Missing og:image", "Add a 1200x630 og:image URL so shared links show a visual card.");
+      } else {
+        addCheck("pass", "OpenGraph", "og:image Present", ogImg);
+      }
+
+      // Twitter Card
+      if (!twCard) {
+        addCheck("warning", "Twitter", "Missing twitter:card", 'Add <meta name="twitter:card" content="summary_large_image">.');
+      } else {
+        addCheck("pass", "Twitter", "twitter:card Present", twCard + (twTitle ? " (custom twitter:title set)" : " (falls back to og:title)"));
+      }
+
+      // JSON-LD
+      if (jsonLdResults.length === 0) {
+        addCheck("warning", "JSON-LD", "No Structured Data Found", 'Consider adding an <script type="application/ld+json"> block (Article, Product, WebApplication, or FAQPage).');
+      } else {
+        jsonLdResults.forEach(function (r) {
+          if (!r.valid) {
+            addCheck("error", "JSON-LD", "Invalid JSON-LD Syntax (Block #" + r.index + ")", r.error);
+          } else if (!r.hasContext) {
+            addCheck("warning", "JSON-LD", "JSON-LD Missing @context (Block #" + r.index + ")", 'Add "@context": "https://schema.org".');
+          } else {
+            addCheck("pass", "JSON-LD", "Valid JSON-LD Block #" + r.index, "Types: " + (r.types.join(", ") || "Untyped") + " (" + r.rawBytes + " bytes).");
+          }
+        });
+      }
+
+      // H1 & Image Alt
+      if (h1s.length === 0) {
+        addCheck("warning", "DOM", "Missing <h1> Heading", "Add one clear primary <h1> heading matching page intent.");
+      } else if (h1s.length > 1) {
+        addCheck("error", "DOM", "Duplicate <h1> Tags (" + h1s.length + " found)", "Keep a single primary <h1> and demote secondary section headers to <h2>.");
+      } else {
+        addCheck("pass", "DOM", "Single <h1> Heading", '"' + h1s[0].textContent.replace(/\s+/g, " ").trim() + '"');
+      }
+
+      if (imgsMissingAlt.length > 0) {
+        addCheck("warning", "Accessibility", "Images Missing alt (" + imgsMissingAlt.length + " / " + imgs.length + ")", "Missing alt on: " + imgsMissingAlt.slice(0, 4).join(", "));
+      } else if (imgs.length > 0) {
+        addCheck("pass", "Accessibility", "All Images Have alt", imgs.length + " image(s) verified with alt attributes.");
+      }
+
+      var errCount = checks.filter(function (c) { return c.status === "error"; }).length;
+      var warnCount = checks.filter(function (c) { return c.status === "warning"; }).length;
+      var passCount = checks.filter(function (c) { return c.status === "pass"; }).length;
+      var score = Math.max(0, 100 - errCount * 15 - warnCount * 5);
+
+      var grade = score >= 90 ? "Excellent — Deploy Ready" : (score >= 70 ? "Needs Polish" : "Action Required");
+      document.getElementById("kpi-score").textContent = score + "/100";
+      document.getElementById("kpi-grade").textContent = grade;
+      document.getElementById("kpi-issues").textContent = errCount + "E / " + warnCount + "W";
+      document.getElementById("kpi-passed").textContent = passCount + " checks passed";
+
+      var validLd = jsonLdResults.filter(function (r) { return r.valid; }).length;
+      var invalidLd = jsonLdResults.length - validLd;
+      document.getElementById("kpi-jsonld").textContent = invalidLd > 0 ? invalidLd + " Broken" : (validLd > 0 ? validLd + " Valid" : "None");
+      document.getElementById("kpi-jsonld-sub").textContent = jsonLdResults.length + " script block(s) parsed";
+
+      document.getElementById("kpi-dom").textContent = h1s.length + " H1 / " + imgsMissingAlt.length + " No-Alt";
+      document.getElementById("kpi-dom-sub").textContent = imgs.length + " total <img> element(s)";
+
+      // SERP Preview
+      var displayUrl = canonical || (urlEl.value || "").trim() || "https://example.org/";
+      var host = extractHost(displayUrl);
+      document.getElementById("serp-fav").textContent = host.charAt(0).toUpperCase();
+      document.getElementById("serp-domain").textContent = host;
+      document.getElementById("serp-url").textContent = displayUrl;
+      document.getElementById("serp-title").textContent = title ? truncateToPx(title, 590, "400 20px Arial, sans-serif") : "(Missing <title> tag)";
+      document.getElementById("serp-desc").textContent = desc ? truncateToPx(desc, 920, "400 14px Arial, sans-serif") : "No meta description detected. Google will synthesize a snippet from body copy.";
+
+      var pTitle = document.getElementById("pill-title-len");
+      pTitle.textContent = "Title: " + titleLen + " chars / ~" + titlePx + "px";
+      pTitle.className = "meter-pill " + (!title ? "err" : (titleLen < 30 || titleLen > 60 || titlePx > 600 ? "warn" : "ok"));
+
+      var pDesc = document.getElementById("pill-desc-len");
+      pDesc.textContent = "Desc: " + descLen + " chars / ~" + descPx + "px";
+      pDesc.className = "meter-pill " + (!desc ? "err" : (descLen < 120 || descLen > 160 || descPx > 960 ? "warn" : "ok"));
+
+      var pCanon = document.getElementById("pill-canon");
+      pCanon.textContent = canonical ? "Canonical: Set" : "Canonical: Missing";
+      pCanon.className = "meter-pill " + (canonical ? (/^https?:\/\//i.test(canonical) ? "ok" : "warn") : "err");
+
+      // Social Preview
+      document.getElementById("og-host").textContent = host.toUpperCase() + (ogType ? " · " + ogType.toUpperCase() : "");
+      document.getElementById("og-title").textContent = ogTitle || title || "(Missing og:title and <title>)";
+      document.getElementById("og-desc").textContent = ogDesc || desc || "(Missing og:description)";
+      document.getElementById("og-img-status").textContent = "og:image: " + (ogImg || "missing");
+      document.getElementById("tw-card-status").textContent = "twitter:card: " + (twCard || "missing") + (twImg ? " | twitter:image: set" : "");
+
+      // JSON-LD Panel
+      if (jsonLdResults.length === 0) {
+        jsonldBox.innerHTML = '<div class="jsonld-item">No <code>&lt;script type="application/ld+json"&gt;</code> blocks found in the pasted HTML.</div>';
+      } else {
+        jsonldBox.innerHTML = jsonLdResults.map(function (r) {
+          if (r.valid) {
+            return '<div class="jsonld-item good"><strong>Block #' + r.index + ' &mdash; Valid JSON-LD</strong> &middot; Types: <code>' + escHtml(r.types.join(", ") || "none") + '</code> &middot; @context: ' + (r.hasContext ? "Yes" : "Missing") + ' (' + r.rawBytes + ' bytes)</div>';
+          }
+          return '<div class="jsonld-item bad"><strong>Block #' + r.index + ' &mdash; Syntax Error:</strong> ' + escHtml(r.error) + '</div>';
+        }).join("");
+      }
+
+      lastReport = {
+        audited_at: new Date().toISOString(),
+        url: displayUrl,
+        score: score,
+        errors: errCount,
+        warnings: warnCount,
+        passed: passCount,
+        metrics: {
+          title: title,
+          title_chars: titleLen,
+          title_px_approx: titlePx,
+          description: desc,
+          description_chars: descLen,
+          description_px_approx: descPx,
+          canonical: canonical,
+          og: { title: ogTitle, description: ogDesc, image: ogImg, url: ogUrl, type: ogType },
+          twitter: { card: twCard, title: twTitle, description: twDesc, image: twImg },
+          h1_count: h1s.length,
+          img_count: imgs.length,
+          img_missing_alt_count: imgsMissingAlt.length
+        },
+        json_ld: jsonLdResults,
+        checks: checks
+      };
+
+      renderChecks();
+    }
+
+    function renderChecks() {
+      if (!lastReport) return;
+      var list = lastReport.checks.filter(function (c) {
+        return activeFilter === "all" || c.status === activeFilter;
+      });
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);">No items match this filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function (c) {
+        var cls = c.status === "error" ? "err" : (c.status === "warning" ? "warn" : "ok");
+        var lbl = c.status === "error" ? "ERROR" : (c.status === "warning" ? "WARN" : "PASS");
+        return '<tr><td><span class="tag ' + cls + '">' + lbl + '</span></td><td>' + escHtml(c.category) + '</td><td><strong>' + escHtml(c.rule) + '</strong></td><td class="mono">' + escHtml(c.detail) + '</td></tr>';
+      }).join("");
+    }
+
+    function loadPreset(key) {
+      var p = PRESETS[key];
+      if (!p) return;
+      urlEl.value = p.url;
+      htmlEl.value = p.html;
+      document.querySelectorAll('[data-preset]').forEach(function (b) {
+        b.classList.toggle("active", b.dataset.preset === key);
+      });
+      runAudit();
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener("click", function () { loadPreset(btn.dataset.preset); });
+    });
+
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderChecks();
+      });
+    });
+
+    document.getElementById("btn-audit").addEventListener("click", runAudit);
+    htmlEl.addEventListener("input", runAudit);
+    urlEl.addEventListener("input", runAudit);
+
+    document.getElementById("btn-download-json").addEventListener("click", function () {
+      if (!lastReport) runAudit();
+      var blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "seo-meta-jsonld-audit-report.json";
+      a.click();
+    });
+
+    document.getElementById("btn-copy-summary").addEventListener("click", function () {
+      if (!lastReport) runAudit();
+      var m = lastReport.metrics;
+      var txt = [
+        "SEO Meta & JSON-LD Audit — Score " + lastReport.score + "/100 (" + lastReport.errors + " errors, " + lastReport.warnings + " warnings)",
+        "URL: " + lastReport.url,
+        "Title: " + m.title_chars + " chars / ~" + m.title_px_approx + "px",
+        "Description: " + m.description_chars + " chars / ~" + m.description_px_approx + "px",
+        "Canonical: " + (m.canonical || "MISSING"),
+        "JSON-LD Blocks: " + lastReport.json_ld.length + " (" + lastReport.json_ld.filter(function (x) { return !x.valid; }).length + " invalid)",
+        "H1 Count: " + m.h1_count + " | Images Missing Alt: " + m.img_missing_alt_count
+      ].join("\n");
+      navigator.clipboard && navigator.clipboard.writeText(txt).catch(function () {});
+      var btn = document.getElementById("btn-copy-summary");
+      btn.textContent = "Summary Copied!";
+      setTimeout(function () { btn.textContent = "Copy Audit Summary"; }, 1600);
+    });
+
+    loadPreset("cleanBlog");
+  })();
+  </script>
+</body>
+</html>
