@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>20 Seamless Retro &amp; Cozy Game Music Loops — Live Loop Player</title>
+<style>
+  *{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;}
+  body{margin:0;background:#090E1B;color:#F8FAFC;padding:28px 20px 60px;}
+  .wrap{max-width:960px;margin:0 auto;}
+  .hero{background:linear-gradient(135deg,#172554,#0F172A);border:1.5px solid #334155;border-radius:18px;padding:24px 28px;margin-bottom:20px;}
+  h1{margin:0 0 8px;font-size:28px;font-weight:900;}
+  .sub{color:#CBD5E1;font-size:14.5px;margin:0 0 16px;}
+  .cta{display:inline-block;background:linear-gradient(135deg,#06B6D4,#3B82F6);color:#fff;font-weight:900;text-decoration:none;padding:10px 18px;border-radius:11px;font-size:14px;margin-right:10px;}
+  .cta.alt{background:#1E293B;border:1.5px solid #475569;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;}
+  .card{background:#121A2F;border:1.5px solid #263557;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;}
+  .cat{font-size:11px;font-weight:800;color:#38BDF8;text-transform:uppercase;}
+  .ttl{font-size:16px;font-weight:900;}
+  .meta{font-size:12px;color:#94A3B8;font-family:Consolas,monospace;}
+  .btn{background:#10B981;color:#052E16;border:none;border-radius:10px;padding:9px 12px;font-weight:900;cursor:pointer;font-size:13px;}
+  .btn.stop{background:#EF4444;color:#fff;}
+</style></head><body><div class="wrap">
+  <div class="hero">
+    <h1>20 Seamless Retro &amp; Cozy Game Music Loops — Live Demo Player</h1>
+    <p class="sub">Test 4 full 0ms seamless BPM-locked loops right in your browser (Web Audio native looping enabled so you can hear the exact zero-gap bar boundary).</p>
+    <a class="cta" href="https://offline-desk-tools.itch.io/retro-cozy-game-music-loops-20" target="_blank">Get Free Demo / Full 20-Track Pack ($1.99 Launch Sale) →</a>
+    <a class="cta alt" href="../game-audio-demo/">68 Live SFX Demo</a>
+    <a class="cta alt" href="../shader-lab/">25 Live WebGL Shaders</a>
+  </div>
+  <div class="grid" id="grid"></div>
+</div><script>
+const ITEMS = [{"file": "bgm/01_cozy_morning_farm_104bpm.wav", "title": "Sunny Morning Farm", "cat": "Cozy & Farming", "bpm": 104, "dur": 18.462}, {"file": "bgm/06_rpg_overworld_march_128bpm.wav", "title": "Hero's Overworld March", "cat": "16-Bit RPG", "bpm": 128, "dur": 15.0}, {"file": "bgm/11_card_balatro_lounge_98bpm.wav", "title": "Velvet Card Table Groove", "cat": "Deckbuilder & Action", "bpm": 98, "dur": 19.592}, {"file": "bgm/14_action_boss_battle_152bpm.wav", "title": "16-Bit Boss Overdrive", "cat": "Deckbuilder & Action", "bpm": 152, "dur": 12.632}];
+const AC = window.AudioContext || window.webkitAudioContext;
+let ctx = null, activeSrc = null, activeBtn = null;
+const cache = new Map();
+function stopCur(){ if(activeSrc){try{activeSrc.stop();}catch{} activeSrc=null;} if(activeBtn){activeBtn.textContent='▶ Play Seamless Loop'; activeBtn.classList.remove('stop'); activeBtn=null;} }
+async function toggle(item, btn){
+  if(activeBtn === btn){ stopCur(); return; }
+  stopCur();
+  if(!ctx) ctx = new AC();
+  if(ctx.state === 'suspended') ctx.resume();
+  btn.textContent = 'Loading...';
+  if(!cache.has(item.file)){ const r = await fetch(item.file); cache.set(item.file, await ctx.decodeAudioData(await r.arrayBuffer())); }
+  const src = ctx.createBufferSource(); src.buffer = cache.get(item.file); src.loop = true;
+  src.connect(ctx.destination); src.start(0);
+  activeSrc = src; activeBtn = btn; btn.textContent = '■ Stop Loop'; btn.classList.add('stop');
+}
+const g = document.getElementById('grid');
+ITEMS.forEach(it => {
+  const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `<div class="cat">${it.cat}</div><div class="ttl">${it.title}</div><div class="meta">${it.bpm} BPM • ${it.dur}s Seamless Loop</div><button class="btn">▶ Play Seamless Loop</button>`;
+  d.querySelector('button').onclick = e => toggle(it, e.target);
+  g.appendChild(d);
+});
+</script></body></html>
