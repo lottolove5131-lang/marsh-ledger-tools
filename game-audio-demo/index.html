@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Free Indie Game SFX Live Soundboard — 450+ UI, Card, Cozy Farming &amp; PSX Horror Sounds</title>
+<meta name="description" content="Audition 68 free studio-synthesized indie game sound effects right in your browser: Cozy UI clicks, Balatro-style combo escalations, Gacha reveals, Stardew farming foley, and PSX horror drones. Godot 4, Unity C#, HTML5 ready."/>
+<style>
+  *{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;}
+  body{margin:0;background:#090D1A;color:#F8FAFC;line-height:1.5;}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px;}
+  .hero{background:linear-gradient(135deg,#1A1438,#0F172A);border:1.5px solid #334155;border-radius:20px;padding:28px 30px;margin-bottom:24px;}
+  .pill{display:inline-block;background:rgba(16,185,129,0.16);border:1px solid #34D399;color:#6EE7B7;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:10px;}
+  h1{margin:0 0 8px;font-size:32px;font-weight:900;line-height:1.15;}
+  .sub{color:#CBD5E1;font-size:15px;margin:0 0 18px;max-width:760px;}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .cta{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#F59E0B,#EA580C);}
+  .cta.sec{background:#1E293B;border:1.5px solid #475569;color:#F8FAFC;}
+  .tabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .tab{background:#131B30;border:2px solid #263557;color:#CBD5E1;padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;}
+  .tab.active{border-color:var(--c);color:#fff;background:#1A2440;}
+  .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#11182C;border:1px solid #263557;border-radius:14px;padding:14px 18px;margin-bottom:14px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+  .pad{background:#131B30;border:1.5px solid #263557;border-radius:12px;padding:11px 13px;text-align:left;cursor:pointer;color:#F8FAFC;transition:transform .07s,border-color .15s;}
+  .pad:hover{border-color:#38BDF8;transform:translateY(-1px);}
+  .pad.playing{border-color:#F59E0B;box-shadow:0 0 0 2px rgba(245,158,11,0.35);}
+  .pad-n{font-size:13px;font-weight:800;}
+  .pad-f{font-size:11px;color:#94A3B8;margin-top:3px;font-family:Consolas,monospace;}
+  footer{margin-top:36px;text-align:center;color:#64748B;font-size:13px;}
+  footer a{color:#38BDF8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">450 STEREO WAVs • 156 UI / ICONS / OVERLAYS • ROYALTY-FREE COMMERCIAL</span>
+    <h1>Indie Game SFX &amp; UI Mega Collection — Interactive Live Soundboard</h1>
+    <p class="sub">Audition 68 real 44.1 kHz stereo WAV samples from our 3 indie game audio kits right in your browser. Zero generative audio AI — 100% custom DSP synthesis with Godot 4, Unity C#, and HTML5 drop-in scripts.</p>
+    <div class="ctas">
+      <a class="cta" href="https://offline-desk-tools.itch.io/" target="_blank" rel="noopener">Browse All 3 Packs &amp; Launch Sale on itch.io →</a>
+      <a class="cta sec" href="https://offline-desk-tools.itch.io/juicy-ui-card-gacha-sfx-kit" target="_blank" rel="noopener">Juicy UI &amp; Gacha Kit</a>
+      <a class="cta sec" href="https://offline-desk-tools.itch.io/cozy-farming-village-sfx-icon-kit" target="_blank" rel="noopener">Cozy Farming Kit</a>
+      <a class="cta sec" href="https://offline-desk-tools.itch.io/psx-retro-horror-dungeon-sfx-kit" target="_blank" rel="noopener">PSX Horror Kit</a>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar" id="kitBar"></div>
+  <div class="grid" id="grid"></div>
+  <footer>100% Procedural DSP Audio • Free Commercial Demo ZIP Available on Every itch.io Page • <a href="../index.html">Back to Tools</a></footer>
+</div>
+<script>
+const KITS = [{"key": "juicy", "title": "Juicy UI, Card & Gacha SFX + UI Kit", "url": "https://offline-desk-tools.itch.io/juicy-ui-card-gacha-sfx-kit", "badge": "180 WAVs + 84 UI PNGs", "color": "#F59E0B", "items": [{"file": "sfx/juicy/card_draw_01_quick.wav", "name": "Card Draw 01 Quick", "raw": "card_draw_01_quick.wav"}, {"file": "sfx/juicy/card_flip_03_foil.wav", "name": "Card Flip 03 Foil", "raw": "card_flip_03_foil.wav"}, {"file": "sfx/juicy/card_play_02_firm_play.wav", "name": "Card Play 02 Firm Play", "raw": "card_play_02_firm_play.wav"}, {"file": "sfx/juicy/chip_clink_02_stack.wav", "name": "Chip Clink 02 Stack", "raw": "chip_clink_02_stack.wav"}, {"file": "sfx/juicy/coin_pickup_01_classic.wav", "name": "Coin Pickup 01 Classic", "raw": "coin_pickup_01_classic.wav"}, {"file": "sfx/juicy/combo_step_01.wav", "name": "Combo Step 01", "raw": "combo_step_01.wav"}, {"file": "sfx/juicy/combo_step_04.wav", "name": "Combo Step 04", "raw": "combo_step_04.wav"}, {"file": "sfx/juicy/combo_step_08.wav", "name": "Combo Step 08", "raw": "combo_step_08.wav"}, {"file": "sfx/juicy/combo_step_12.wav", "name": "Combo Step 12", "raw": "combo_step_12.wav"}, {"file": "sfx/juicy/deck_shuffle_01_quick.wav", "name": "Deck Shuffle 01 Quick", "raw": "deck_shuffle_01_quick.wav"}, {"file": "sfx/juicy/gacha_charge_02_dramatic.wav", "name": "Gacha Charge 02 Dramatic", "raw": "gacha_charge_02_dramatic.wav"}, {"file": "sfx/juicy/gacha_jackpot_shower.wav", "name": "Gacha Jackpot Shower", "raw": "gacha_jackpot_shower.wav"}, {"file": "sfx/juicy/gacha_shake_02_capsule_rattle.wav", "name": "Gacha Shake 02 Capsule Rattle", "raw": "gacha_shake_02_capsule_rattle.wav"}, {"file": "sfx/juicy/level_up_01_heroic.wav", "name": "Level Up 01 Heroic", "raw": "level_up_01_heroic.wav"}, {"file": "sfx/juicy/multiplier_04_mega_multiplier.wav", "name": "Multiplier 04 Mega Multiplier", "raw": "multiplier_04_mega_multiplier.wav"}, {"file": "sfx/juicy/rarity_03_rare.wav", "name": "Rarity 03 Rare", "raw": "rarity_03_rare.wav"}, {"file": "sfx/juicy/rarity_05_legendary.wav", "name": "Rarity 05 Legendary", "raw": "rarity_05_legendary.wav"}, {"file": "sfx/juicy/shop_buy_01_cha_ching_classic.wav", "name": "Shop Buy 01 Cha Ching Classic", "raw": "shop_buy_01_cha_ching_classic.wav"}, {"file": "sfx/juicy/stinger_victory.wav", "name": "Stinger Victory", "raw": "stinger_victory.wav"}, {"file": "sfx/juicy/ui_bubble_pop_01_soft.wav", "name": "Ui Bubble Pop 01 Soft", "raw": "ui_bubble_pop_01_soft.wav"}, {"file": "sfx/juicy/ui_click_01_clean.wav", "name": "Ui Click 01 Clean", "raw": "ui_click_01_clean.wav"}, {"file": "sfx/juicy/ui_confirm_chime.wav", "name": "Ui Confirm Chime", "raw": "ui_confirm_chime.wav"}, {"file": "sfx/juicy/ui_toggle_on_cozy.wav", "name": "Ui Toggle On Cozy", "raw": "ui_toggle_on_cozy.wav"}, {"file": "sfx/juicy/ui_wood_tap_01_warm.wav", "name": "Ui Wood Tap 01 Warm", "raw": "ui_wood_tap_01_warm.wav"}]}, {"key": "cozy", "title": "Cozy Farming & Village Life SFX + Icon Kit", "url": "https://offline-desk-tools.itch.io/cozy-farming-village-sfx-icon-kit", "badge": "150 WAVs + 48 Icons", "color": "#10B981", "items": [{"file": "sfx/cozy/bird_chirp_01.wav", "name": "Bird Chirp 01", "raw": "bird_chirp_01.wav"}, {"file": "sfx/cozy/cat_meow_01.wav", "name": "Cat Meow 01", "raw": "cat_meow_01.wav"}, {"file": "sfx/cozy/cook_chop_board_01.wav", "name": "Cook Chop Board 01", "raw": "cook_chop_board_01.wav"}, {"file": "sfx/cozy/cook_dish_complete_01.wav", "name": "Cook Dish Complete 01", "raw": "cook_dish_complete_01.wav"}, {"file": "sfx/cozy/cook_oven_ding_01.wav", "name": "Cook Oven Ding 01", "raw": "cook_oven_ding_01.wav"}, {"file": "sfx/cozy/cook_pot_bubble_01.wav", "name": "Cook Pot Bubble 01", "raw": "cook_pot_bubble_01.wav"}, {"file": "sfx/cozy/farm_axe_chop_01.wav", "name": "Farm Axe Chop 01", "raw": "farm_axe_chop_01.wav"}, {"file": "sfx/cozy/farm_harvest_01_carrot_pop.wav", "name": "Farm Harvest 01 Carrot Pop", "raw": "farm_harvest_01_carrot_pop.wav"}, {"file": "sfx/cozy/farm_harvest_04_golden_crop.wav", "name": "Farm Harvest 04 Golden Crop", "raw": "farm_harvest_04_golden_crop.wav"}, {"file": "sfx/cozy/farm_hoe_till_01.wav", "name": "Farm Hoe Till 01", "raw": "farm_hoe_till_01.wav"}, {"file": "sfx/cozy/farm_pickaxe_mine_01.wav", "name": "Farm Pickaxe Mine 01", "raw": "farm_pickaxe_mine_01.wav"}, {"file": "sfx/cozy/farm_seed_plant_01.wav", "name": "Farm Seed Plant 01", "raw": "farm_seed_plant_01.wav"}, {"file": "sfx/cozy/farm_watering_can_01.wav", "name": "Farm Watering Can 01", "raw": "farm_watering_can_01.wav"}, {"file": "sfx/cozy/fish_bite_splash_01.wav", "name": "Fish Bite Splash 01", "raw": "fish_bite_splash_01.wav"}, {"file": "sfx/cozy/fish_bobber_plop_01.wav", "name": "Fish Bobber Plop 01", "raw": "fish_bobber_plop_01.wav"}, {"file": "sfx/cozy/fish_cast_01.wav", "name": "Fish Cast 01", "raw": "fish_cast_01.wav"}, {"file": "sfx/cozy/fish_catch_fanfare_01.wav", "name": "Fish Catch Fanfare 01", "raw": "fish_catch_fanfare_01.wav"}, {"file": "sfx/cozy/friendship_heart_up.wav", "name": "Friendship Heart Up", "raw": "friendship_heart_up.wav"}, {"file": "sfx/cozy/loop_rain_gentle.wav", "name": "Loop Rain Gentle", "raw": "loop_rain_gentle.wav"}, {"file": "sfx/cozy/shop_door_bell_01.wav", "name": "Shop Door Bell 01", "raw": "shop_door_bell_01.wav"}, {"file": "sfx/cozy/step_grass_01.wav", "name": "Step Grass 01", "raw": "step_grass_01.wav"}, {"file": "sfx/cozy/step_water_01.wav", "name": "Step Water 01", "raw": "step_water_01.wav"}, {"file": "sfx/cozy/step_wood_01.wav", "name": "Step Wood 01", "raw": "step_wood_01.wav"}, {"file": "sfx/cozy/village_morning_wake.wav", "name": "Village Morning Wake", "raw": "village_morning_wake.wav"}]}, {"key": "horror", "title": "PSX Retro Horror & Dark Dungeon SFX + CRT Kit", "url": "https://offline-desk-tools.itch.io/psx-retro-horror-dungeon-sfx-kit", "badge": "120 WAVs + 24 Overlays", "color": "#EF4444", "items": [{"file": "sfx/horror/crt_power_on.wav", "name": "Crt Power On", "raw": "crt_power_on.wav"}, {"file": "sfx/horror/door_creak_01.wav", "name": "Door Creak 01", "raw": "door_creak_01.wav"}, {"file": "sfx/horror/door_heavy_slam_01.wav", "name": "Door Heavy Slam 01", "raw": "door_heavy_slam_01.wav"}, {"file": "sfx/horror/flashlight_click_on.wav", "name": "Flashlight Click On", "raw": "flashlight_click_on.wav"}, {"file": "sfx/horror/heartbeat_02_tense.wav", "name": "Heartbeat 02 Tense", "raw": "heartbeat_02_tense.wav"}, {"file": "sfx/horror/horror_note_pickup.wav", "name": "Horror Note Pickup", "raw": "horror_note_pickup.wav"}, {"file": "sfx/horror/horror_save_typewriter.wav", "name": "Horror Save Typewriter", "raw": "horror_save_typewriter.wav"}, {"file": "sfx/horror/horror_ui_select_01.wav", "name": "Horror Ui Select 01", "raw": "horror_ui_select_01.wav"}, {"file": "sfx/horror/jumpscare_01_violin_screech.wav", "name": "Jumpscare 01 Violin Screech", "raw": "jumpscare_01_violin_screech.wav"}, {"file": "sfx/horror/jumpscare_03_sub_braaam.wav", "name": "Jumpscare 03 Sub Braaam", "raw": "jumpscare_03_sub_braaam.wav"}, {"file": "sfx/horror/jumpscare_06_glitch_scare.wav", "name": "Jumpscare 06 Glitch Scare", "raw": "jumpscare_06_glitch_scare.wav"}, {"file": "sfx/horror/loop_basement_drone.wav", "name": "Loop Basement Drone", "raw": "loop_basement_drone.wav"}, {"file": "sfx/horror/loop_hospital_hum.wav", "name": "Loop Hospital Hum", "raw": "loop_hospital_hum.wav"}, {"file": "sfx/horror/loop_radio_static.wav", "name": "Loop Radio Static", "raw": "loop_radio_static.wav"}, {"file": "sfx/horror/power_blackout_01.wav", "name": "Power Blackout 01", "raw": "power_blackout_01.wav"}, {"file": "sfx/horror/psx_glitch_burst_01.wav", "name": "Psx Glitch Burst 01", "raw": "psx_glitch_burst_01.wav"}, {"file": "sfx/horror/psx_lofi_ui_01.wav", "name": "Psx Lofi Ui 01", "raw": "psx_lofi_ui_01.wav"}, {"file": "sfx/horror/reverse_riser_02.wav", "name": "Reverse Riser 02", "raw": "reverse_riser_02.wav"}, {"file": "sfx/horror/step_stone_hall_01.wav", "name": "Step Stone Hall 01", "raw": "step_stone_hall_01.wav"}, {"file": "sfx/horror/vhs_tape_insert.wav", "name": "Vhs Tape Insert", "raw": "vhs_tape_insert.wav"}]}];
+const AC = window.AudioContext || window.webkitAudioContext;
+let ctx = null, cur = 0; const cache = new Map();
+function getCtx(){if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();return ctx;}
+async function play(file, el){
+  const c = getCtx();
+  if(!cache.has(file)){const r=await fetch(file);cache.set(file,await c.decodeAudioData(await r.arrayBuffer()));}
+  const src=c.createBufferSource();src.buffer=cache.get(file);src.connect(c.destination);src.start(0);
+  if(el){el.classList.add('playing');setTimeout(()=>el.classList.remove('playing'),400);}
+}
+function render(){
+  const tabs=document.getElementById('tabs'); tabs.innerHTML='';
+  KITS.forEach((k,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===cur?' active':'');
+    b.style.setProperty('--c',k.color);
+    b.textContent=`${k.title.split('(')[0].trim()} (${k.items.length} Demo WAVs)`;
+    b.onclick=()=>{cur=i;render();};
+    tabs.appendChild(b);
+  });
+  const k=KITS[cur];
+  document.getElementById('kitBar').innerHTML=`<div><strong>${k.title}</strong> <span style="color:#94A3B8;font-size:13px;margin-left:8px;">${k.badge}</span></div><a class="cta" style="padding:8px 14px;font-size:13px;" href="${k.url}" target="_blank" rel="noopener">Get Free Demo / Full Pack on itch.io →</a>`;
+  const grid=document.getElementById('grid'); grid.innerHTML='';
+  k.items.forEach(it=>{
+    const b=document.createElement('button'); b.className='pad';
+    b.innerHTML=`<div class="pad-n">▶ ${it.name}</div><div class="pad-f">${it.raw}</div>`;
+    b.onclick=()=>play(it.file,b);
+    grid.appendChild(b);
+  });
+}
+render();
+</script>
+</body>
+</html>
