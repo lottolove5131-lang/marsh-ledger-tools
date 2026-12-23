@@ -49,33 +49,36 @@ const runners = [];
 const grid = document.getElementById('grid');
 window.__SHADER_ERRORS = [];
 
+// Single shared offscreen WebGL context -> blits to all 25 2D canvases (avoids browser 16-context limit!)
+const off = document.createElement('canvas');
+off.width = 260; off.height = 200;
+const gl = off.getContext('webgl', { preserveDrawingBuffer: true });
+const vShader = gl.createShader(gl.VERTEX_SHADER);
+gl.shaderSource(vShader, VS); gl.compileShader(vShader);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
 SHADERS.forEach(s => {
   const el = document.createElement('div'); el.className = 'card';
   el.innerHTML = `<canvas width="260" height="200"></canvas><div class="meta"><div class="cat">${s.cat}${s.demo?' • IN FREE DEMO':''}</div><div class="ttl">${s.title}</div><div class="dsc">${s.desc}</div><label class="sl"><span>${s.p1[0]}</span><input type="range" min="${s.p1[2]}" max="${s.p1[3]}" step="0.01" value="${s.p1[1]}"/></label></div>`;
   grid.appendChild(el);
-  const canvas = el.querySelector('canvas');
-  const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true });
+  const c2d = el.querySelector('canvas').getContext('2d');
   const range = el.querySelector('input');
   let p1Val = s.p1[1];
   range.addEventListener('input', e => p1Val = parseFloat(e.target.value));
   const fsSrc = COMMON_FS + `void main(){ vec4 base = sampleCard(uv); vec4 col = base; ${s.glsl} gl_FragColor = col; }`;
-  const compile = (type, src) => {
-    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
-    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) window.__SHADER_ERRORS.push(s.id + ': ' + gl.getShaderInfoLog(sh));
-    return sh;
-  };
+  const fShader = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fShader, fsSrc); gl.compileShader(fShader);
+  if(!gl.getShaderParameter(fShader, gl.COMPILE_STATUS)) window.__SHADER_ERRORS.push(s.id + ': ' + gl.getShaderInfoLog(fShader));
   const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
-  gl.linkProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  gl.attachShader(prog, vShader); gl.attachShader(prog, fShader); gl.linkProgram(prog);
   const loc = gl.getAttribLocation(prog, 'a_pos');
   const uTime = gl.getUniformLocation(prog, 'u_time');
   const uP1 = gl.getUniformLocation(prog, 'u_p1');
   const uP2 = gl.getUniformLocation(prog, 'u_p2');
   runners.push((t) => {
+    gl.viewport(0, 0, 260, 200);
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.enableVertexAttribArray(loc);
@@ -84,6 +87,7 @@ SHADERS.forEach(s => {
     gl.uniform1f(uP1, p1Val);
     gl.uniform1f(uP2, s.p2[1]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    c2d.drawImage(off, 0, 0);
   });
 });
 
