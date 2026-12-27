@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23181412'/><circle cx='16' cy='16' r='9' fill='%23c86442'/></svg>" />
+<title>ONGGI-AIR — Generative Terracotta Evaporative Cooling Tower</title>
+<meta name="description" content="ONGGI-AIR reimagines traditional Korean porous earthenware (onggi) as a zero-electricity sculptural evaporative cooling tower for sunlit urban interiors." />
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --ink: #1b1815;
+    --muted: #665d55;
+    --clay: #b85c3c;
+    --clay-soft: #d98262;
+    --line: rgba(27, 24, 21, 0.13);
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Inter", "Segoe UI", -apple-system, sans-serif; line-height: 1.65; }
+  header { max-width: 1180px; margin: 0 auto; padding: 28px 24px 18px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); }
+  .mark { font-size: 13px; letter-spacing: 0.24em; font-weight: 700; text-transform: uppercase; }
+  .meta { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: end; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .kicker { font-size: 11px; letter-spacing: 0.22em; color: var(--clay); text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  h1 { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .lead { font-size: 16px; color: #3d3630; max-width: 56ch; }
+  .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .spec b { display: block; font-size: 18px; color: var(--clay); }
+  .spec span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  figure.plate { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  figure.plate img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+  figure.plate figcaption { padding: 14px 18px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 820px) { .two-up { grid-template-columns: 1fr; } }
+  .sim-section { background: #171412; color: #f3ede6; border-radius: 14px; padding: 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center; }
+  @media (max-width: 900px) { .sim-section { grid-template-columns: 1fr; } }
+  #simCanvas { width: 100%; height: 320px; border-radius: 10px; background: #100e0c; border: 1px solid rgba(217,130,98,0.28); display: block; }
+  .sim-panel { display: flex; flex-direction: column; gap: 14px; }
+  .sim-panel h2 { font-size: 21px; color: #f8e4d4; font-weight: 600; }
+  .sim-panel p { font-size: 13.5px; color: #bfb3a8; }
+  .ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #d9cec3; }
+  .ctrl-row { display: flex; justify-content: space-between; font-family: Consolas, monospace; }
+  input[type="range"] { width: 100%; accent-color: #d98262; cursor: pointer; }
+  .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .metric { background: rgba(217,130,98,0.12); border: 1px solid rgba(217,130,98,0.32); border-radius: 8px; padding: 10px 12px; }
+  .metric strong { display: block; font-size: 20px; color: #f6b394; font-family: Consolas, monospace; }
+  .metric span { font-size: 11px; color: #bfb3a8; text-transform: uppercase; letter-spacing: 0.08em; }
+  .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .process { grid-template-columns: 1fr; } }
+  .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .p-card h3 { font-size: 15px; margin-bottom: 8px; color: var(--clay); letter-spacing: 0.04em; }
+  .p-card p { font-size: 13.5px; color: #443d37; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">ONGGI-AIR · Industrial Design Study</div>
+  <div class="meta">Runway AI Festival 2027 · Design Discipline</div>
+</header>
+
+<main>
+  <section class="hero-grid">
+    <div>
+      <div class="kicker">Zero-Electricity Passive Thermal Architecture</div>
+      <h1>ONGGI-AIR</h1>
+      <p class="lead">
+        Inspired by centuries-old Korean <em>onggi</em> earthenware—whose microscopic clay pores naturally breathe to regulate fermentation temperature—ONGGI-AIR is a 75 cm sculptural terracotta evaporative cooling tower. Water poured into its precision brushed-aluminum upper ring migrates downward through helically fluted unglazed clay louvers, cooling warm indoor air by up to 6.8°C through pure passive psychrometric evaporation with zero electricity, zero refrigerant, and zero mechanical noise.
+      </p>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>0 W</b><span>Electrical Draw</span></div>
+      <div class="spec"><b>−6.8°C</b><span>Peak Outlet Drop</span></div>
+      <div class="spec"><b>750 mm</b><span>Fluted Clay Tower</span></div>
+    </div>
+  </section>
+
+  <figure class="plate">
+    <img src="onggi_hero.jpg" alt="ONGGI-AIR sculptural terracotta evaporative cooling tower in sunlit architectural gallery" />
+    <figcaption>
+      <span>Plate 01 — Helical Fluted Terracotta &amp; Satin Anodized Aluminum Reservoir Ring</span>
+      <span>Generative Material Study · Nano Banana 3</span>
+    </figcaption>
+  </figure>
+
+  <section class="two-up">
+    <figure class="plate">
+      <img src="onggi_detail.jpg" alt="Macro detail of porous terracotta flutes meeting machined brushed aluminum collar" />
+      <figcaption>
+        <span>Plate 02 — Capillary Micro-Porosity &amp; Machined Collar Joinery</span>
+        <span>0.8–2.4 μm Firing Pore Spec</span>
+      </figcaption>
+    </figure>
+    <figure class="plate">
+      <img src="onggi_interior.jpg" alt="ONGGI-AIR standing calmly beside oak bench and sheer linen curtains in sunlit apartment" />
+      <figcaption>
+        <span>Plate 03 — Spatial Integration &amp; Raking Afternoon Shadow Study</span>
+        <span>Zero-Decibel Domestic Footprint</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sim-section">
+    <canvas id="simCanvas" width="680" height="320"></canvas>
+    <div class="sim-panel">
+      <div class="kicker" style="color:#f6b394;margin:0;">Interactive Psychrometric Lab</div>
+      <h2>Evaporative Convection Simulator</h2>
+      <p>Adjust ambient room temperature, relative humidity, and terracotta firing porosity to model passive downdraft airflow and wet-bulb temperature depression across the helical louvers.</p>
+
+      <label class="ctrl">
+        <span class="ctrl-row"><span>Ambient Room Temp</span><span id="tVal">32.0 °C</span></span>
+        <input id="tSlider" type="range" min="24" max="40" step="0.5" value="32" />
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-row"><span>Relative Humidity</span><span id="hVal">35 %</span></span>
+        <input id="hSlider" type="range" min="15" max="80" step="1" value="35" />
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-row"><span>Terracotta Micro-Porosity</span><span id="pVal">18 %</span></span>
+        <input id="pSlider" type="range" min="8" max="26" step="1" value="18" />
+      </label>
+
+      <div class="readout-grid">
+        <div class="metric"><strong id="outTemp">26.4 °C</strong><span>Cooled Air Outlet</span></div>
+        <div class="metric"><strong id="dropVal">−5.6 °C</strong><span>Thermal Depression</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="p-card">
+      <h3>01 · Generative Form Exploration</h3>
+      <p>Using Nano Banana 3 under a locked studio light and material vocabulary (unglazed iron-rich clay, bead-blasted aluminum, travertine plinth), we iterated louver pitch, helical torsion, and thermal shadow geometry to maximize wet surface area per liter of footprint.</p>
+    </div>
+    <div class="p-card">
+      <h3>02 · Ceramic Capillary Physics</h3>
+      <p>Gravity feeds water from the removable top ring into 24 vertical capillary flutes. Controlled kiln porosity lets moisture sweat invisibly to the exterior skin without dripping, creating a continuous buoyant downdraft of cooled air.</p>
+    </div>
+    <div class="p-card">
+      <h3>03 · Circular Material Longevity</h3>
+      <p>Only two mono-materials compose the entire object: locally sourced stoneware clay and recyclable 6061 aluminum. Zero adhesives, zero PCBs, zero planned obsolescence—designed to patina gracefully across decades.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>ONGGI-AIR Conceptual Industrial Design Archive · Created by Bojun Seo</span>
+  <span>※ Conceptual design prototype &amp; generative visualization study.</span>
+</footer>
+
+<script>
+(() => {
+  const c = document.getElementById("simCanvas");
+  const ctx = c.getContext("2d");
+  const tS = document.getElementById("tSlider");
+  const hS = document.getElementById("hSlider");
+  const pS = document.getElementById("pSlider");
+
+  const particles = Array.from({ length: 110 }, () => ({
+    x: 110 + Math.random() * 460,
+    y: Math.random() * 320,
+    vy: 0.6 + Math.random() * 1.1,
+    vx: (Math.random() - 0.5) * 0.4,
+    r: 1.5 + Math.random() * 2.2
+  }));
+
+  function compute() {
+    const T = parseFloat(tS.value);
+    const RH = parseFloat(hS.value);
+    const por = parseFloat(pS.value);
+    // Stull wet-bulb approximation
+    const Tw = T * Math.atan(0.151977 * Math.sqrt(RH + 8.313659))
+      + Math.atan(T + RH) - Math.atan(RH - 1.676331)
+      + 0.00391838 * Math.pow(RH, 1.5) * Math.atan(0.023101 * RH) - 4.686035;
+    const eff = Math.min(0.84, 0.34 + (por - 8) * 0.026);
+    const drop = Math.max(0.4, (T - Tw) * eff);
+    const out = T - drop;
+    document.getElementById("tVal").textContent = `${T.toFixed(1)} °C`;
+    document.getElementById("hVal").textContent = `${RH} %`;
+    document.getElementById("pVal").textContent = `${por} %`;
+    document.getElementById("outTemp").textContent = `${out.toFixed(1)} °C`;
+    document.getElementById("dropVal").textContent = `−${drop.toFixed(1)} °C`;
+    return { T, RH, por, drop };
+  }
+
+  let tick = 0;
+  function draw() {
+    tick += 0.03;
+    const { drop, por } = compute();
+    const w = c.width, h = c.height;
+    ctx.fillStyle = "#100e0c";
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw sculptural fluted terracotta cross-section tower in center
+    const cx = w / 2;
+    const topY = 48, botY = 274;
+    // Aluminum top ring
+    ctx.fillStyle = "#c9ced4";
+    ctx.fillRect(cx - 58, topY - 12, 116, 14);
+
+    // Terracotta fluted body
+    for (let i = -5; i <= 5; i++) {
+      const x = cx + i * 11;
+      const shade = 148 + Math.round(Math.cos(i * 0.55) * 44);
+      ctx.fillStyle = `rgb(${shade}, ${Math.round(shade * 0.49)}, ${Math.round(shade * 0.33)})`;
+      ctx.beginPath();
+      ctx.moveTo(x - 4, topY + 2);
+      ctx.quadraticCurveTo(x - 8 + Math.sin(tick + i) * 1.2, (topY + botY) / 2, x - 5, botY);
+      ctx.lineTo(x + 5, botY);
+      ctx.quadraticCurveTo(x + 2, (topY + botY) / 2, x + 4, topY + 2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Subtle evaporative blue-cyan cooling halo around tower
+    const coolAlpha = Math.min(0.42, drop / 16);
+    const grad = ctx.createRadialGradient(cx, (topY + botY) / 2, 35, cx, (topY + botY) / 2, 220);
+    grad.addColorStop(0, `rgba(118, 212, 226, ${coolAlpha})`);
+    grad.addColorStop(1, "rgba(118, 212, 226, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Animated warm intake -> cool downdraft plume particles
+    for (const pt of particles) {
+      const distX = Math.abs(pt.x - cx);
+      const cooled = pt.y > topY + 20 && distX < 120;
+      pt.y += pt.vy * (0.65 + drop * 0.14);
+      if (pt.y > botY - 18) {
+        pt.x += (pt.x < cx ? -1 : 1) * (1.1 + drop * 0.18);
+      } else {
+        pt.x += Math.sin(tick + pt.y * 0.04) * 0.45 + (pt.x < cx ? 0.2 : -0.2);
+      }
+      if (pt.y > h - 8 || pt.x < 16 || pt.x > w - 16) {
+        pt.y = 14 + Math.random() * 40;
+        pt.x = cx + (Math.random() - 0.5) * 210;
+      }
+      ctx.fillStyle = cooled ? "rgba(126, 222, 236, 0.78)" : "rgba(242, 154, 108, 0.55)";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Legend labels
+    ctx.font = "11px Consolas, monospace";
+    ctx.fillStyle = "rgba(242,154,108,0.85)";
+    ctx.fillText("WARM INTAKE AIR", 22, 28);
+    ctx.fillStyle = "rgba(126,222,236,0.9)";
+    ctx.fillText(`PASSIVE COOLED DOWNDRAFT (−${drop.toFixed(1)}°C · POROSITY ${por}%)`, 22, h - 16);
+
+    requestAnimationFrame(draw);
+  }
+  [tS, hS, pS].forEach(el => el.addEventListener("input", compute));
+  draw();
+})();
+</script>
+</body>
+</html>
