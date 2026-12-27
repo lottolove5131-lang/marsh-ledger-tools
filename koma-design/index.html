@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOMA — Generative Acoustic Lattice Desk Lamp | Runway AI Festival 2027 Design Entry</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --ink: #1a1917;
+    --muted: #69645c;
+    --accent: #c98a3a;
+    --line: #e4ded4;
+    --dark: #151412;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(246, 243, 238, 0.92);
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    z-index: 20;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.22em; font-size: 0.95rem; }
+  .meta-pill {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .hero {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 64px 6vw 40px;
+  }
+  .kicker {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    max-width: 920px;
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 740px;
+    margin-bottom: 38px;
+  }
+  .hero-img-wrap {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e9e4db;
+    box-shadow: 0 24px 60px rgba(26, 25, 23, 0.10);
+    aspect-ratio: 16 / 9;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .stat .num { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
+  .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 6vw;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .section-sub { color: var(--muted); max-width: 720px; margin-bottom: 32px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .gallery-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .gallery-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: #e9e4db;
+  }
+  .gallery-cap { padding: 18px 22px; }
+  .gallery-cap h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .gallery-cap p { font-size: 0.9rem; color: var(--muted); }
+
+  /* Interactive Generative Lattice Simulator */
+  .sim-panel {
+    background: var(--dark);
+    color: #f3efe8;
+    border-radius: 18px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  #latticeCanvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 11;
+    border-radius: 12px;
+    background: #0e0d0b;
+    display: block;
+  }
+  .ctrl-group { margin-bottom: 22px; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #c7bfb2;
+    margin-bottom: 8px;
+  }
+  .ctrl-label strong { color: #f4c67a; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: #d99b44;
+    cursor: pointer;
+  }
+  .sim-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .ro-box {
+    background: rgba(255,255,255,0.05);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .ro-box span { display: block; font-size: 0.72rem; color: #a79f92; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ro-box b { font-size: 1.15rem; color: #f6ead4; }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .step-num { font-size: 0.75rem; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; margin-bottom: 10px; }
+  .step-card h3 { font-size: 1rem; margin-bottom: 8px; }
+  .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  th, td {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  th { background: #efebe3; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #4c4841; }
+  tr:last-child td { border-bottom: none; }
+
+  footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 6vw 64px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .stats-row, .two-col, .sim-panel, .process-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">KOMA · 01</div>
+  <div class="meta-pill">Conceptual Industrial Design · AI Morphogenesis Study</div>
+</header>
+
+<div class="hero">
+  <div class="kicker">Runway AI Festival 2027 · Design Discipline Submission</div>
+  <h1>KOMA: Generative Acoustic Lattice Desk Lamp</h1>
+  <p class="lead">
+    Compact urban apartments suffer from two quiet sensory fatigues: harsh mid-frequency wall echo and stark overhead LED glare. KOMA unites a 2700K indirect desk luminaire with a 3D-printed bio-ceramic Helmholtz acoustic diffuser—merging traditional Korean <em>Hanji</em> lattice craft with generative AI morphological exploration.
+  </p>
+  <div class="hero-img-wrap">
+    <img src="./koma_hero.png" alt="KOMA Generative Acoustic Lattice Desk Lamp on pale oak studio desk">
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="num">500–2,400 Hz</div><div class="lbl">Target Speech-Band Echo Softening</div></div>
+    <div class="stat"><div class="num">2700K CRI 97</div><div class="lbl">Glare-Free Indirect Amber Glow</div></div>
+    <div class="stat"><div class="num">3 Materials</div><div class="lbl">Bio-Ceramic · Aluminum · Cedar</div></div>
+    <div class="stat"><div class="num">218 × 164 mm</div><div class="lbl">Footprint for Compact Desks</div></div>
+  </div>
+</div>
+
+<section>
+  <h2>Interactive Generative Lattice Explorer</h2>
+  <p class="section-sub">
+    Drag the acoustic frequency, aperture porosity, and luminance controls below to explore how KOMA's generative Helmholtz cell geometry adapts to different compact room acoustics before 3D ceramic printing.
+  </p>
+  <div class="sim-panel">
+    <canvas id="latticeCanvas" width="720" height="495"></canvas>
+    <div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Target Room Echo Band</span><strong id="freqVal">1,150 Hz</strong></div>
+        <input id="freqSlider" type="range" min="400" max="2800" step="50" value="1150">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Lattice Aperture Porosity</span><strong id="poroVal">38%</strong></div>
+        <input id="poroSlider" type="range" min="18" max="62" step="2" value="38">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Indirect Luminance Warmth</span><strong id="kelvinVal">2,700 K</strong></div>
+        <input id="kelvinSlider" type="range" min="2200" max="3400" step="100" value="2700">
+      </div>
+      <div class="sim-readout">
+        <div class="ro-box"><span>Cell Neck Depth</span><b id="neckOut">14.2 mm</b></div>
+        <div class="ro-box"><span>Estimated NRC</span><b id="nrcOut">0.64</b></div>
+        <div class="ro-box"><span>Lattice Cells</span><b id="cellOut">144 units</b></div>
+        <div class="ro-box"><span>Light Diffusion</span><b id="diffOut">Indirect 94%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Materiality, Tactile Detail & Evening Atmosphere</h2>
+  <p class="section-sub">
+    Designed without touchscreens or app bloat—a single knurled cedar rotary dial adjusts warm dimming while the ceramic dome quietly dampens desk-level reverberation during reading and late-night work.
+  </p>
+  <div class="two-col">
+    <div class="gallery-card">
+      <img src="./koma_detail.png" alt="Macro detail of KOMA 3D-printed bio-ceramic acoustic lattice and cedar dial">
+      <div class="gallery-cap">
+        <h3>01 · Generative Micro-Baffle Ceramic Shell</h3>
+        <p>Slip-cast / binder-jetted bone-white bio-ceramic with graded micro-cavities tuned to break up flutter echo between parallel apartment walls.</p>
+      </div>
+    </div>
+    <div class="gallery-card">
+      <img src="./koma_evening.png" alt="KOMA desk lamp casting warm 2700K pool of light at blue hour">
+      <div class="gallery-cap">
+        <h3>02 · KOMA-02 Elevated — Blue-Hour Sanctuary Lighting</h3>
+        <p>The elevated companion silhouette shares the identical bio-ceramic Helmholtz dome, anodized aluminum hardware, and cedar dimmer—casting glare-free 2700K reading light across compact desks at dusk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>AI-Assisted Industrial Design Workflow</h2>
+  <p class="section-sub">
+    Generative AI served as an accelerated morphological sketchpad and material simulator—allowing rapid evaluation of 60+ ceramic lattice permutations before locking the final 3-material assembly.
+  </p>
+  <div class="process-grid">
+    <div class="step-card">
+      <div class="step-num">PHASE 01</div>
+      <h3>Acoustic Problem Framing</h3>
+      <p>Defined compact-desk reverberation (500–2,400 Hz) and screen-glare fatigue as a unified physical object brief instead of separate wall panels and lamps.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">PHASE 02</div>
+      <h3>Generative Form Exploration</h3>
+      <p>Used Nano Banana 3 generative imaging to iterate across Korean <em>Hanji</em> lattice geometry, Japanese cedar joinery, and Helmholtz perforated ceramic shells across both compact and elevated silhouettes.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">PHASE 03</div>
+      <h3>Parametric Acoustic Tuning</h3>
+      <p>Translated the strongest AI visual silhouettes into parametric cell-depth and porosity rules (simulated interactively above) for feasible 3D ceramic printing.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">PHASE 04</div>
+      <h3>CMF & Studio Visualization</h3>
+      <p>Locked a restrained 3-material palette (unglazed ivory bio-ceramic, bead-blasted aluminum, oiled cedar) and validated light-spill behavior in studio & evening scenes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>CMF & Component Specification</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Material & Finish</th><th>Acoustic / Optical Role</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Outer Acoustic Dome</td><td>3D-Printed Matte Ivory Bio-Ceramic (Unglazed)</td><td>Micro-baffle Helmholtz resonator shell; warm interior reflection</td></tr>
+      <tr><td>Optical Core & Collar</td><td>CNC-Milled Bead-Blasted Anodized Aluminum</td><td>Passive thermal sink for 2700K CRI 97 COB LED array</td></tr>
+      <tr><td>Tactile Control Dial</td><td>Reclaimed Oiled Dark Cedar Wood</td><td>Stepless analog rotary dimming; zero screens or indicator LEDs</td></tr>
+      <tr><td>Acoustic Foot Pad</td><td>Recycled Compressed Wool Felt (4 mm)</td><td>Decouples desk vibration and prevents surface resonance</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <div><strong>KOMA — Generative Acoustic Lattice Desk Lamp</strong> · Conceptual Industrial Design by Sunmi Jang (2026–2027)</div>
+  <div>Note: Conceptual industrial design showcase created for festival exhibition. All characters, product specs, and scenarios are conceptual / fictional.</div>
+</footer>
+
+<script>
+const canvas = document.getElementById('latticeCanvas');
+const ctx = canvas.getContext('2d');
+const fSlider = document.getElementById('freqSlider');
+const pSlider = document.getElementById('poroSlider');
+const kSlider = document.getElementById('kelvinSlider');
+
+function kelvinColor(k) {
+  const t = (k - 2200) / 1200;
+  const r = 255;
+  const g = Math.round(168 + t * 62);
+  const b = Math.round(84 + t * 105);
+  return { r, g, b };
+}
+
+function render() {
+  const freq = Number(fSlider.value);
+  const poro = Number(pSlider.value);
+  const kelv = Number(kSlider.value);
+
+  document.getElementById('freqVal').textContent = freq.toLocaleString() + ' Hz';
+  document.getElementById('poroVal').textContent = poro + '%';
+  document.getElementById('kelvinVal').textContent = kelv.toLocaleString() + ' K';
+
+  const neck = (24 - (freq - 400) / 160).toFixed(1);
+  const nrc = Math.min(0.84, Math.max(0.42, 0.44 + (poro / 100) * 0.55 - Math.abs(freq - 1250) / 9000)).toFixed(2);
+  const cols = Math.round(8 + (freq - 400) / 300);
+  const rows = Math.round(cols * 0.65);
+  document.getElementById('neckOut').textContent = neck + ' mm';
+  document.getElementById('nrcOut').textContent = nrc;
+  document.getElementById('cellOut').textContent = (cols * rows) + ' units';
+  document.getElementById('diffOut').textContent = 'Indirect ' + (100 - Math.round(poro * 0.18)) + '%';
+
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const c = kelvinColor(kelv);
+  // Warm interior dome glow behind lattice
+  const grad = ctx.createRadialGradient(w * 0.5, h * 0.54, 24, w * 0.5, h * 0.54, w * 0.46);
+  grad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, 0.92)`);
+  grad.addColorStop(0.55, `rgba(${c.r}, ${Math.round(c.g * 0.85)}, ${Math.round(c.b * 0.72)}, 0.42)`);
+  grad.addColorStop(1, 'rgba(14, 13, 11, 1)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Draw sculptural bio-ceramic dome silhouette with generative Helmholtz hexagonal-hanji cells
+  const cx = w * 0.5, cy = h * 0.52, rx = 250, ry = 175;
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.clip();
+
+  const stepX = (rx * 2) / cols;
+  const stepY = (ry * 2) / rows;
+  const radScale = 0.22 + (poro / 100) * 0.46;
+
+  // Ceramic matte body mask
+  ctx.fillStyle = 'rgba(235, 229, 218, 0.88)';
+  ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+
+  for (let r = -1; r <= rows + 1; r++) {
+    for (let q = -1; q <= cols + 1; q++) {
+      const px = cx - rx + (q + (r % 2) * 0.5) * stepX;
+      const py = cy - ry + r * stepY;
+      const dx = (px - cx) / rx, dy = (py - cy) / ry;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > 0.98) continue;
+      // Organic curvature modulation (cells gently taper toward dome rim)
+      const localR = Math.min(stepX, stepY) * radScale * (1.0 - dist * 0.34);
+
+      // Recessed cavity shadow
+      ctx.beginPath();
+      ctx.arc(px + 2, py + 2.5, localR * 1.06, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(62, 54, 46, 0.35)';
+      ctx.fill();
+
+      // Warm backlit acoustic aperture
+      const cellGlow = ctx.createRadialGradient(px, py, 1, px, py, localR);
+      cellGlow.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, ${0.95 - dist * 0.35})`);
+      cellGlow.addColorStop(1, `rgba(${Math.round(c.r * 0.55)}, ${Math.round(c.g * 0.42)}, ${Math.round(c.b * 0.28)}, 0.85)`);
+      ctx.beginPath();
+      ctx.arc(px, py, localR, 0, Math.PI * 2);
+      ctx.fillStyle = cellGlow;
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  // Outer dome rim + anodized aluminum base
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(245, 238, 226, 0.65)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Minimalist acoustic absorption curve overlay at bottom
+  ctx.beginPath();
+  for (let x = 60; x <= w - 60; x += 8) {
+    const f = 300 + ((x - 60) / (w - 120)) * 2800;
+    const bell = Math.exp(-Math.pow((f - freq) / 620, 2));
+    const y = h - 26 - bell * (poro * 0.72);
+    if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = `rgba(${c.r}, ${c.g}, ${c.b}, 0.85)`;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(220, 212, 200, 0.72)';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Acoustic Absorption Envelope (300 Hz – 3,100 Hz)', 62, h - 10);
+}
+
+[fSlider, pSlider, kSlider].forEach(el => el.addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
