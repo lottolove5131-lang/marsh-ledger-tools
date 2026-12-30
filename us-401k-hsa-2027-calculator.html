@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 US 401(k) ($25,500) &amp; HSA ($9,000) Tax Savings Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate 2027 federal, state, and FICA tax savings using official IRS 2027 limits: $25,500 401(k) ($8,500/$11,750 catch-up), $4,500/$9,000 HSA, and $7,500 IRA with per-paycheck schedules.">
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-401k-hsa-2027-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 US 401(k) ($25,500) & HSA ($9,000) Tax Savings Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-401k-hsa-2027-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any"
+  }
+  </script>
+  <meta property="og:title" content="2027 US 401(k) ($25,500) &amp; HSA ($9,000) Tax Savings Calculator — Marsh Ledger Tools">
+  <meta property="og:description" content="Model 2027 IRS Notice 2026-66 401(k) ($25,500) and Rev. Proc. 2026-24 HSA ($4,500/$9,000) tax savings, employer match, and exact per-paycheck deductions.">
+  <style>
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .preset-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-chip:hover, .preset-chip.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .leanpub-box { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#f8fafc; border-radius:14px; padding:22px; margin:24px 0; border:1px solid #334155; }
+    .leanpub-box h2 { color:#fff; margin:0 0 8px; }
+    .leanpub-box p { color:#cbd5e1; font-size:14px; margin:0 0 16px; }
+    .lp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .lp-card { background:rgba(255,255,255,0.06); border:1px solid rgba(148,163,184,0.28); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .lp-card h3 { color:#f8fafc; font-size:15.5px; margin:0 0 6px; line-height:1.3; }
+    .lp-card p { color:#cbd5e1; font-size:13px; margin:0; line-height:1.5; }
+    .lp-tag { display:inline-block; font-size:11px; font-weight:700; color:#93c5fd; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="us-401k-hsa-2027-calculator.html" class="active">2027 401(k) &amp; HSA</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="cloud-gpu-cost-calculator.html">Cloud GPU</a>
+        <a href="kdp-royalty-acos-calculator.html">KDP ACoS</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">2027 IRS Official Limits · Notice 2026-66 &amp; Rev. Proc. 2026-24</span>
+      <h1>2027 US 401(k) ($25,500) &amp; HSA ($9,000) Tax Savings Calculator</h1>
+      <p class="lead">Model your exact 2027 federal, state, and FICA tax savings with updated IRS limits: <strong>$25,500</strong> 401(k) elective deferral (+$8,500 age 50+ or +$11,750 ages 60–63 super catch-up), <strong>$4,500 self / $9,000 family</strong> HSA, employer match, and per-paycheck deduction targets.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2027 Compensation &amp; Contribution Inputs</h2>
+        <div class="preset-row">
+          <button class="preset-chip active" type="button" onclick="applyPreset(140000,'single',35,25500,4500,'self',5,4,26,this)">Tech / PM ($140k, Single)</button>
+          <button class="preset-chip" type="button" onclick="applyPreset(220000,'mfj',42,25500,9000,'family',6,5,26,this)">Dual-Income Family ($220k)</button>
+          <button class="preset-chip" type="button" onclick="applyPreset(180000,'single',55,34000,5500,'self',5,4,24,this)">Age 55 Catch-Up ($180k)</button>
+          <button class="preset-chip" type="button" onclick="applyPreset(210000,'mfj',61,37250,10000,'family',5,4,26,this)">Age 60–63 Super Catch-Up</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="grossSalary">Annual W-2 Gross Salary ($)</label>
+            <input id="grossSalary" type="number" step="5000" min="0" value="140000" />
+          </div>
+          <div class="field">
+            <label for="filingStatus">Filing Status</label>
+            <select id="filingStatus">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="age">Your Age in 2027</label>
+            <input id="age" type="number" min="18" max="85" value="35" />
+          </div>
+          <div class="field">
+            <label for="statePct">Marginal State Tax Rate (%)</label>
+            <input id="statePct" type="number" step="0.25" min="0" max="14" value="5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="k401">Pre-Tax 401(k) / 403(b) ($ / yr)</label>
+            <input id="k401" type="number" step="500" min="0" max="40000" value="25500" />
+          </div>
+          <div class="field">
+            <label for="matchPct">Employer 401(k) Match (% of salary)</label>
+            <input id="matchPct" type="number" step="0.5" min="0" max="20" value="4" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="hsaType">HDHP / HSA Coverage Tier</label>
+            <select id="hsaType">
+              <option value="self" selected>Self-Only ($4,500 cap)</option>
+              <option value="family">Family ($9,000 cap)</option>
+              <option value="none">No HSA ($0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hsaAmt">Annual Payroll HSA Contribution ($)</label>
+            <input id="hsaAmt" type="number" step="250" min="0" max="12000" value="4500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="payFreq">Paychecks per Year</label>
+            <select id="payFreq">
+              <option value="26" selected>26 (Biweekly)</option>
+              <option value="24">24 (Semi-monthly)</option>
+              <option value="12">12 (Monthly)</option>
+              <option value="52">52 (Weekly)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="iraAmt">Optional Traditional / Roth IRA ($7,500 cap)</label>
+            <input id="iraAmt" type="number" step="500" min="0" max="10000" value="7500" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn" id="maxOutBtn" type="button">Auto-Fill 2027 Max Limits</button>
+          <button class="btn" id="exportCsv" type="button" style="background:#0f766e;">Export CSV</button>
+          <button class="btn" id="copyLink" type="button" style="background:#334155;">Copy Scenario URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2027 Tax Savings &amp; Per-Paycheck Plan</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Total 2027 Tax Saved</div>
+            <div class="kpi-val" id="totTaxSaved">$0</div>
+            <div class="sub kpi-sub" id="taxSavedSplit">Fed $0 · State $0 · FICA $0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">401(k) Per Paycheck</div>
+            <div class="kpi-val" id="k401Pay">$0</div>
+            <div class="kpi-sub" id="k401Pct">0.0% of gross pay</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">HSA Per Paycheck</div>
+            <div class="kpi-val" id="hsaPay">$0</div>
+            <div class="kpi-sub" id="hsaFicaSub">FICA-exempt via payroll</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Free Employer Match</div>
+            <div class="kpi-val" id="empMatch">$0</div>
+            <div class="kpi-sub" id="totWealth">Total invested: $0 / yr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. Marginal Federal Rate</div>
+            <div class="kpi-val" id="margFed">24%</div>
+            <div class="kpi-sub" id="effNetCost">True take-home cost: $0/yr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Extra 2027 Limit vs 2026</div>
+            <div class="kpi-val" id="delta2026">+$1,100</div>
+            <div class="kpi-sub" id="deltaDetail">401(k) +$1,000 · HSA +$100</div>
+          </div>
+        </div>
+
+        <table class="table" style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>Account (IRS 2027)</th>
+              <th>2026 Cap</th>
+              <th>2027 Cap (Your Age)</th>
+              <th>Your Input</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="limitRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="leanpub-box" aria-label="2027 Career Prep Books on Leanpub">
+      <div class="lp-tag">Accelerate the Top Line Too · Marsh Ledger Career Playbooks on Leanpub</div>
+      <h2>Maximizing 2027 Tax Shelters Starts With Higher Compensation</h2>
+      <p>Preparing for a 2027 promotion or job switch? Get our instant-download PDF &amp; EPUB interview playbooks on Leanpub (60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management · 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, metrics, execution, and leadership frameworks structured for senior PM &amp; group PM loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting · 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing drills, M&amp;A frameworks, and structured math walkthroughs.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Build concise, quantified STAR story banks for conflict, ambiguity, ownership, and executive stakeholder questions.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>2027 IRS Official Contribution Limits Reference</h2>
+      <p>Under <strong>IRS Notice 2026-66</strong>, the 2027 employee elective deferral limit for 401(k), 403(b), and most 457 plans rises by $1,000 to <strong>$25,500</strong> (up from $24,500 in 2026). Workers aged 50+ receive a standard catch-up of <strong>$8,500</strong> (total $34,000), while workers turning <strong>60, 61, 62, or 63</strong> in 2027 qualify for the SECURE 2.0 super catch-up of <strong>$11,750</strong> (total $37,250). Combined employee + employer 415(c) contributions rise to <strong>$75,000</strong> (excluding catch-ups).</p>
+      <p>Under <strong>IRS Revenue Procedure 2026-24</strong>, 2027 HSA contribution limits increase to <strong>$4,500</strong> for self-only HDHP coverage and <strong>$9,000</strong> for family HDHP coverage (+$1,000 catch-up at age 55+). Unlike 401(k) contributions, payroll-deducted HSA contributions bypass <strong>both income tax and 7.65% FICA</strong> (6.2% Social Security up to the wage cap + 1.45% Medicare).</p>
+      <div class="notice"><strong>Disclaimer:</strong> All figures and hypothetical scenarios are illustrative estimates for educational planning only and do not represent tax or legal advice. Verify your plan's SECURE 2.0 Roth catch-up rules (for prior-year FICA wages above the IRS threshold) and consult a CPA for formal filings.</div>
+    </section>
+
+    <section class="cross-section" aria-label="Related Marsh Ledger Calculators">
+      <h2>Related US Tax &amp; Compensation Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link current" href="us-401k-hsa-2027-calculator.html">2027 401(k) &amp; HSA Tax<small>$25,500 401(k) &amp; $9,000 HSA</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">2026 US 1099 Tax<small>SE tax &amp; Form 1040-ES</small></a>
+        <a class="cross-link" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits, EOR break-even</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+        <a class="cross-link" href="ai-agent-token-budget-calculator.html">AI Agent Token Budget<small>Multi-step loops &amp; cache savings</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2027 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ids = ["grossSalary","filingStatus","age","statePct","k401","matchPct","hsaType","hsaAmt","payFreq","iraAmt"];
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    // Simplified 2027 inflation-indexed federal income tax brackets (planning approximation)
+    const BRACKETS = {
+      single: [[12700,0.10],[51600,0.12],[108300,0.22],[206800,0.24],[262600,0.32],[656600,0.35],[Infinity,0.37]],
+      mfj: [[25400,0.10],[103200,0.12],[216600,0.22],[413600,0.24],[525200,0.32],[787900,0.35],[Infinity,0.37]]
+    };
+
+    function progTax(taxable, status) {
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of BRACKETS[status]) {
+        if (taxable <= prev) break;
+        tax += (Math.min(taxable, cap) - prev) * rate;
+        prev = cap;
+      }
+      return tax;
+    }
+
+    function marginalRate(taxable, status) {
+      for (const [cap, rate] of BRACKETS[status]) {
+        if (taxable <= cap) return rate;
+      }
+      return 0.37;
+    }
+
+    function getCaps(age, hsaType) {
+      let k401Base27 = 25500, k401Base26 = 24500;
+      let k401Catch27 = 0, k401Catch26 = 0;
+      if (age >= 60 && age <= 63) { k401Catch27 = 11750; k401Catch26 = 11250; }
+      else if (age >= 50) { k401Catch27 = 8500; k401Catch26 = 8000; }
+
+      let hsaBase27 = hsaType === "family" ? 9000 : (hsaType === "self" ? 4500 : 0);
+      let hsaBase26 = hsaType === "family" ? 8750 : (hsaType === "self" ? 4400 : 0);
+      let hsaCatch = (hsaType !== "none" && age >= 55) ? 1000 : 0;
+
+      let ira27 = 7500 + (age >= 50 ? 1100 : 0);
+      let ira26 = 7500 + (age >= 50 ? 1100 : 0);
+      return {
+        k401Cap27: k401Base27 + k401Catch27,
+        k401Cap26: k401Base26 + k401Catch26,
+        hsaCap27: hsaBase27 + hsaCatch,
+        hsaCap26: hsaBase26 + hsaCatch,
+        iraCap27: ira27,
+        iraCap26: ira26
+      };
+    }
+
+    function applyPreset(sal, status, age, k401, hsa, hsaType, statePct, matchPct, payFreq, btn) {
+      $("grossSalary").value = sal;
+      $("filingStatus").value = status;
+      $("age").value = age;
+      $("k401").value = k401;
+      $("hsaType").value = hsaType;
+      $("hsaAmt").value = hsa;
+      $("statePct").value = statePct;
+      $("matchPct").value = matchPct;
+      $("payFreq").value = payFreq;
+      document.querySelectorAll(".preset-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      calc();
+    }
+
+    function calc() {
+      const sal = Math.max(0, Number($("grossSalary").value) || 0);
+      const status = $("filingStatus").value;
+      const age = Math.max(18, Math.min(85, Number($("age").value) || 35));
+      const stateRate = Math.max(0, (Number($("statePct").value) || 0) / 100);
+      const hsaType = $("hsaType").value;
+      const caps = getCaps(age, hsaType);
+
+      const rawK401 = Math.max(0, Number($("k401").value) || 0);
+      const rawHsa = hsaType === "none" ? 0 : Math.max(0, Number($("hsaAmt").value) || 0);
+      const rawIra = Math.max(0, Number($("iraAmt").value) || 0);
+
+      const effK401 = Math.min(rawK401, caps.k401Cap27);
+      const effHsa = Math.min(rawHsa, caps.hsaCap27);
+      const matchPct = Math.max(0, (Number($("matchPct").value) || 0) / 100);
+      const empMatch = Math.min(sal * matchPct, Math.max(0, 75000 - Math.min(effK401, 25500)));
+      const payFreq = Math.max(1, Number($("payFreq").value) || 26);
+
+      const stdDed = status === "mfj" ? 32200 : 16100;
+      const taxableBefore = Math.max(0, sal - stdDed);
+      const taxableAfter = Math.max(0, sal - effK401 - effHsa - stdDed);
+
+      const fedSaved = Math.max(0, progTax(taxableBefore, status) - progTax(taxableAfter, status));
+      const stateSaved = (effK401 + effHsa) * stateRate;
+      // Payroll HSA avoids 7.65% FICA (6.2% SS up to ~$189,000 wage cap + 1.45% Medicare)
+      const ssCap27 = 189000;
+      const ssReduced = Math.max(0, Math.min(sal, ssCap27) - Math.min(Math.max(0, sal - effHsa), ssCap27));
+      const medRate = sal > (status === "mfj" ? 250000 : 200000) ? 0.0235 : 0.0145;
+      const ficaSaved = ssReduced * 0.062 + effHsa * medRate;
+      const totTaxSaved = fedSaved + stateSaved + ficaSaved;
+
+      const totalPreTax = effK401 + effHsa;
+      const netOutOfPocket = Math.max(0, totalPreTax - totTaxSaved);
+      const marg = marginalRate(taxableBefore, status);
+
+      $("totTaxSaved").textContent = fmt(totTaxSaved);
+      $("taxSavedSplit").textContent = `Fed ${fmt(fedSaved)} · State ${fmt(stateSaved)} · FICA ${fmt(ficaSaved)}`;
+      $("k401Pay").textContent = fmt(effK401 / payFreq);
+      $("k401Pct").textContent = (sal > 0 ? ((effK401 / sal) * 100).toFixed(1) : "0.0") + "% of gross pay";
+      $("hsaPay").textContent = fmt(effHsa / payFreq);
+      $("hsaFicaSub").textContent = effHsa > 0 ? `Saves ${fmt(ficaSaved)} in FICA` : "No payroll HSA selected";
+      $("empMatch").textContent = fmt(empMatch);
+      $("totWealth").textContent = `Total invested: ${fmt(effK401 + effHsa + empMatch + Math.min(rawIra, caps.iraCap27))} / yr`;
+      $("margFed").textContent = Math.round(marg * 100) + "%";
+      $("effNetCost").textContent = `True take-home cost: ${fmt(netOutOfPocket)}/yr`;
+
+      const kDelta = caps.k401Cap27 - caps.k401Cap26;
+      const hDelta = caps.hsaCap27 - caps.hsaCap26;
+      $("delta2026").textContent = "+" + fmt(kDelta + hDelta);
+      $("deltaDetail").textContent = `401(k) +${fmt(kDelta)} · HSA +${fmt(hDelta)}`;
+
+      const statusBadge = (val, cap) => {
+        if (val > cap) return `<span style="color:#b91c1c;font-weight:700;">Over cap by ${fmt(val - cap)}</span>`;
+        if (val === cap && cap > 0) return `<span style="color:#15803d;font-weight:700;">Maxed out</span>`;
+        return `<span style="color:#475569;">${fmt(cap - val)} room left</span>`;
+      };
+
+      const rows = [
+        ["401(k) / 403(b) Deferral", fmt(caps.k401Cap26), fmt(caps.k401Cap27), fmt(rawK401), statusBadge(rawK401, caps.k401Cap27)],
+        ["HSA (" + (hsaType === "family" ? "Family" : hsaType === "self" ? "Self-Only" : "None") + ")", fmt(caps.hsaCap26), fmt(caps.hsaCap27), fmt(rawHsa), statusBadge(rawHsa, caps.hsaCap27)],
+        ["Traditional / Roth IRA", fmt(caps.iraCap26), fmt(caps.iraCap27), fmt(rawIra), statusBadge(rawIra, caps.iraCap27)],
+        ["Total 415(c) DC Cap (Excl. Catch-Up)", "$72,000", "$75,000", fmt(Math.min(effK401, 25500) + empMatch), statusBadge(Math.min(effK401, 25500) + empMatch, 75000)]
+      ];
+      $("limitRows").innerHTML = rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><strong>${r[2]}</strong></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+      return { sal, status, age, effK401, effHsa, empMatch, fedSaved, stateSaved, ficaSaved, totTaxSaved, netOutOfPocket };
+    }
+
+    $("maxOutBtn").addEventListener("click", () => {
+      const age = Math.max(18, Math.min(85, Number($("age").value) || 35));
+      const caps = getCaps(age, $("hsaType").value);
+      $("k401").value = caps.k401Cap27;
+      $("hsaAmt").value = caps.hsaCap27;
+      $("iraAmt").value = caps.iraCap27;
+      calc();
+    });
+
+    ids.forEach((id) => $(id).addEventListener("input", calc));
+    ids.forEach((id) => $(id).addEventListener("change", calc));
+
+    $("exportCsv").addEventListener("click", () => {
+      const d = calc();
+      const csv = "Metric,Value\n" + Object.entries(d).map(([k, v]) => `${k},${typeof v === "number" ? v.toFixed(2) : v}`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "us-2027-401k-hsa-tax-savings.csv";
+      a.click();
+    });
+
+    $("copyLink").addEventListener("click", () => {
+      const sp = new URLSearchParams();
+      ids.forEach((k) => sp.set(k, $(k).value));
+      const url = location.origin + location.pathname + "?" + sp.toString();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      $("copyLink").textContent = "Copied!";
+      setTimeout(() => ($("copyLink").textContent = "Copy Scenario URL"), 1500);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    ids.forEach((k) => { if (sp.has(k)) $(k).value = sp.get(k); });
+    calc();
+  </script>
+</body>
+</html>
