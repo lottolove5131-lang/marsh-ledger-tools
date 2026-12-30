@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Tech Job Offer &amp; Total Comp (RSU + Tax) Comparator — Marsh Ledger Tools</title>
+  <meta name="description" content="Compare two 2027 US tech or consulting job offers side-by-side: base salary, bonus, sign-on, 4-year RSU vesting schedules (25/25/25/25 vs 5/15/40/40 vs 33/33/22/12), stock volatility, 401(k) match, and after-tax take-home by state.">
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-tech-offer-2027-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 Tech Job Offer & Total Comp (RSU + Tax) Comparator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-tech-offer-2027-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any"
+  }
+  </script>
+  <meta property="og:title" content="2027 Tech Job Offer &amp; Total Comp (RSU + Tax) Comparator — Marsh Ledger Tools">
+  <meta property="og:description" content="Side-by-side 4-year RSU vesting, sign-on, state tax (CA/NY vs WA/TX), and negotiation gap calculator for 2027 PM, SWE, and Strategy offers.">
+  <style>
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-chip:hover, .preset-chip.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .offer-badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; margin-bottom:8px; }
+    .badge-a { background:#dbeafe; color:#1d4ed8; }
+    .badge-b { background:#dcfce7; color:#15803d; }
+    .winner-banner { background:#eff6ff; border:1px solid #93c5fd; border-radius:12px; padding:14px 16px; margin-bottom:14px; font-size:14.5px; color:#0f172a; line-height:1.5; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; }
+    .kpi-label { font-size:11.5px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi-val { font-size:20px; font-weight:800; color:#0f172a; margin-top:4px; }
+    .kpi-sub { font-size:12px; color:#64748b; margin-top:2px; }
+    .pos { color:#15803d; font-weight:700; }
+    .neg { color:#b91c1c; font-weight:700; }
+    .leanpub-box { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#f8fafc; border-radius:14px; padding:22px; margin:24px 0; border:1px solid #334155; }
+    .leanpub-box h2 { color:#fff; margin:0 0 8px; }
+    .leanpub-box p { color:#cbd5e1; font-size:14px; margin:0 0 16px; }
+    .lp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .lp-card { background:rgba(255,255,255,0.06); border:1px solid rgba(148,163,184,0.28); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .lp-card h3 { color:#f8fafc; font-size:15.5px; margin:0 0 6px; line-height:1.3; }
+    .lp-card p { color:#cbd5e1; font-size:13px; margin:0; line-height:1.5; }
+    .lp-tag { display:inline-block; font-size:11px; font-weight:700; color:#93c5fd; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="us-tech-offer-2027-calculator.html" class="active">2027 Offer &amp; RSU</a>
+        <a href="us-401k-hsa-2027-calculator.html">2027 401(k) &amp; HSA</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="remote-contractor-vs-employee-calculator.html">1099 vs W-2</a>
+        <a href="ai-agent-token-budget-calculator.html">AI Agents</a>
+        <a href="llm-cost-calculator.html">LLM API</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">2027 Compensation &amp; Negotiation Utility · 4-Year RSU + After-Tax Cash</span>
+      <h1>2027 Tech Job Offer &amp; Total Comp Comparator</h1>
+      <p class="lead">Compare two 2027 job offers apples-to-apples across <strong>4-year RSU vesting curves</strong> (Even 25/25/25/25, Back-Loaded 5/15/40/40, Front-Loaded 33/33/22/12), sign-on cliffs, <strong>stock price scenarios (-30% to +30%)</strong>, 2027 federal + FICA + state taxes, and exact negotiation counter-offer gaps.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="preset-row" style="margin-bottom:10px;">
+        <button class="preset-chip active" type="button" onclick="loadPreset('pm',this)">Senior PM: Front-Loaded vs Even</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('swe',this)">SWE L5: Back-Loaded (WA 0%) vs CA (9.3%)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('consult',this)">Strategy: High Cash vs Equity Heavy</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('remote',this)">Remote TX (0%) vs NYC (10.7%)</button>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="filingStatus">Tax Filing Status (2027 Est.)</label>
+          <select id="filingStatus">
+            <option value="single" selected>Single ($16,100 std. deduction est.)</option>
+            <option value="mfj">Married Filing Jointly ($32,200 std. deduction est.)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stockDelta">RSU Stock Price Scenario vs Offer Grant Price</label>
+          <select id="stockDelta">
+            <option value="-0.30">-30% Bear Market</option>
+            <option value="-0.15">-15% Pullback</option>
+            <option value="0" selected>0% Flat (Grant Price)</option>
+            <option value="0.15">+15% Growth</option>
+            <option value="0.30">+30% Bull Market</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <section class="grid-2">
+      <div class="card">
+        <span class="offer-badge badge-a">Offer A</span>
+        <div class="row-2">
+          <div class="field">
+            <label for="aName">Offer A Label</label>
+            <input id="aName" type="text" value="Offer A (Big Tech)" />
+          </div>
+          <div class="field">
+            <label for="aState">State / Local Tax Rate (%)</label>
+            <select id="aState">
+              <option value="0">WA / TX / FL / NV (0.0%)</option>
+              <option value="4.4">CO (4.4%)</option>
+              <option value="4.95">IL (4.95%)</option>
+              <option value="5.0">MA (5.0%)</option>
+              <option value="6.85">NY State (6.85%)</option>
+              <option value="10.7">NYC Combined (10.7%)</option>
+              <option value="9.3" selected>CA Standard (9.3%)</option>
+              <option value="11.3">CA High Earner (11.3%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="aBase">Base Salary ($ / yr)</label>
+            <input id="aBase" type="number" step="5000" min="0" value="195000" />
+          </div>
+          <div class="field">
+            <label for="aBonus">Target Annual Bonus (%)</label>
+            <input id="aBonus" type="number" step="1" min="0" max="100" value="15" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="aSign1">Year 1 Sign-On Cash ($)</label>
+            <input id="aSign1" type="number" step="5000" min="0" value="25000" />
+          </div>
+          <div class="field">
+            <label for="aSign2">Year 2 Sign-On Cash ($)</label>
+            <input id="aSign2" type="number" step="5000" min="0" value="0" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="aRsu">4-Year RSU Grant ($ Total)</label>
+            <input id="aRsu" type="number" step="10000" min="0" value="280000" />
+          </div>
+          <div class="field">
+            <label for="aVest">RSU Vesting Schedule</label>
+            <select id="aVest">
+              <option value="25,25,25,25">Even (25 / 25 / 25 / 25%)</option>
+              <option value="33,33,22,12" selected>Front-Loaded (33 / 33 / 22 / 12%)</option>
+              <option value="38,32,20,10">Heavy Front (38 / 32 / 20 / 10%)</option>
+              <option value="5,15,40,40">Back-Loaded (5 / 15 / 40 / 40%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="aMatch">Employer 401(k) Match ($ / yr, 2027 cap ref $25.5k)</label>
+          <input id="aMatch" type="number" step="500" min="0" value="11000" />
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="offer-badge badge-b">Offer B</span>
+        <div class="row-2">
+          <div class="field">
+            <label for="bName">Offer B Label</label>
+            <input id="bName" type="text" value="Offer B (Growth Co)" />
+          </div>
+          <div class="field">
+            <label for="bState">State / Local Tax Rate (%)</label>
+            <select id="bState">
+              <option value="0" selected>WA / TX / FL / NV (0.0%)</option>
+              <option value="4.4">CO (4.4%)</option>
+              <option value="4.95">IL (4.95%)</option>
+              <option value="5.0">MA (5.0%)</option>
+              <option value="6.85">NY State (6.85%)</option>
+              <option value="10.7">NYC Combined (10.7%)</option>
+              <option value="9.3">CA Standard (9.3%)</option>
+              <option value="11.3">CA High Earner (11.3%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="bBase">Base Salary ($ / yr)</label>
+            <input id="bBase" type="number" step="5000" min="0" value="205000" />
+          </div>
+          <div class="field">
+            <label for="bBonus">Target Annual Bonus (%)</label>
+            <input id="bBonus" type="number" step="1" min="0" max="100" value="10" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="bSign1">Year 1 Sign-On Cash ($)</label>
+            <input id="bSign1" type="number" step="5000" min="0" value="15000" />
+          </div>
+          <div class="field">
+            <label for="bSign2">Year 2 Sign-On Cash ($)</label>
+            <input id="bSign2" type="number" step="5000" min="0" value="10000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="bRsu">4-Year RSU Grant ($ Total)</label>
+            <input id="bRsu" type="number" step="10000" min="0" value="220000" />
+          </div>
+          <div class="field">
+            <label for="bVest">RSU Vesting Schedule</label>
+            <select id="bVest">
+              <option value="25,25,25,25" selected>Even (25 / 25 / 25 / 25%)</option>
+              <option value="33,33,22,12">Front-Loaded (33 / 33 / 22 / 12%)</option>
+              <option value="38,32,20,10">Heavy Front (38 / 32 / 20 / 10%)</option>
+              <option value="5,15,40,40">Back-Loaded (5 / 15 / 40 / 40%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bMatch">Employer 401(k) Match ($ / yr, 2027 cap ref $25.5k)</label>
+          <input id="bMatch" type="number" step="500" min="0" value="8200" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2>Side-by-Side Total Comp &amp; After-Tax Breakdown</h2>
+      <div id="winnerBanner" class="winner-banner"></div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" id="kLabelY1A">Offer A · Y1 Gross TC</div>
+          <div class="kpi-val" id="kY1A">$0</div>
+          <div class="kpi-sub" id="kY1ANet">After-tax: $0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kLabelY1B">Offer B · Y1 Gross TC</div>
+          <div class="kpi-val" id="kY1B">$0</div>
+          <div class="kpi-sub" id="kY1BNet">After-tax: $0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kLabelAvgA">Offer A · 4-Yr Avg TC</div>
+          <div class="kpi-val" id="kAvgA">$0</div>
+          <div class="kpi-sub" id="kAvgANet">4-Yr Net: $0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kLabelAvgB">Offer B · 4-Yr Avg TC</div>
+          <div class="kpi-val" id="kAvgB">$0</div>
+          <div class="kpi-sub" id="kAvgBNet">4-Yr Net: $0</div>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th id="thA">Offer A Gross (Cash / RSU)</th>
+            <th id="thANet">Offer A Est. Net</th>
+            <th id="thB">Offer B Gross (Cash / RSU)</th>
+            <th id="thBNet">Offer B Est. Net</th>
+            <th>Net Advantage (B − A)</th>
+          </tr>
+        </thead>
+        <tbody id="yearRows"></tbody>
+      </table>
+
+      <div id="negoBox" class="notice" style="margin-top:14px;"></div>
+    </section>
+
+    <section class="leanpub-box" aria-label="2027 Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Turn Competing Offers Into Leverage · Marsh Ledger Career Playbooks</div>
+      <h2>The Best Negotiation Leverage Is a Second Strong Offer</h2>
+      <p>Preparing for 2027 PM, Strategy, Consulting, or Leadership interview loops? Get our instant-download PDF &amp; EPUB prep guides on Leanpub (60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management · 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting · 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>How to Read Tech Offer Numbers Without Getting Burned</h2>
+      <p><strong>1. Headline 4-year average hides Year 1–2 cash reality.</strong> A back-loaded 5/15/40/40 RSU schedule can look identical on paper to a front-loaded 33/33/22/12 grant while delivering tens of thousands less in Years 1–2 if sign-on cash does not bridge the gap.</p>
+      <p><strong>2. State taxes can erase a $25,000 gross lead.</strong> Moving between a 0% income tax state (WA, TX, FL) and CA (9.3%–11.3%+) or NYC (~10.7%) changes real after-tax take-home significantly, especially when combined with supplemental RSU withholding and the 0.9% Additional Medicare surtax above $200k ($250k MFJ).</p>
+      <p><strong>3. Stress-test equity at -15% and -30%.</strong> Always compare guaranteed cash (Base + Sign-On + 401(k) Match) separately from stock-price-dependent RSUs before counter-offering.</p>
+      <div class="notice"><strong>Disclaimer:</strong> All figures and hypothetical examples are illustrative planning estimates only and do not represent tax, legal, or career advice. Effective taxes vary with pre-tax 401(k)/HSA deductions, itemized deductions, AMT, and local payroll rules.</div>
+    </section>
+
+    <section class="cross-section" aria-label="Related Marsh Ledger Calculators">
+      <h2>Related 2027 US Compensation &amp; Tax Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link current" href="us-tech-offer-2027-calculator.html">2027 Tech Offer &amp; RSU<small>4-year vesting &amp; state net</small></a>
+        <a class="cross-link" href="us-401k-hsa-2027-calculator.html">2027 401(k) &amp; HSA Tax<small>$25,500 401(k) &amp; $9,000 HSA</small></a>
+        <a class="cross-link" href="remote-contractor-vs-employee-calculator.html">Contractor vs W-2 Cost<small>FICA, benefits &amp; break-even</small></a>
+        <a class="cross-link" href="us-llc-vs-s-corp-tax-calculator.html">US LLC vs S-Corp Tax<small>SE tax, W-2 salary &amp; QBI</small></a>
+        <a class="cross-link" href="us-quarterly-tax-calculator-2026.html">US 1099 Quarterly Tax<small>Form 1040-ES estimator</small></a>
+        <a class="cross-link" href="freelance-rate-calculator.html">Freelance Rate Calculator<small>Utilization &amp; retainer floor</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2027 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => (n < 0 ? "-$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US");
+
+    // Simplified 2027 inflation-indexed federal income tax brackets (planning approximation)
+    const BRACKETS = {
+      single: [[12700,0.10],[51600,0.12],[108300,0.22],[206800,0.24],[262600,0.32],[656600,0.35],[Infinity,0.37]],
+      mfj: [[25400,0.10],[103200,0.12],[216600,0.22],[413600,0.24],[525200,0.32],[787900,0.35],[Infinity,0.37]]
+    };
+
+    function estAnnualTax(grossW2, status, statePct) {
+      const stdDed = status === "mfj" ? 32200 : 16100;
+      const taxable = Math.max(0, grossW2 - stdDed);
+      let fed = 0, prev = 0;
+      for (const [cap, rate] of BRACKETS[status]) {
+        if (taxable <= prev) break;
+        fed += (Math.min(taxable, cap) - prev) * rate;
+        prev = cap;
+      }
+      const ssCap = 179000; // 2027 estimated OASDI wage base
+      const ss = Math.min(grossW2, ssCap) * 0.062;
+      const med = grossW2 * 0.0145;
+      const addMedThresh = status === "mfj" ? 250000 : 200000;
+      const addMed = Math.max(0, grossW2 - addMedThresh) * 0.009;
+      const state = grossW2 * (statePct / 100);
+      return fed + ss + med + addMed + state;
+    }
+
+    function modelOffer(prefix, status, stockMult) {
+      const name = $(prefix + "Name").value.trim() || (prefix === "a" ? "Offer A" : "Offer B");
+      const statePct = parseFloat($(prefix + "State").value) || 0;
+      const base = Math.max(0, parseFloat($(prefix + "Base").value) || 0);
+      const bonusPct = Math.max(0, parseFloat($(prefix + "Bonus").value) || 0);
+      const sign1 = Math.max(0, parseFloat($(prefix + "Sign1").value) || 0);
+      const sign2 = Math.max(0, parseFloat($(prefix + "Sign2").value) || 0);
+      const rsuTotal = Math.max(0, parseFloat($(prefix + "Rsu").value) || 0) * stockMult;
+      const vest = $(prefix + "Vest").value.split(",").map(v => parseFloat(v) / 100);
+      const match = Math.max(0, parseFloat($(prefix + "Match").value) || 0);
+
+      const years = [];
+      let sumGross = 0, sumNet = 0;
+      for (let i = 0; i < 4; i++) {
+        const bonus = base * (bonusPct / 100);
+        const sign = i === 0 ? sign1 : (i === 1 ? sign2 : 0);
+        const rsu = rsuTotal * vest[i];
+        const w2 = base + bonus + sign + rsu;
+        const grossTC = w2 + match;
+        const tax = estAnnualTax(w2, status, statePct);
+        const net = (w2 - tax) + match; // employer 401k match is tax-deferred benefit
+        years.push({ yr: i + 1, cash: base + bonus + sign, rsu, match, grossTC, tax, net });
+        sumGross += grossTC;
+        sumNet += net;
+      }
+      return { name, statePct, years, sumGross, sumNet, avgGross: sumGross / 4, avgNet: sumNet / 4 };
+    }
+
+    function render() {
+      const status = $("filingStatus").value;
+      const stockMult = 1 + (parseFloat($("stockDelta").value) || 0);
+      const a = modelOffer("a", status, stockMult);
+      const b = modelOffer("b", status, stockMult);
+
+      $("kLabelY1A").textContent = `${a.name} · Y1 Gross TC`;
+      $("kY1A").textContent = fmt(a.years[0].grossTC);
+      $("kY1ANet").textContent = `Est. Net + Match: ${fmt(a.years[0].net)}`;
+
+      $("kLabelY1B").textContent = `${b.name} · Y1 Gross TC`;
+      $("kY1B").textContent = fmt(b.years[0].grossTC);
+      $("kY1BNet").textContent = `Est. Net + Match: ${fmt(b.years[0].net)}`;
+
+      $("kLabelAvgA").textContent = `${a.name} · 4-Yr Avg TC`;
+      $("kAvgA").textContent = fmt(a.avgGross);
+      $("kAvgANet").textContent = `4-Yr Total Net: ${fmt(a.sumNet)}`;
+
+      $("kLabelAvgB").textContent = `${b.name} · 4-Yr Avg TC`;
+      $("kAvgB").textContent = fmt(b.avgGross);
+      $("kAvgBNet").textContent = `4-Yr Total Net: ${fmt(b.sumNet)}`;
+
+      $("thA").textContent = `${a.name} Gross (Cash / RSU)`;
+      $("thANet").textContent = `${a.name} Net`;
+      $("thB").textContent = `${b.name} Gross (Cash / RSU)`;
+      $("thBNet").textContent = `${b.name} Net`;
+
+      const diff4Net = b.sumNet - a.sumNet;
+      const diffY1Net = b.years[0].net - a.years[0].net;
+      const win4 = diff4Net >= 0 ? b.name : a.name;
+      const winY1 = diffY1Net >= 0 ? b.name : a.name;
+      $("winnerBanner").innerHTML =
+        `<strong>4-Year After-Tax Winner: ${win4}</strong> by <span class="pos">${fmt(Math.abs(diff4Net))}</span> total (${fmt(Math.abs(diff4Net)/4)}/yr avg). ` +
+        `In <strong>Year 1</strong>, <strong>${winY1}</strong> leads by <strong>${fmt(Math.abs(diffY1Net))}</strong> after estimated federal, FICA, and state taxes.`;
+
+      let rows = "";
+      for (let i = 0; i < 4; i++) {
+        const ya = a.years[i], yb = b.years[i];
+        const d = yb.net - ya.net;
+        const cls = d >= 0 ? "pos" : "neg";
+        rows += `<tr>
+          <td><strong>Year ${i + 1}</strong></td>
+          <td>${fmt(ya.grossTC)}<br><small style="color:#64748b;">Cash ${fmt(ya.cash)} + RSU ${fmt(ya.rsu)}</small></td>
+          <td>${fmt(ya.net)}</td>
+          <td>${fmt(yb.grossTC)}<br><small style="color:#64748b;">Cash ${fmt(yb.cash)} + RSU ${fmt(yb.rsu)}</small></td>
+          <td>${fmt(yb.net)}</td>
+          <td class="${cls}">${d >= 0 ? "+" : ""}${fmt(d)}</td>
+        </tr>`;
+      }
+      const totCls = diff4Net >= 0 ? "pos" : "neg";
+      rows += `<tr style="background:#f8fafc;font-weight:700;">
+        <td>4-Yr Total</td>
+        <td>${fmt(a.sumGross)}</td>
+        <td>${fmt(a.sumNet)}</td>
+        <td>${fmt(b.sumGross)}</td>
+        <td>${fmt(b.sumNet)}</td>
+        <td class="${totCls}">${diff4Net >= 0 ? "+" : ""}${fmt(diff4Net)}</td>
+      </tr>`;
+      $("yearRows").innerHTML = rows;
+
+      const trail = diff4Net >= 0 ? a : b;
+      const lead = diff4Net >= 0 ? b : a;
+      const preTaxGap = Math.abs(diff4Net) / Math.max(0.55, 1 - (0.30 + trail.statePct / 100));
+      $("negoBox").innerHTML =
+        `<strong>Negotiation Counter-Offer Benchmark:</strong> To match <strong>${lead.name}</strong> on 4-year after-tax value, ` +
+        `ask <strong>${trail.name}</strong> for roughly <strong>+${fmt(preTaxGap)}</strong> in additional 4-year RSU grant (or ~<strong>+${fmt(preTaxGap / 4)}/yr</strong> in base/sign-on cash).`;
+    }
+
+    const PRESETS = {
+      pm: { a:["Offer A (Big Tech)",9.3,195000,15,25000,0,280000,"33,33,22,12",11000], b:["Offer B (Growth Co)",0,205000,10,15000,10000,220000,"25,25,25,25",8200] },
+      swe: { a:["Offer A (WA Back-Load)",0,185000,0,65000,50000,320000,"5,15,40,40",5500], b:["Offer B (CA Front-Load)",9.3,200000,15,20000,0,300000,"38,32,20,10",12000] },
+      consult: { a:["Offer A (Consulting)",6.85,215000,25,30000,0,0,"25,25,25,25",14000], b:["Offer B (Tech Strat)",9.3,185000,15,20000,0,240000,"25,25,25,25",9000] },
+      remote: { a:["Offer A (Remote TX)",0,175000,12,15000,0,180000,"25,25,25,25",8750], b:["Offer B (NYC Hybrid)",10.7,205000,15,20000,0,200000,"25,25,25,25",10250] }
+    };
+
+    function loadPreset(key, btn) {
+      const p = PRESETS[key];
+      const setSide = (pre, arr) => {
+        $(pre+"Name").value = arr[0]; $(pre+"State").value = String(arr[1]);
+        $(pre+"Base").value = arr[2]; $(pre+"Bonus").value = arr[3];
+        $(pre+"Sign1").value = arr[4]; $(pre+"Sign2").value = arr[5];
+        $(pre+"Rsu").value = arr[6]; $(pre+"Vest").value = arr[7];
+        $(pre+"Match").value = arr[8];
+      };
+      setSide("a", p.a); setSide("b", p.b);
+      document.querySelectorAll(".preset-chip").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    document.querySelectorAll("input,select").forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    render();
+  </script>
+</body>
+</html>
