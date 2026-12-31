@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 US Federal Income Tax Bracket &amp; Take-Home Paycheck Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate 2027 US federal income tax brackets (10%–37%), $16,600/$33,200 standard deduction, $192,300 Social Security FICA wage cap, Medicare + 0.9% Additional Medicare Tax, and biweekly take-home pay." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-federal-income-tax-2027-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 US Federal Income Tax Bracket & Take-Home Paycheck Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-federal-income-tax-2027-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any"
+  }
+  </script>
+  <meta property="og:title" content="2027 US Federal Income Tax Bracket &amp; Take-Home Paycheck Calculator — Marsh Ledger Tools" />
+  <meta property="og:description" content="Official 2027 IRS brackets, $16,600/$33,200 standard deduction, $192,300 Social Security wage base, 401(k)/HSA pre-tax offsets, and biweekly net paycheck breakdown." />
+  <style>
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-chip:hover, .preset-chip.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; }
+    .kpi-label { font-size:11.5px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi-val { font-size:20px; font-weight:800; color:#0f172a; margin-top:4px; }
+    .kpi-sub { font-size:12px; color:#64748b; margin-top:2px; }
+    .leanpub-box { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#f8fafc; border-radius:14px; padding:22px; margin:24px 0; border:1px solid #334155; }
+    .leanpub-box h2 { color:#fff; margin:0 0 8px; }
+    .leanpub-box p { color:#cbd5e1; font-size:14px; margin:0 0 16px; }
+    .lp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .lp-card { background:rgba(255,255,255,0.06); border:1px solid rgba(148,163,184,0.28); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .lp-card h3 { color:#f8fafc; font-size:15.5px; margin:0 0 6px; line-height:1.3; }
+    .lp-card p { color:#cbd5e1; font-size:13px; margin:0; line-height:1.5; }
+    .lp-tag { display:inline-block; font-size:11px; font-weight:700; color:#93c5fd; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="us-federal-income-tax-2027-calculator.html" class="active">2027 Income Tax</a>
+        <a href="us-401k-hsa-2027-calculator.html">2027 401(k) &amp; HSA</a>
+        <a href="us-capital-gains-tax-2027-calculator.html">2027 Cap Gains</a>
+        <a href="us-roth-ira-backdoor-2027-calculator.html">2027 Roth IRA</a>
+        <a href="us-tech-offer-2027-calculator.html">2027 Offer &amp; RSU</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">2027 IRS Tax Brackets · Standard Deduction $16,600/$33,200 · SSA Cap $192,300</span>
+      <h1>2027 US Federal Income Tax &amp; Take-Home Paycheck Calculator</h1>
+      <p class="lead">Calculate exact <strong>2027 progressive federal income tax</strong> (10%–37%), pre-tax 401(k)/HSA deductions, <strong>$192,300 Social Security FICA wage cap</strong>, Medicare + 0.9% Additional Medicare Tax, state income tax, and biweekly take-home pay.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="preset-row" style="margin-bottom:0;">
+        <button class="preset-chip active" type="button" onclick="loadPreset('sweSingle',this)">Single Tech ($165k + Max 401k/HSA, CA)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('txSingle',this)">Single TX ($120k, 0% State Tax)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('mfjDual',this)">MFJ Dual Income ($280k + $45k Pre-Tax, NY)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('execHigh',this)">Single Exec ($420k, SSA Cap + Addl Medicare)</button>
+      </div>
+    </div>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2027 Income &amp; Deduction Inputs</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="status">Filing Status</label>
+            <select id="status">
+              <option value="single" selected>Single ($16,600 Std Deduction)</option>
+              <option value="mfj">Married Filing Jointly ($33,200 Std Deduction)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gross">Annual Gross W-2 Income ($)</label>
+            <input id="gross" type="number" step="5000" min="0" value="165000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="pretax401k">Pre-Tax 401(k) Contribution ($, 2027 max $25,500)</label>
+            <input id="pretax401k" type="number" step="500" min="0" max="75000" value="25500" />
+          </div>
+          <div class="field">
+            <label for="pretaxHsa">Pre-Tax HSA / Section 125 ($, FICA-exempt)</label>
+            <input id="pretaxHsa" type="number" step="250" min="0" max="25000" value="4500" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="statePct">Effective State + Local Tax Rate (%)</label>
+            <select id="statePct">
+              <option value="0">TX / FL / WA / NV / TN (0.0%)</option>
+              <option value="4.95">IL / PA / CO / UT (~4.95%)</option>
+              <option value="6.5">MA / VA / GA / NC (~6.5%)</option>
+              <option value="8.0" selected>CA Mid-High Effective (~8.0%)</option>
+              <option value="9.8">NYC Combined Effective (~9.8%)</option>
+              <option value="10.8">CA High Earner Effective (~10.8%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deductionOverride">Itemized Deduction Override ($, 0 = Standard)</label>
+            <input id="deductionOverride" type="number" step="1000" min="0" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2027 Federal, FICA &amp; Take-Home Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Annual Take-Home Pay</div>
+            <div class="kpi-val" id="kNetAnnual">$0</div>
+            <div class="kpi-sub" id="kBiweekly">$0 / biweekly (26 paychecks)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Federal Income Tax</div>
+            <div class="kpi-val" id="kFedTax">$0</div>
+            <div class="kpi-sub" id="kMarginal">Marginal: 0% · Eff: 0.0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">FICA (SS + Medicare)</div>
+            <div class="kpi-val" id="kFica">$0</div>
+            <div class="kpi-sub" id="kFicaSplit">SS $0 · Med $0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Tax Burden</div>
+            <div class="kpi-val" id="kTotalTax">$0</div>
+            <div class="kpi-sub" id="kTotalEff">0.0% of gross income</div>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr><th>2027 Federal Bracket</th><th>Taxable Income in Slice</th><th>Tax Owed</th></tr>
+          </thead>
+          <tbody id="bracketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>2027 IRS &amp; SSA Key Numbers Reference</h2>
+      <p><strong>1. Standard Deduction:</strong> $16,600 for Single filers and $33,200 for Married Filing Jointly in tax year 2027.</p>
+      <p><strong>2. Social Security Wage Base ($192,300):</strong> The 6.2% employee OASDI tax stops once FICA-taxable wages reach $192,300 (max withholding $11,922.60 per worker). Medicare remains 1.45% with no cap, plus 0.9% Additional Medicare Tax above $200,000 (Single) or $250,000 (MFJ).</p>
+      <p><strong>3. Pre-Tax Contribution Nuance:</strong> Traditional 401(k) contributions reduce federal (and most state) taxable income, while remaining subject to FICA. Cafeteria-plan HSA contributions reduce both income tax and FICA.</p>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimate for W-2 employees; excludes AMT, child tax credits, QBI, state-specific brackets, and dual-earner Social Security cap splitting.</div>
+    </section>
+
+    <section class="leanpub-box" aria-label="2027 Career & Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Marsh Ledger Career Playbooks &middot; Instant PDF &amp; EPUB</div>
+      <h2>Negotiating a 2027 Promotion or New Tech Offer?</h2>
+      <p>Pair these tax calculators with our self-paced 2027 interview playbooks on Leanpub (instant digital download, 60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management &middot; 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting &middot; 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2027 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    const STD_DED = { single: 16600, mfj: 33200 };
+    const ADDL_MED_THRESH = { single: 200000, mfj: 250000 };
+    const SSA_CAP_2027 = 192300;
+    const BRACKETS = {
+      single: [
+        [12800, 0.10],
+        [52025, 0.12],
+        [109125, 0.22],
+        [208325, 0.24],
+        [264550, 0.32],
+        [661375, 0.35],
+        [Infinity, 0.37]
+      ],
+      mfj: [
+        [25600, 0.10],
+        [104050, 0.12],
+        [218250, 0.22],
+        [416650, 0.24],
+        [529100, 0.32],
+        [792750, 0.35],
+        [Infinity, 0.37]
+      ]
+    };
+
+    function loadPreset(key, btn) {
+      document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (key === 'sweSingle') {
+        $('status').value = 'single'; $('gross').value = 165000; $('pretax401k').value = 25500; $('pretaxHsa').value = 4500; $('statePct').value = '8.0'; $('deductionOverride').value = 0;
+      } else if (key === 'txSingle') {
+        $('status').value = 'single'; $('gross').value = 120000; $('pretax401k').value = 18000; $('pretaxHsa').value = 4500; $('statePct').value = '0'; $('deductionOverride').value = 0;
+      } else if (key === 'mfjDual') {
+        $('status').value = 'mfj'; $('gross').value = 280000; $('pretax401k').value = 36000; $('pretaxHsa').value = 9000; $('statePct').value = '9.8'; $('deductionOverride').value = 0;
+      } else if (key === 'execHigh') {
+        $('status').value = 'single'; $('gross').value = 420000; $('pretax401k').value = 25500; $('pretaxHsa').value = 4500; $('statePct').value = '10.8'; $('deductionOverride').value = 0;
+      }
+      calc();
+    }
+
+    function calc() {
+      const st = $('status').value;
+      const gross = Math.max(0, parseFloat($('gross').value) || 0);
+      const k401 = Math.max(0, parseFloat($('pretax401k').value) || 0);
+      const hsa = Math.max(0, parseFloat($('pretaxHsa').value) || 0);
+      const stRate = (parseFloat($('statePct').value) || 0) / 100;
+      const itemOverride = Math.max(0, parseFloat($('deductionOverride').value) || 0);
+      const deduction = itemOverride > 0 ? itemOverride : STD_DED[st];
+
+      const fedAgi = Math.max(0, gross - k401 - hsa);
+      const taxable = Math.max(0, fedAgi - deduction);
+
+      let fedTax = 0;
+      let prev = 0;
+      let marginal = 10;
+      const rows = [];
+      for (const [cap, rate] of BRACKETS[st]) {
+        const slice = Math.max(0, Math.min(taxable, cap) - prev);
+        const tax = slice * rate;
+        if (slice > 0) marginal = Math.round(rate * 100);
+        fedTax += tax;
+        const rangeLbl = cap === Infinity ? `Over ${fmt(prev)}` : `${fmt(prev)} – ${fmt(cap)}`;
+        rows.push(`<tr><td><strong>${Math.round(rate * 100)}%</strong> (${rangeLbl})</td><td>${fmt(slice)}</td><td>${fmt(tax)}</td></tr>`);
+        prev = cap;
+      }
+
+      const ficaWages = Math.max(0, gross - hsa);
+      const ssTax = Math.min(ficaWages, SSA_CAP_2027) * 0.062;
+      const medBase = ficaWages * 0.0145;
+      const addlMed = Math.max(0, ficaWages - ADDL_MED_THRESH[st]) * 0.009;
+      const medTax = medBase + addlMed;
+      const ficaTotal = ssTax + medTax;
+      const stateTax = fedAgi * stRate;
+      const totalTax = fedTax + ficaTotal + stateTax;
+      const netCash = Math.max(0, gross - k401 - hsa - totalTax);
+
+      $('kNetAnnual').textContent = fmt(netCash);
+      $('kBiweekly').textContent = `${fmt(netCash / 26)} / biweekly (after 401k/HSA)`;
+      $('kFedTax').textContent = fmt(fedTax);
+      $('kMarginal').textContent = `Marginal: ${marginal}% · Eff: ${gross > 0 ? ((fedTax / gross) * 100).toFixed(1) : '0.0'}%`;
+      $('kFica').textContent = fmt(ficaTotal);
+      $('kFicaSplit').textContent = `SS ${fmt(ssTax)} · Med ${fmt(medTax)}`;
+      $('kTotalTax').textContent = fmt(totalTax);
+      $('kTotalEff').textContent = `${gross > 0 ? ((totalTax / gross) * 100).toFixed(1) : '0.0'}% total tax rate · State ${fmt(stateTax)}`;
+      $('bracketRows').innerHTML = rows.join('');
+    }
+
+    ['status', 'gross', 'pretax401k', 'pretaxHsa', 'statePct', 'deductionOverride'].forEach(id => {
+      $(id).addEventListener('input', calc);
+      $(id).addEventListener('change', calc);
+    });
+    calc();
+  </script>
+</body>
+</html>
