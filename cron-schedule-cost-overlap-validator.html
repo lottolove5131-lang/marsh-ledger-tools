@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Client-Side Cron Expression Parser &amp; Run Overlap Validator</title>
+  <meta name="description" content="Parse multi-job 5-field cron schedules 100% locally. Get English &amp; Korean explanations, next 10 UTC/KST runs, monthly CI volume, and overlap collision alerts." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/cron-schedule-cost-overlap-validator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="Free Client-Side Cron Expression Parser &amp; Run Overlap Validator" />
+  <meta property="og:description" content="Validate 5-field GitHub Actions, crontab, and vercel.json schedules in-browser with EN/KR explanations, next 10 UTC+KST runs, and overlap clash timelines." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/cron-schedule-cost-overlap-validator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Client-Side Cron Expression Parser &amp; Run Overlap Validator" />
+  <meta name="twitter:description" content="100% browser-local multi-job cron expression parser, monthly run estimator, UTC/KST schedule viewer, and simultaneous overlap detector." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    textarea.cron-input {
+      width: 100%; min-height: 168px; padding: 12px 13px;
+      border: 1px solid #cbd5e1; border-radius: 10px;
+      font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+      font-size: 13px; line-height: 1.55; color: var(--ink); background: #f8fafc;
+      resize: vertical;
+    }
+    textarea.cron-input:focus { outline: 2px solid rgba(5, 150, 105, 0.25); border-color: var(--accent); background: #ffffff; }
+    .alert-box { display: none; margin: 12px 0 16px; border-radius: 11px; padding: 12px 14px; font-size: 13px; line-height: 1.5; border: 1px solid #fca5a5; background: #fef2f2; color: #991b1b; }
+    .alert-box.warn-amber { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .alert-box.ok-green { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .alert-box.show { display: block; }
+    .alert-box strong { display: block; margin-bottom: 3px; font-size: 13.5px; }
+    .tag.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .kr-line { display: block; font-size: 12px; color: #0f766e; margin-top: 2px; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .upsell-hero { margin: 0 0 24px; background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 22px 24px; }
+    .upsell-hero h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .upsell-hero p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .hero-quad { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .hero-pack { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(45, 212, 191, 0.50); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hero-pack.featured { background: rgba(20, 184, 166, 0.20); border-color: #2dd4bf; }
+    .hero-pack h3 { color: #ffffff; margin: 0 0 5px; font-size: 15.5px; }
+    .hero-pack p { margin: 0; font-size: 12.8px; color: #cbd5e1; line-height: 1.5; }
+    .pack-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Client-Side Cron Expression Parser & Run Overlap Validator",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/cron-schedule-cost-overlap-validator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side multi-job 5-field cron expression parser and schedule overlap validator with English and Korean human-readable explanations, next 10 UTC and KST/local timestamps, monthly run count, and 24-hour collision timeline."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do multiple cron jobs at 00:00 UTC cause database locks and GitHub Actions delays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scheduling multiple batch jobs on 0 0 * * * launches them at the exact same minute—creating CPU, memory, and database lock contention locally while hitting global top-of-hour queue spikes on GitHub Actions UTC schedulers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What timezone do GitHub Actions and Vercel cron expressions use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both GitHub Actions schedule triggers and Vercel Cron Jobs always evaluate 5-field cron expressions in UTC—never your local timezone. For example, 0 0 * * * UTC runs at 09:00 KST (Seoul) and 19:00/20:00 US Eastern."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minimum supported cron interval on GitHub Actions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Actions supports a minimum cadence of once every 5 minutes (*/5 * * * *). Every-minute crons (* * * * *) either get throttled or generate ~43,200 invocations per month on self-hosted or serverless schedulers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my crontab or internal job names sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every cron parse, English/Korean schedule translation, UTC/KST timestamp projection, overlap scan, and JSON/Markdown export executes 100% locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="cron-schedule-cost-overlap-validator.html" class="active">Cron Validator</a>
+        <a href="github-actions-ci-minutes-cost-calculator.html">CI Minutes Cost</a>
+        <a href="docker-container-cloud-cost-calculator.html">Docker Cost</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="seo-meta-jsonld-auditor.html">SEO Meta QA</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">DevOps &amp; Scheduling QA &middot; EN + 한국어 해석 &middot; 100% Client-Side</span>
+      <h1>Free Client-Side Cron Expression Parser &amp; Run Overlap Validator</h1>
+      <p class="lead">Paste one or more <strong>5-field cron expressions</strong> (GitHub Actions, Linux <code>crontab</code>, or <code>vercel.json</code>) to get instant <strong>English &amp; Korean (한국어)</strong> translations, the <strong>next 10 runs in UTC + Local/KST</strong>, monthly run totals, and a <strong>24-hour overlap collision timeline</strong>.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Paste Cron Schedule(s)</h2>
+        <div class="preset-bar" role="group" aria-label="Cron schedule presets">
+          <button type="button" class="pill-btn" data-preset="hourly">Hourly Data Sync</button>
+          <button type="button" class="pill-btn" data-preset="scraper">High-Frequency Scraper</button>
+          <button type="button" class="pill-btn active" data-preset="overnight">Multi-Job Overnight Batch</button>
+        </div>
+
+        <div class="field">
+          <label for="cronText">5-Field Cron Lines <small>Format: <code>m h dom mon dow # Job Name</code></small></label>
+          <textarea id="cronText" class="cron-input" spellcheck="false" aria-label="Cron expressions input"></textarea>
+          <div class="field-hint">Supports standard 5-field cron (<code>*</code>, <code>*/n</code>, <code>a-b</code>, <code>a,b</code>, <code>MON-FRI</code>, <code>@daily</code>), multi-job crontab lines, and <code># comments</code>.</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="tzSelect">Local Display Timezone</label>
+            <select id="tzSelect">
+              <option value="Asia/Seoul" selected>Asia/Seoul (KST, UTC+9)</option>
+              <option value="local">Browser Local Timezone</option>
+              <option value="America/New_York">America/New_York (ET)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (PT)</option>
+              <option value="Europe/London">Europe/London (UK)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="avgDur">Est. Avg Job Duration (Min)</label>
+            <input id="avgDur" type="number" min="1" max="120" step="1" value="4" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+
+        <h3 style="margin-top:20px;">Next 10 Upcoming Runs (UTC + Local / KST)</h3>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="jobFilter">Inspect Upcoming Runs For</label>
+          <select id="jobFilter"></select>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Job</th>
+                <th>UTC Timestamp</th>
+                <th id="tzColHead">KST / Local</th>
+              </tr>
+            </thead>
+            <tbody id="nextRunsRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Parsed Schedule &amp; Overlap Diagnostics</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Valid Cron Jobs</div>
+            <div class="kpi-val" id="k-jobs">0</div>
+            <div class="kpi-sub" id="k-invalid">0 syntax errors</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Runs (30d)</div>
+            <div class="kpi-val" id="k-runs">0</div>
+            <div class="kpi-sub" id="k-ci-mins">~0 est. CI min/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">24h Overlap Clashes</div>
+            <div class="kpi-val" id="k-overlaps">0</div>
+            <div class="kpi-sub" id="k-overlap-sub">exact-minute collisions</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Peak Concurrent Jobs</div>
+            <div class="kpi-val" id="k-peak">0</div>
+            <div class="kpi-sub" id="k-peak-time">clean staggered window</div>
+          </div>
+        </div>
+
+        <div class="alert-box" id="diagAlert" role="status"></div>
+
+        <h3 style="margin-top:6px;">24-Hour UTC Launch Density &amp; Overlap Timeline</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="timelineChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#059669;"></span>Normal Scheduled Runs</span>
+            <span><span class="leg-dot" style="background:#dc2626;"></span>Hour With Simultaneous Overlap Clash</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Human-Readable Schedule Breakdown (EN / 한국어)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Job &amp; Expression</th>
+                <th>Schedule Meaning (EN / 한국어)</th>
+                <th class="num">Runs/Mo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTableRows"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:20px;">Detected Simultaneous Overlaps (Next 24h UTC)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>UTC Time</th>
+                <th id="ovTzHead">KST / Local</th>
+                <th>Colliding Jobs</th>
+              </tr>
+            </thead>
+            <tbody id="overlapRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell-hero">
+      <div class="pack-tag">Offline DevSecOps &amp; FinOps CLI Packs &middot; Zero Subscriptions &middot; Python 3.10+ Stdlib</div>
+      <h2>Enforce Cron Hygiene, SHA Pinning &amp; Timeout Caps Automatically in CI/CD</h2>
+      <p class="sub">Want to block broken 5-field crons, every-minute storms, unpinned GitHub Actions, and leaked secrets automatically on every pull request? Run our zero-dependency Python CLI packs offline with exit code 2 gating.</p>
+      <div class="hero-quad">
+        <div class="hero-pack featured">
+          <div>
+            <div class="pack-tag">NEW &middot; Offline Desk Pack #7 &middot; $6.99 One-Time</div>
+            <h3>GitHub Actions &amp; Cron Auditor CLI</h3>
+            <p>Audit <code>.github/workflows/*.yml</code>, <code>crontab</code>, and <code>vercel.json</code> offline. Catches invalid crons, every-minute storms, <code>:00</code> UTC spikes, overlaps, unpinned actions, and missing <code>timeout-minutes</code>.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack7-ci-auditor" target="_blank" rel="noopener">Get Pack #7 CI/Cron CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #6 &middot; $6.99 One-Time</div>
+            <h3>.env &amp; CI Secret Config Auditor CLI</h3>
+            <p>Scan <code>.env</code>, <code>docker-compose.yml</code>, GitHub Actions &amp; <code>config.json</code> locally. Auto-masks leaked API keys and catches key drift with <code>--strict</code> exit code 2.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Secret CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">LIVE &middot; Offline Desk Pack #5 &middot; $5.99 One-Time</div>
+            <h3>Static Site &amp; Markdown SEO Auditor CLI</h3>
+            <p>Audit HTML &amp; Markdown repositories locally in CI: catch title truncation, canonical drift, invalid JSON-LD, and broken internal links.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 SEO CLI ($5.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">LIVE &middot; Offline Desk Pack #4 &middot; $7.99 One-Time</div>
+            <h3>AI Agent &amp; LLM Cost Auditor CLI</h3>
+            <p>Audit OpenAI, Anthropic, and Gemini JSONL/CSV logs locally to catch runaway agent loops and 0% prompt-cache leaks before billing spikes.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 LLM CLI ($7.99) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Recommended DevRel, Audio &amp; Form Partners</div>
+      <h2 style="margin:0 0 6px;">Developer Content &amp; Ops Partner Stack</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Pair clean automated cron schedules with fast voice narration, release demo clipping, and structured incident/beta forms.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>ElevenLabs &mdash; AI Voice Agents &amp; Docs</h4>
+            <p>Add neural audio alerts, multilingual product walkthroughs, and low-latency voice APIs across 29+ languages.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>OpusClip &mdash; Dev Demo &amp; Talk Clips</h4>
+            <p>Repurpose architecture demos, release webinars, and engineering talks into captioned vertical clips automatically.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Tally &mdash; Incident &amp; Beta Intake Forms</h4>
+            <p>Collect structured bug reports, cron alert escalations, and product waitlists for free (50% off Pro for 3 months).</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable CLI utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>5-Field Cron Best Practices for GitHub Actions, Linux &amp; Serverless (2026)</h2>
+      <p>Standard POSIX 5-field cron syntax follows <code>minute (0-59)  hour (0-23)  day-of-month (1-31)  month (1-12)  day-of-week (0-6, Sun=0)</code>. Most production cron incidents happen for three avoidable reasons:</p>
+      <ul>
+        <li><strong>Top-of-hour `:00` UTC pile-ups:</strong> Millions of GitHub Actions and SaaS crons fire at <code>0 0 * * *</code> or <code>0 * * * *</code> UTC. Staggering jobs to prime minutes like <code>13</code>, <code>27</code>, or <code>41</code> eliminates queue lag and prevents database connection storms.</li>
+        <li><strong>UTC vs. Local Timezone Confusion:</strong> GitHub Actions and Vercel always interpret cron in UTC. A job set to <code>0 0 * * *</code> runs at <strong>09:00 KST</strong> (Seoul morning peak) and <strong>19:00/20:00 US Eastern</strong>—not local midnight.</li>
+        <li><strong>Overlapping Batch &amp; High-Frequency Storms:</strong> An every-minute cron (<code>* * * * *</code>) triggers <strong>43,200 runs/month</strong>. If a job takes 90 seconds to finish without lock guards or concurrency limits, instances stack indefinitely and exhaust memory or CI minute quotas.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why do multiple cron jobs at 00:00 UTC cause database locks and GitHub Actions delays?</h3>
+        <p>Launching backup, rollup, and export jobs on the same minute spikes CPU, RAM, and DB I/O simultaneously while landing in the busiest UTC queue slot on hosted CI platforms.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What timezone do GitHub Actions and Vercel cron expressions use?</h3>
+        <p>Both GitHub Actions <code>on.schedule</code> and Vercel <code>crons</code> always evaluate in UTC. Use this validator to confirm exact KST or local execution times before deploying.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the minimum supported cron interval on GitHub Actions?</h3>
+        <p>GitHub Actions supports a minimum 5-minute interval (<code>*/5 * * * *</code>). Higher frequencies are silently delayed or risk runaway costs on serverless/VPS schedulers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are my crontab or internal job names sent to a server?</h3>
+        <p>No. Every expression parse, bilingual schedule translation, overlap timeline, and JSON/Markdown export executes 100% locally in your browser.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related DevOps &amp; Engineering QA Utilities</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="github-actions-ci-minutes-cost-calculator.html">GitHub Actions vs GitLab CI Cost<small>Linux 1x / Windows 2x / macOS 10x</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Catch hardcoded keys locally</small></a>
+        <a class="cross-link" href="docker-container-cloud-cost-calculator.html">Docker Container Cost<small>VPS vs Fly.io vs Railway vs Render</small></a>
+        <a class="cross-link" href="seo-meta-jsonld-auditor.html">SEO Meta &amp; JSON-LD Auditor<small>SERP preview &amp; schema check</small></a>
+        <a class="cross-link" href="csv-hygiene-qa-checker.html">CSV Hygiene QA Checker<small>Validate batch export tables locally</small></a>
+        <a class="cross-link" href="index.html">All 32 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  
+    <section class="leanpub-box" aria-label="2027 Career & Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Marsh Ledger Career Playbooks &middot; Instant PDF &amp; EPUB</div>
+      <h2>Preparing for 2027 PM, Strategy, or Tech Leadership Loops?</h2>
+      <p>Pair these calculators with our self-paced 2027 interview playbooks on Leanpub (instant digital download, 60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management &middot; 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting &middot; 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; 100% local execution, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      hourly: {
+        label: 'Hourly Data Sync',
+        avgDur: 3,
+        text: [
+          '17 * * * *  # CRM Incremental Sync',
+          '37 * * * *  # Analytics Warehouse Rollup',
+          '43 3 * * 1-5  # Weekday Billing Reconcile'
+        ].join('\n')
+      },
+      scraper: {
+        label: 'High-Frequency Scraper',
+        avgDur: 2,
+        text: [
+          '* * * * *  # Price Feed Poller (Every Min)',
+          '*/2 * * * *  # Inventory Delta Scraper',
+          '*/5 * * * *  # Webhook Retry Dispatcher',
+          '0 * * * *  # Hourly Snapshot Compactor'
+        ].join('\n')
+      },
+      overnight: {
+        label: 'Multi-Job Overnight Batch',
+        avgDur: 6,
+        text: [
+          '0 0 * * *  # Midnight DB Backup (UTC)',
+          '0 0 * * *  # Stripe Invoice Export',
+          '0 0 * * *  # Sitemap & Cache Rebuilder',
+          '0 2 * * *  # Warehouse ETL Pipeline',
+          '0 2 * * *  # Nightly Security Scan',
+          '30 4 * * 1-5  # Morning Digest Emailer'
+        ].join('\n')
+      }
+    };
+
+    const MONTHS = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+    const DOWS = { sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6 };
+    const DOW_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const DOW_KR = ['일','월','화','수','목','금','토'];
+    const MACROS = {
+      '@yearly': '0 0 1 1 *', '@annually': '0 0 1 1 *', '@monthly': '0 0 1 * *',
+      '@weekly': '0 0 * * 0', '@daily': '0 0 * * *', '@midnight': '0 0 * * *', '@hourly': '0 * * * *'
+    };
+
+    const cronTextEl = document.getElementById('cronText');
+    const tzSelectEl = document.getElementById('tzSelect');
+    const avgDurEl = document.getElementById('avgDur');
+    const jobFilterEl = document.getElementById('jobFilter');
+
+    let activePreset = 'overnight';
+    let lastReport = null;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function parseField(raw, minV, maxV, names, isDow) {
+      const f = raw.trim();
+      if (!f) return { err: 'empty field' };
+      const out = new Set();
+      const parts = f.split(',');
+      const parseAtom = (tok) => {
+        const t = tok.trim().toLowerCase();
+        if (names && Object.prototype.hasOwnProperty.call(names, t)) return names[t];
+        if (/^\d+$/.test(t)) return parseInt(t, 10);
+        return null;
+      };
+      for (const partRaw of parts) {
+        const part = partRaw.trim();
+        if (!part) return { err: `empty list item in '${raw}'` };
+        let step = 1;
+        let base = part;
+        if (part.includes('/')) {
+          const sp = part.split('/');
+          if (sp.length !== 2 || !/^\d+$/.test(sp[1].trim())) return { err: `invalid step '${part}'` };
+          base = sp[0].trim();
+          step = parseInt(sp[1].trim(), 10);
+          if (step <= 0 || step > (maxV - minV + 1)) return { err: `step ${step} out of range` };
+        }
+        let s, e;
+        if (base === '*') {
+          s = minV; e = maxV;
+        } else if (base.includes('-')) {
+          const b = base.split('-');
+          if (b.length !== 2) return { err: `invalid range '${base}'` };
+          let a = parseAtom(b[0]);
+          let z = parseAtom(b[1]);
+          if (a === null || z === null) return { err: `bad token in '${base}'` };
+          if (isDow && a === 7) a = 0;
+          if (isDow && z === 7 && a === 0) z = 0;
+          if (a < minV || a > maxV || z < minV || z > maxV) return { err: `'${base}' out of bounds (${minV}-${maxV})` };
+          if (a > z) return { err: `inverted range '${base}'` };
+          s = a; e = z;
+        } else {
+          const v = parseAtom(base);
+          if (v === null) return { err: `invalid token '${base}'` };
+          if (v < minV || v > maxV) return { err: `value ${v} out of bounds (${minV}-${maxV})` };
+          s = v;
+          e = part.includes('/') ? maxV : v;
+        }
+        for (let v = s; v <= e; v += step) {
+          out.add(isDow && v === 7 ? 0 : v);
+        }
+      }
+      return { set: out };
+    }
+
+    function parseCronExpr(exprRaw) {
+      let expr = exprRaw.trim();
+      if (expr.startsWith('@')) {
+        const m = MACROS[expr.toLowerCase()];
+        if (!m) return { err: `Unsupported macro '${expr}'` };
+        expr = m;
+      }
+      const toks = expr.split(/\s+/);
+      if (toks.length !== 5) return { err: `Expected 5 fields, got ${toks.length}` };
+
+      const m = parseField(toks[0], 0, 59, null, false);
+      if (m.err) return { err: 'Minute: ' + m.err };
+      const h = parseField(toks[1], 0, 23, null, false);
+      if (h.err) return { err: 'Hour: ' + h.err };
+      const dom = parseField(toks[2], 1, 31, null, false);
+      if (dom.err) return { err: 'Day-of-month: ' + dom.err };
+      const mon = parseField(toks[3], 1, 12, MONTHS, false);
+      if (mon.err) return { err: 'Month: ' + mon.err };
+      const dow = parseField(toks[4], 0, 7, DOWS, true);
+      if (dow.err) return { err: 'Day-of-week: ' + dow.err };
+
+      return {
+        tokens: toks,
+        mins: m.set,
+        hrs: h.set,
+        doms: dom.set,
+        months: mon.set,
+        dows: dow.set,
+        domRestricted: toks[2] !== '*',
+        dowRestricted: toks[4] !== '*'
+      };
+    }
+
+    function describeCron(p) {
+      const [fm, fh, fdom, fmon, fdow] = p.tokens;
+      let en = '';
+      let kr = '';
+
+      if (fm === '*' && fh === '*') {
+        en = 'Every minute';
+        kr = '매분마다 실행';
+      } else if (fm.startsWith('*/') && fh === '*') {
+        const n = fm.slice(2);
+        en = `Every ${n} minutes`;
+        kr = `매 ${n}분마다 실행`;
+      } else if (fh === '*' && /^\d+$/.test(fm)) {
+        en = `Every hour at :${pad2(fm)} UTC`;
+        kr = `매시간 ${pad2(fm)}분 (UTC)`;
+      } else if (fh.startsWith('*/') && /^\d+$/.test(fm)) {
+        const n = fh.slice(2);
+        en = `Every ${n} hours at :${pad2(fm)} UTC`;
+        kr = `${n}시간마다 ${pad2(fm)}분 (UTC)`;
+      } else if (/^\d+$/.test(fm) && /^\d+$/.test(fh)) {
+        en = `At ${pad2(fh)}:${pad2(fm)} UTC`;
+        kr = `매일 ${pad2(fh)}:${pad2(fm)} UTC`;
+      } else {
+        const mList = [...p.mins].sort((a,b)=>a-b);
+        const hList = [...p.hrs].sort((a,b)=>a-b);
+        en = `At min [${fm}] during hr [${fh}] UTC`;
+        kr = `${hList.length === 24 ? '매시간' : hList.slice(0,4).join(',') + '시'} ${mList.length === 60 ? '매분' : mList.slice(0,4).join(',') + '분'} (UTC)`;
+      }
+
+      if (fdow !== '*') {
+        const dArr = [...p.dows].sort((a,b)=>a-b);
+        if (dArr.join(',') === '1,2,3,4,5') {
+          en += ', Mon–Fri';
+          kr += ' (평일 월~금)';
+        } else if (dArr.join(',') === '0,6') {
+          en += ', Sat–Sun';
+          kr += ' (주말 토·일)';
+        } else {
+          en += ', on ' + dArr.map((d) => DOW_EN[d]).join('/');
+          kr += ' (' + dArr.map((d) => DOW_KR[d]).join('·') + '요일)';
+        }
+      } else if (fdom !== '*') {
+        en += `, on day ${fdom} of month`;
+        kr += ` (매월 ${fdom}일)`;
+      } else if (!en.startsWith('Every')) {
+        en += ', every day';
+      }
+
+      if (fmon !== '*') {
+        en += `, in month(s) ${fmon}`;
+        kr += ` [${fmon}월]`;
+      }
+
+      return { en, kr };
+    }
+
+    function matchesUtcDate(p, dt) {
+      const m = dt.getUTCMinutes();
+      const h = dt.getUTCHours();
+      const dom = dt.getUTCDate();
+      const mon = dt.getUTCMonth() + 1;
+      const dow = dt.getUTCDay();
+
+      if (!p.mins.has(m) || !p.hrs.has(h) || !p.months.has(mon)) return false;
+      if (p.domRestricted && p.dowRestricted) {
+        return p.doms.has(dom) || p.dows.has(dow);
+      }
+      if (p.domRestricted) return p.doms.has(dom);
+      if (p.dowRestricted) return p.dows.has(dow);
+      return true;
+    }
+
+    function getNextRuns(p, startUtcMs, count) {
+      const runs = [];
+      let t = Math.ceil(startUtcMs / 60000) * 60000;
+      const maxSteps = 525600; // up to 1 year scan
+      for (let i = 0; i < maxSteps && runs.length < count; i++) {
+        const d = new Date(t);
+        if (!p.months.has(d.getUTCMonth() + 1)) {
+          // jump to next month start
+          const nextMon = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1, 0, 0, 0);
+          t = nextMon;
+          continue;
+        }
+        const domOk = !p.domRestricted || p.doms.has(d.getUTCDate());
+        const dowOk = !p.dowRestricted || p.dows.has(d.getUTCDay());
+        const dayOk = (p.domRestricted && p.dowRestricted) ? (domOk || dowOk) : (domOk && dowOk);
+        if (!dayOk) {
+          t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 0, 0, 0);
+          continue;
+        }
+        if (!p.hrs.has(d.getUTCHours())) {
+          t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours() + 1, 0, 0);
+          continue;
+        }
+        if (p.mins.has(d.getUTCMinutes())) {
+          runs.push(d);
+        }
+        t += 60000;
+      }
+      return runs;
+    }
+
+    function estimateMonthlyRuns(p) {
+      const perDay = p.mins.size * p.hrs.size;
+      let activeDays = 30;
+      if (p.domRestricted && p.dowRestricted) {
+        const pd = p.doms.size / 30;
+        const pw = p.dows.size / 7;
+        activeDays = 30 * (pd + pw - pd * pw);
+      } else if (p.domRestricted) {
+        activeDays = Math.min(30, p.doms.size);
+      } else if (p.dowRestricted) {
+        activeDays = 30 * (p.dows.size / 7);
+      }
+      return Math.max(1, Math.round(perDay * activeDays * (p.months.size / 12)));
+    }
+
+    function parseInputLines(text) {
+      const lines = text.split(/\r?\n/);
+      const items = [];
+      lines.forEach((raw, idx) => {
+        const line = raw.trim();
+        if (!line || line.startsWith('#')) return;
+        let expr = '';
+        let name = `Job #${items.length + 1}`;
+
+        if (line.includes('|')) {
+          const [left, right] = line.split('|', 2);
+          name = left.trim() || name;
+          expr = right.trim();
+        } else if (line.includes('#')) {
+          const hashIdx = line.indexOf('#');
+          expr = line.slice(0, hashIdx).trim();
+          const comment = line.slice(hashIdx + 1).trim();
+          if (comment) name = comment;
+        } else if (line.startsWith('@')) {
+          const parts = line.split(/\s+/);
+          expr = parts[0];
+          if (parts.length > 1) name = parts.slice(1).join(' ');
+        } else {
+          const parts = line.split(/\s+/);
+          if (parts.length >= 5) {
+            expr = parts.slice(0, 5).join(' ');
+            if (parts.length > 5) name = parts.slice(5).join(' ');
+          } else {
+            expr = line;
+          }
+        }
+
+        const parsed = parseCronExpr(expr);
+        items.push({
+          lineNo: idx + 1,
+          name,
+          expr,
+          valid: !parsed.err,
+          err: parsed.err || null,
+          parsed: parsed.err ? null : parsed
+        });
+      });
+      return items;
+    }
+
+    function fmtUtc(dt) {
+      return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()) +
+        ' ' + pad2(dt.getUTCHours()) + ':' + pad2(dt.getUTCMinutes()) + ' UTC';
+    }
+
+    function fmtTz(dt, tz) {
+      try {
+        const opts = {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        };
+        if (tz !== 'local') opts.timeZone = tz;
+        const formatted = new Intl.DateTimeFormat('sv-SE', opts).format(dt);
+        const tag = tz === 'Asia/Seoul' ? ' KST' : (tz === 'local' ? ' Local' : '');
+        return formatted + tag;
+      } catch (e) {
+        return fmtUtc(dt);
+      }
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderTimelineSvg(hourCounts, hourClashFlags) {
+      const maxH = Math.max(1, ...hourCounts);
+      const W = 560, H = 195;
+      const padL = 36, padR = 12, padT = 18, padB = 32;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+      const barW = (cw / 24) - 4;
+
+      let grid = '';
+      for (let g = 0; g <= 3; g++) {
+        const v = Math.round((maxH / 3) * g);
+        const y = padT + ch - (g / 3) * ch;
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`;
+      }
+
+      let bars = '';
+      for (let hr = 0; hr < 24; hr++) {
+        const cnt = hourCounts[hr];
+        const x = padL + (hr * (cw / 24)) + 2;
+        const bh = cnt > 0 ? Math.max(4, (cnt / maxH) * ch) : 2;
+        const y = padT + ch - bh;
+        const color = hourClashFlags[hr] ? '#dc2626' : (cnt > 0 ? '#059669' : '#cbd5e1');
+        bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${color}"><title>${pad2(hr)}:00 UTC — ${cnt} launches${hourClashFlags[hr] ? ' (OVERLAP CLASH)' : ''}</title></rect>`;
+        if (hr % 3 === 0 || hr === 23) {
+          bars += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">${pad2(hr)}h</text>`;
+        }
+      }
+
+      document.getElementById('timelineChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="24-hour UTC cron launch density and simultaneous overlap clash timeline">
+          ${grid}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function update(keepSelection) {
+      const tz = tzSelectEl.value;
+      const avgDur = Math.max(1, parseFloat(avgDurEl.value) || 4);
+      const tzLabel = tz === 'Asia/Seoul' ? 'KST (UTC+9)' : (tz === 'local' ? 'Local Time' : tz);
+      document.getElementById('tzColHead').textContent = tzLabel;
+      document.getElementById('ovTzHead').textContent = tzLabel;
+
+      const items = parseInputLines(cronTextEl.value);
+      const validJobs = items.filter((it) => it.valid);
+      const invalidJobs = items.filter((it) => !it.valid);
+
+      const now = new Date();
+      // Start 24h overlap scan at upcoming UTC midnight or current UTC minute for deterministic full-day inspection
+      const scanBaseMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0);
+      const nextBaseMs = now.getTime();
+
+      const hourCounts = new Array(24).fill(0);
+      const hourClashFlags = new Array(24).fill(false);
+      const overlaps = [];
+      let peakConcurrent = 0;
+      let peakLabel = 'None';
+
+      // Scan 1,440 minutes of a full UTC day (00:00 -> 23:59) to catch all daily overlaps cleanly
+      for (let mOff = 0; mOff < 1440; mOff++) {
+        const dt = new Date(scanBaseMs + mOff * 60000);
+        const firing = [];
+        validJobs.forEach((job) => {
+          if (matchesUtcDate(job.parsed, dt)) firing.push(job);
+        });
+        const hr = dt.getUTCHours();
+        hourCounts[hr] += firing.length;
+        if (firing.length > peakConcurrent) {
+          peakConcurrent = firing.length;
+          peakLabel = `${pad2(hr)}:${pad2(dt.getUTCMinutes())} UTC`;
+        }
+        if (firing.length >= 2) {
+          hourClashFlags[hr] = true;
+          if (overlaps.length < 30) {
+            overlaps.push({
+              dt,
+              utc: fmtUtc(dt),
+              local: fmtTz(dt, tz),
+              jobs: firing.map((f) => f.name)
+            });
+          }
+        }
+      }
+
+      let totalMonthlyRuns = 0;
+      let highFreqCount = 0;
+      let topOfHourCount = 0;
+
+      const enrichedJobs = items.map((it) => {
+        if (!it.valid) return it;
+        const desc = describeCron(it.parsed);
+        const moRuns = estimateMonthlyRuns(it.parsed);
+        totalMonthlyRuns += moRuns;
+        const isEveryMin = it.parsed.mins.size === 60 && it.parsed.hrs.size === 24;
+        const isHighFreq = isEveryMin || (it.parsed.mins.size >= 15 && it.parsed.hrs.size >= 12);
+        const isTopOfHour = it.parsed.mins.size === 1 && it.parsed.mins.has(0);
+        if (isHighFreq) highFreqCount++;
+        if (isTopOfHour) topOfHourCount++;
+        return {
+          ...it,
+          en: desc.en,
+          kr: desc.kr,
+          monthlyRuns: moRuns,
+          isEveryMin,
+          isHighFreq,
+          isTopOfHour
+        };
+      });
+
+      const totalCiMins = totalMonthlyRuns * avgDur;
+      document.getElementById('k-jobs').textContent = String(validJobs.length);
+      document.getElementById('k-invalid').textContent = invalidJobs.length + ' syntax error' + (invalidJobs.length === 1 ? '' : 's');
+      document.getElementById('k-runs').textContent = totalMonthlyRuns.toLocaleString('en-US');
+      document.getElementById('k-ci-mins').textContent = '~' + Math.round(totalCiMins).toLocaleString('en-US') + ' est. CI min/mo';
+      document.getElementById('k-overlaps').textContent = String(overlaps.length);
+      document.getElementById('k-overlap-sub').textContent = overlaps.length > 0 ? 'simultaneous job launches' : 'zero clashes in 24h UTC';
+      document.getElementById('k-peak').textContent = String(peakConcurrent);
+      document.getElementById('k-peak-time').textContent = peakConcurrent >= 2 ? 'at ' + peakLabel : 'clean staggered window';
+
+      // Diagnostic banner
+      const alertEl = document.getElementById('diagAlert');
+      const notes = [];
+      if (invalidJobs.length > 0) notes.push(`${invalidJobs.length} invalid cron expression(s) detected.`);
+      if (overlaps.length > 0) notes.push(`${overlaps.length} simultaneous minute-overlap collision(s) in 24h UTC (peak ${peakConcurrent} jobs at ${peakLabel}) — stagger start minutes to avoid DB locks & CPU spikes.`);
+      if (highFreqCount > 0) notes.push(`${highFreqCount} high-frequency/sub-5-min job(s) (~${totalMonthlyRuns.toLocaleString('en-US')} runs/mo). GitHub Actions enforces a 5-min minimum cadence.`);
+      if (topOfHourCount > 0) notes.push(`${topOfHourCount} job(s) fire on exact :00 UTC (peak hosted CI queue contention).`);
+
+      if (invalidJobs.length > 0 || overlaps.length > 0) {
+        alertEl.className = 'alert-box show';
+        alertEl.innerHTML = '<strong>Schedule Overlap / Validation Warning</strong>' + notes.join(' ');
+      } else if (highFreqCount > 0 || topOfHourCount > 0) {
+        alertEl.className = 'alert-box warn-amber show';
+        alertEl.innerHTML = '<strong>Cadence &amp; UTC Queue Advisory</strong>' + notes.join(' ');
+      } else if (validJobs.length > 0) {
+        alertEl.className = 'alert-box ok-green show';
+        alertEl.innerHTML = '<strong>Clean Staggered Schedule (Zero Overlaps)</strong>All ' + validJobs.length + ' cron job(s) passed 5-field validation with zero simultaneous 24h UTC collisions.';
+      } else {
+        alertEl.className = 'alert-box';
+        alertEl.innerHTML = '';
+      }
+
+      // Render SVG 24h timeline
+      renderTimelineSvg(hourCounts, hourClashFlags);
+      document.getElementById('chartNote').textContent = overlaps.length > 0
+        ? `Red bars mark UTC hours with ${overlaps.length} simultaneous overlap clash(es).`
+        : 'All 24 UTC hours are collision-free.';
+
+      // Jobs table
+      document.getElementById('jobsTableRows').innerHTML = enrichedJobs.map((j) => {
+        if (!j.valid) {
+          return `
+            <tr>
+              <td><strong>Line ${j.lineNo}: ${escHtml(j.name)}</strong><br /><span class="mono">${escHtml(j.expr)}</span></td>
+              <td style="color:#991b1b;">Syntax Error: ${escHtml(j.err)}</td>
+              <td class="num">&mdash;</td>
+              <td><span class="tag danger">Invalid</span></td>
+            </tr>
+          `;
+        }
+        let badge = '<span class="tag win">Clean</span>';
+        if (j.isEveryMin) badge = '<span class="tag danger">Every Min</span>';
+        else if (j.isHighFreq) badge = '<span class="tag warn">High-Freq</span>';
+        else if (j.isTopOfHour) badge = '<span class="tag warn">:00 UTC</span>';
+        return `
+          <tr>
+            <td><strong>${escHtml(j.name)}</strong><br /><span class="mono">${escHtml(j.expr)}</span></td>
+            <td>${escHtml(j.en)}<span class="kr-line">${escHtml(j.kr)}</span></td>
+            <td class="num">${j.monthlyRuns.toLocaleString('en-US')}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="4" style="color:var(--muted);">Enter at least one 5-field cron expression above.</td></tr>';
+
+      // Overlap table
+      document.getElementById('overlapRows').innerHTML = overlaps.length > 0
+        ? overlaps.slice(0, 12).map((ov) => `
+            <tr>
+              <td class="mono">${escHtml(ov.utc)}</td>
+              <td class="mono">${escHtml(ov.local)}</td>
+              <td><strong>${ov.jobs.length} jobs:</strong> ${escHtml(ov.jobs.join(' + '))}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3" style="color:#065f46;font-weight:600;">No simultaneous collisions detected across the 24-hour UTC cycle.</td></tr>';
+
+      // Job filter options & Next 10 runs
+      const prevVal = keepSelection ? jobFilterEl.value : 'ALL';
+      jobFilterEl.innerHTML = '<option value="ALL">All Valid Jobs (Combined Next 10)</option>' +
+        validJobs.map((j, idx) => `<option value="${idx}">${escHtml(j.name)} (${escHtml(j.expr)})</option>`).join('');
+      if (keepSelection && [...jobFilterEl.options].some((o) => o.value === prevVal)) {
+        jobFilterEl.value = prevVal;
+      }
+
+      const sel = jobFilterEl.value;
+      let upcoming = [];
+      if (sel === 'ALL') {
+        validJobs.forEach((j) => {
+          getNextRuns(j.parsed, nextBaseMs, 10).forEach((dt) => {
+            upcoming.push({ dt, name: j.name });
+          });
+        });
+        upcoming.sort((a, b) => a.dt - b.dt);
+        upcoming = upcoming.slice(0, 10);
+      } else {
+        const targetJob = validJobs[parseInt(sel, 10)];
+        if (targetJob) {
+          upcoming = getNextRuns(targetJob.parsed, nextBaseMs, 10).map((dt) => ({ dt, name: targetJob.name }));
+        }
+      }
+
+      document.getElementById('nextRunsRows').innerHTML = upcoming.map((u, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escHtml(u.name)}</td>
+          <td class="mono">${escHtml(fmtUtc(u.dt))}</td>
+          <td class="mono">${escHtml(fmtTz(u.dt, tz))}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="color:var(--muted);">No upcoming runs available.</td></tr>';
+
+      lastReport = {
+        preset: activePreset,
+        timezone: tz,
+        avgDurationMin: avgDur,
+        validJobsCount: validJobs.length,
+        invalidJobsCount: invalidJobs.length,
+        totalMonthlyRuns,
+        estimatedMonthlyCiMinutes: Math.round(totalCiMins),
+        overlapCollisions24h: overlaps.length,
+        peakConcurrentJobs: peakConcurrent,
+        jobs: enrichedJobs.map((j) => ({
+          name: j.name,
+          expression: j.expr,
+          valid: j.valid,
+          english: j.en || null,
+          korean: j.kr || null,
+          monthlyRuns: j.monthlyRuns || 0,
+          error: j.err || null
+        })),
+        next10Runs: upcoming.map((u) => ({ job: u.name, utc: fmtUtc(u.dt), local: fmtTz(u.dt, tz) })),
+        overlaps24h: overlaps.slice(0, 12).map((ov) => ({ utc: ov.utc, local: ov.local, jobs: ov.jobs }))
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      cronTextEl.value = p.text;
+      avgDurEl.value = p.avgDur;
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update(false);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast(label + ' ready.'));
+      } else {
+        showToast(label + ' generated.');
+      }
+    }
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    cronTextEl.addEventListener('input', () => update(true));
+    tzSelectEl.addEventListener('change', () => update(true));
+    avgDurEl.addEventListener('input', () => update(true));
+    jobFilterEl.addEventListener('change', () => update(true));
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => {
+      if (!lastReport) return;
+      const lines = [
+        '### Cron Schedule & Overlap Audit Summary',
+        `- **Valid Jobs:** ${lastReport.validJobsCount} (${lastReport.invalidJobsCount} invalid)`,
+        `- **Total Monthly Runs:** ${lastReport.totalMonthlyRuns.toLocaleString('en-US')} (~${lastReport.estimatedMonthlyCiMinutes.toLocaleString('en-US')} est. CI min/mo)`,
+        `- **24h UTC Overlap Collisions:** ${lastReport.overlapCollisions24h} (Peak concurrent: ${lastReport.peakConcurrentJobs})`,
+        '',
+        '| Job | Cron | Meaning (EN / KR) | Runs/Mo |',
+        '|---|---|---|---|',
+        ...lastReport.jobs.map((j) => `| ${j.name} | \`${j.expression}\` | ${j.valid ? j.english + ' / ' + j.korean : 'INVALID: ' + j.error} | ${j.monthlyRuns} |`)
+      ];
+      copyText(lines.join('\n'), 'Markdown summary');
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      if (!lastReport) return;
+      copyText(JSON.stringify(lastReport, null, 2), 'JSON summary');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!lastReport) return;
+      const csvRows = [
+        ['Job', 'Expression', 'Valid', 'English', 'Korean', 'Monthly_Runs'],
+        ...lastReport.jobs.map((j) => [
+          '"' + String(j.name).replace(/"/g, '""') + '"',
+          '"' + String(j.expression).replace(/"/g, '""') + '"',
+          j.valid,
+          '"' + String(j.english || j.error || '').replace(/"/g, '""') + '"',
+          '"' + String(j.korean || '').replace(/"/g, '""') + '"',
+          j.monthlyRuns
+        ])
+      ];
+      const blob = new Blob([csvRows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cron-schedule-overlap-audit.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported (cron-schedule-overlap-audit.csv).');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const q = new URLSearchParams({
+        tz: tzSelectEl.value,
+        dur: avgDurEl.value,
+        crons: cronTextEl.value
+      });
+      const fullUrl = location.origin + location.pathname + '?' + q.toString();
+      copyText(fullUrl, 'Scenario URL');
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('crons')) {
+      cronTextEl.value = params.get('crons');
+      if (params.has('tz')) tzSelectEl.value = params.get('tz');
+      if (params.has('dur')) avgDurEl.value = params.get('dur');
+      update(false);
+    } else {
+      applyPreset('overnight');
+    }
+  })();
+  </script>
+</body>
+</html>

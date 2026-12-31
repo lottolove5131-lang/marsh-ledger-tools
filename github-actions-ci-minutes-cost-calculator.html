@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Actions vs GitLab CI vs Self-Hosted Runner Cost (2026)</title>
+  <meta name="description" content="Compare 2026 GitHub Actions, GitLab CI, and Self-Hosted Runner (Hetzner/EC2) monthly and annual CI/CD bills with Linux 1x, Windows 2x, and macOS 10x math." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/github-actions-ci-minutes-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="GitHub Actions vs GitLab CI vs Self-Hosted Runner Cost (2026)" />
+  <meta property="og:description" content="Model 2026 GitHub Actions, GitLab CI, and Self-Hosted Runner CI minutes costs with Linux 1x, Windows 2x, and macOS 10x multipliers plus scaling charts." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/github-actions-ci-minutes-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GitHub Actions vs GitLab CI vs Self-Hosted Runner Cost (2026)" />
+  <meta name="twitter:description" content="Free client-side CI/CD minutes calculator comparing GitHub Actions, GitLab CI, and Self-Hosted Hetzner/EC2 runners with macOS 10x billing alerts." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .range-pill { min-width: 58px; text-align: center; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 8px; }
+    .vol-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .vol-chip { font-size: 12px; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+    .vol-chip strong { color: var(--accent-dark); }
+    .bomb-alert { display: none; margin: 14px 0 16px; border-radius: 11px; padding: 13px 15px; font-size: 13.5px; line-height: 1.5; border: 1px solid #fca5a5; background: #fef2f2; color: #991b1b; }
+    .bomb-alert.warn-amber { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .bomb-alert.show { display: block; }
+    .bomb-alert strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-width: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .bar-row { grid-template-columns: 175px 1fr 100px; }
+    @media (max-width: 520px) { .bar-row { grid-template-columns: 122px 1fr 82px; } }
+    .bar-fill.purple { background: #7c3aed; }
+    .bar-fill.danger { background: #dc2626; }
+    details.adv-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    details.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toast-msg { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); min-height: 18px; margin-top: 8px; }
+    .upsell-hero { margin: 0 0 24px; background: linear-gradient(135deg, #07101b 0%, #0e2030 60%, #082320 100%); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 14px; padding: 22px 24px; }
+    .upsell-hero h2 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .upsell-hero p.sub { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; }
+    .hero-quad { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .hero-pack { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(45, 212, 191, 0.50); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hero-pack.featured { background: rgba(20, 184, 166, 0.20); border-color: #2dd4bf; }
+    .hero-pack h3 { color: #ffffff; margin: 0 0 5px; font-size: 15.5px; }
+    .hero-pack p { margin: 0; font-size: 12.8px; color: #cbd5e1; line-height: 1.5; }
+    .pack-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 4px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .pack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+    .split-note { font-size: 12px; color: var(--muted); margin: -6px 0 10px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GitHub Actions vs GitLab CI vs Self-Hosted Runner Cost Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/github-actions-ci-minutes-cost-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "100% client-side 2026 CI/CD cost calculator comparing GitHub Actions, GitLab CI, and Self-Hosted Runners (Hetzner/EC2) across commits, duration, OS runner multipliers (Linux 1x, Windows 2x, macOS 10x), and team size."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do GitHub Actions OS minute multipliers work in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Actions bills standard Linux runners at 1x ($0.008/min), Windows runners at 2x ($0.016/min), and macOS runners at 10x ($0.08/min). A 15-minute macOS build consumes 150 billed minutes of your free quota or $1.20 per run on overage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does switching to self-hosted Hetzner or AWS EC2 runners save money?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a team burns more than 15,000 to 25,000 Linux-equivalent CI minutes per month—or runs heavy macOS/iOS builds—self-hosted Hetzner Linux nodes (~$18–$40/mo) and dedicated Mac mini colocation (~$95/mo) typically cut annual CI bills by 60% to 85%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does omitting timeout-minutes or concurrency groups blow up CI budgets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Actions defaults to a 360-minute (6-hour) job timeout. One hung macOS job burns 3,600 billed minutes ($28.80) in a single run, and missing concurrency cancel-in-progress lets superseded PR commits run to completion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this CI/CD cost calculator upload my repository metrics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All runner pricing formulas, SVG scaling charts, CSV exports, and JSON or Markdown summaries run 100% locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="github-actions-ci-minutes-cost-calculator.html" class="active">CI Minutes Cost</a>
+        <a href="cron-schedule-cost-overlap-validator.html">Cron Validator</a>
+        <a href="docker-container-cloud-cost-calculator.html">Docker Cost</a>
+        <a href="env-secret-config-auditor.html">Env Secret QA</a>
+        <a href="cloud-hosting-cost-comparator.html">Cloud Hosting</a>
+        <a href="ai-coding-assistant-roi-calculator.html">AI Coding ROI</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 18px;">
+      <span class="badge">DevOps FinOps &middot; CI/CD Runner Pricing &middot; 100% Client-Side</span>
+      <h1>GitHub Actions vs GitLab CI vs Self-Hosted Runner Cost (2026)</h1>
+      <p class="lead">Model monthly and annual <strong>CI/CD minutes bills</strong> across <strong>GitHub Actions</strong>, <strong>GitLab CI</strong>, and <strong>Self-Hosted Runners (Hetzner/EC2)</strong>. Spot <strong>macOS 10&times;</strong> and <strong>Windows 2&times;</strong> billing traps before the invoice hits.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Pipeline Volume &amp; OS Runner Split</h2>
+        <div class="preset-bar" role="group" aria-label="CI workload presets">
+          <button type="button" class="pill-btn" data-preset="indie">Indie Open Source</button>
+          <button type="button" class="pill-btn active" data-preset="startup">Startup 10-Dev Team</button>
+          <button type="button" class="pill-btn" data-preset="mobile">Mobile + macOS CI Pipeline</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="runsPerMo">Monthly Commits / PR Runs</label>
+            <input id="runsPerMo" type="number" min="10" max="500000" step="50" value="1800" />
+          </div>
+          <div class="field">
+            <label for="avgMins">Avg Workflow Duration (Min)</label>
+            <input id="avgMins" type="number" min="1" max="360" step="1" value="11" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="teamSize">Engineering Team Size (Devs)</label>
+            <input id="teamSize" type="number" min="1" max="500" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="repoVisibility">GitHub Repo Billing Context</label>
+            <select id="repoVisibility">
+              <option value="private" selected>Private Repo (Metered Quota)</option>
+              <option value="public">Public Open-Source (Free Standard)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="linuxPct">Linux Runners (1&times; Multiplier) <small>ubuntu-latest</small></label>
+          <div class="range-wrap">
+            <input id="linuxPct" type="range" min="0" max="100" step="5" value="75" />
+            <span class="range-pill" id="linuxPctVal">75%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="winPct">Windows Runners (2&times; Multiplier) <small>windows-latest</small></label>
+          <div class="range-wrap">
+            <input id="winPct" type="range" min="0" max="100" step="5" value="15" />
+            <span class="range-pill" id="winPctVal">15%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="macPct">macOS Runners (10&times; Multiplier) <small>macos-14 / Xcode / iOS</small></label>
+          <div class="range-wrap">
+            <input id="macPct" type="range" min="0" max="100" step="5" value="10" />
+            <span class="range-pill" id="macPctVal">10%</span>
+          </div>
+        </div>
+        <div class="split-note" id="splitNote">OS ratio sum: 100% (normalized automatically if sliders exceed or fall under 100%).</div>
+
+        <div class="vol-strip">
+          <span class="vol-chip">Wall-Clock Min/Mo: <strong id="chip-raw">19,800</strong></span>
+          <span class="vol-chip">Billed Linux-Eq Min: <strong id="chip-billed">40,590</strong></span>
+          <span class="vol-chip">Effective Mult: <strong id="chip-mult">2.05&times;</strong></span>
+        </div>
+
+        <details class="adv-box">
+          <summary>Editable 2026 GitHub, GitLab &amp; Self-Hosted Runner Rates</summary>
+          <div class="row-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="ghIncluded">GitHub Included Min / Mo</label>
+              <input id="ghIncluded" type="number" min="0" max="200000" step="500" value="3000" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="ghLinuxRate">GitHub Linux Rate ($/min)</label>
+              <input id="ghLinuxRate" type="number" min="0.001" max="0.1" step="0.001" value="0.008" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="glIncluded">GitLab Included Compute Min</label>
+              <input id="glIncluded" type="number" min="0" max="200000" step="500" value="10000" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="glPer1k">GitLab Extra ($ / 1,000 min)</label>
+              <input id="glPer1k" type="number" min="1" max="50" step="1" value="10" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="shLinuxNode">Self-Hosted Linux VPS ($/node/mo)</label>
+              <input id="shLinuxNode" type="number" min="5" max="200" step="1" value="18" />
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="shMacNode">Self-Hosted Mac Host ($/node/mo)</label>
+              <input id="shMacNode" type="number" min="40" max="800" step="5" value="95" />
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn" id="btn-copy-md" type="button">Copy Markdown Summary</button>
+          <button class="btn btn-sec" id="btn-copy-json" type="button">Copy JSON Summary</button>
+          <button class="btn btn-sec" id="btn-export-csv" type="button">Download CSV</button>
+          <button class="btn btn-sec" id="btn-copy-link" type="button">Copy Scenario URL</button>
+        </div>
+        <div class="toast-msg" id="toastMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>3-Way CI/CD Monthly &amp; Annual Cost Comparison</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Lowest Monthly CI Bill</div>
+            <div class="kpi-val" id="k-low-mo">$0</div>
+            <div class="kpi-sub" id="k-low-name">Self-Hosted Runner</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">GitHub Actions Monthly</div>
+            <div class="kpi-val" id="k-gh-mo">$0</div>
+            <div class="kpi-sub" id="k-gh-yr">$0 / year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Annual Savings vs Highest</div>
+            <div class="kpi-val" id="k-save-yr">$0</div>
+            <div class="kpi-sub" id="k-save-sub">switching to lowest option</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Cost per Developer / Mo</div>
+            <div class="kpi-val" id="k-per-dev">$0</div>
+            <div class="kpi-sub" id="k-per-run">$0.000 per workflow run</div>
+          </div>
+        </div>
+
+        <div class="bomb-alert" id="bombAlert" role="status"></div>
+
+        <h3 style="margin-top:6px;">Monthly CI Compute Cost Comparison</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>GitHub Actions</span>
+            <div class="bar-track"><div class="bar-fill danger" id="bar-gh" style="width:70%"></div></div>
+            <strong id="val-gh">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>GitLab CI</span>
+            <div class="bar-track"><div class="bar-fill alt" id="bar-gl" style="width:55%"></div></div>
+            <strong id="val-gl">$0/mo</strong>
+          </div>
+          <div class="bar-row">
+            <span>Self-Hosted (Hetzner/EC2)</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-sh" style="width:20%"></div></div>
+            <strong id="val-sh">$0/mo</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">CI Volume Scaling Curve (0.5&times; to 4&times; Monthly Runs)</h3>
+        <div class="chart-box">
+          <div class="svg-wrap" id="scaleChart"></div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:#dc2626;"></span>GitHub Actions</span>
+            <span><span class="leg-dot" style="background:#2563eb;"></span>GitLab CI</span>
+            <span><span class="leg-dot" style="background:#059669;"></span>Self-Hosted Runner (Hetzner/EC2)</span>
+            <span id="chartNote" style="font-weight:700;color:var(--accent-dark);"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Monthly &amp; Annual Breakdown Table</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>CI Platform</th>
+                <th class="num">Billed Min/Mo</th>
+                <th class="num">Monthly</th>
+                <th class="num">Annual (12m)</th>
+                <th class="num">Per Run</th>
+              </tr>
+            </thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;" id="opsNote"></p>
+      </div>
+    </section>
+
+    <section class="upsell-hero">
+      <div class="pack-tag">Offline DevSecOps &amp; FinOps CLI Packs &middot; Zero Subscriptions &middot; Python 3.10+ Stdlib</div>
+      <h2>Stop Unpinned Actions, Missing Timeouts &amp; Runaway CI Bills Before Merge</h2>
+      <p class="sub">One hung macOS workflow without <code>timeout-minutes</code> burns 3,600 billed minutes in a single run. Audit your YAML workflows, crons, secrets, LLM logs, and SEO locally in CI with exit code 2 gating.</p>
+      <div class="hero-quad">
+        <div class="hero-pack featured">
+          <div>
+            <div class="pack-tag">NEW &middot; Offline Desk Pack #7 &middot; $6.99 One-Time</div>
+            <h3>GitHub Actions &amp; Cron Auditor CLI</h3>
+            <p>Catch unpinned <code>@main</code>/<code>@v2</code> actions, missing <code>timeout-minutes</code> (with macOS 10&times; alerts), <code>permissions: write-all</code>, <code>pull_request_target</code> injection, missing <code>concurrency</code>, and broken crons offline.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack7-ci-auditor" target="_blank" rel="noopener">Get Pack #7 CI/Cron CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">Offline Desk Pack #6 &middot; $6.99 One-Time</div>
+            <h3>.env &amp; CI Secret Config Auditor CLI</h3>
+            <p>Audit <code>.env</code>, <code>docker-compose.yml</code>, GitHub Actions &amp; <code>config.json</code> locally. Auto-masks leaked cloud/API keys and catches key drift with <code>--strict</code> CI exit code 2.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack6-env-auditor" target="_blank" rel="noopener">Get Pack #6 Secret CLI ($6.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">LIVE &middot; Offline Desk Pack #5 &middot; $5.99 One-Time</div>
+            <h3>Static Site &amp; Markdown SEO Auditor CLI</h3>
+            <p>Gate HTML &amp; Markdown deployments in CI: check title/meta lengths, canonicals, OpenGraph, JSON-LD syntax, and broken internal links 100% offline.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack5-seo-auditor" target="_blank" rel="noopener">Get Pack #5 SEO CLI ($5.99) &rarr;</a>
+        </div>
+        <div class="hero-pack">
+          <div>
+            <div class="pack-tag">LIVE &middot; Offline Desk Pack #4 &middot; $7.99 One-Time</div>
+            <h3>AI Agent &amp; LLM Cost Auditor CLI</h3>
+            <p>Audit OpenAI, Anthropic, and Gemini JSONL/CSV logs offline in CI to block runaway retry loops, 0% prompt-cache leaks, and token budget breaches.</p>
+          </div>
+          <a class="btn" style="background:linear-gradient(135deg,#14b8a6,#10b981); color:#04201c; font-weight:800;" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">Get Pack #4 LLM CLI ($7.99) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Recommended DevRel, Voice Docs &amp; Product Launch Partners</div>
+      <h2 style="margin:0 0 6px;">Creator &amp; Engineering Team Partner Stack</h2>
+      <p style="margin:0 0 12px; font-size:14px; color:var(--muted);">Ship cleaner developer documentation, release demo clips, and structured bug/beta intake forms alongside your lean CI pipeline.</p>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div>
+            <h4>ElevenLabs &mdash; AI Voice Docs &amp; Agents</h4>
+            <p>Generate crisp multilingual walkthroughs, changelog narrations, and low-latency voice APIs across 29+ languages.</p>
+          </div>
+          <a class="btn btn-sec" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>OpusClip &mdash; Release &amp; Demo Clips</h4>
+            <p>Turn long developer livestreams, technical talks, and product demos into captioned vertical clips automatically.</p>
+          </div>
+          <a class="btn btn-sec" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="pack-item">
+          <div>
+            <h4>Tally &mdash; Beta Waitlists &amp; Bug Intake</h4>
+            <p>Build zero-bloat beta signups, enterprise runner inquiries, and structured QA intake forms for free (50% off Pro for 3 months).</p>
+          </div>
+          <a class="btn btn-sec" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a referral commission if you upgrade to a paid plan, at zero extra cost to you. Offline Desk Tools links direct to our own one-time downloadable CLI utilities on itch.io.
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>2026 CI/CD Runner Pricing Guide: Why macOS 10&times; Multipliers Break Budgets</h2>
+      <p>Cloud CI/CD pricing looks inexpensive on standard Linux builds ($0.008/min on GitHub Actions), but costs jump sharply as soon as teams add Windows (2&times;) or macOS (10&times;) jobs, skip <code>concurrency: cancel-in-progress: true</code>, or leave default 360-minute job timeouts untouched.</p>
+      <ul>
+        <li><strong>GitHub Actions (2026 Standard Rates):</strong> Public repositories receive free standard hosted runners. Private repositories include 2,000 min/mo (Free), 3,000 min/mo (Team), or 50,000 min/mo (Enterprise), after which overages bill at <strong>$0.008/min Linux (1&times;)</strong>, <strong>$0.016/min Windows (2&times;)</strong>, and <strong>$0.080/min macOS (10&times;)</strong>.</li>
+        <li><strong>GitLab CI Compute Minutes:</strong> Free includes 400 compute minutes/mo; Premium includes 10,000 compute minutes/mo; extra compute packs cost <strong>$10 per 1,000 compute minutes</strong> ($0.01/min base), with higher cost factors on Windows (2&times;) and macOS (6&times; on shared M-series runners).</li>
+        <li><strong>Self-Hosted Runners (Hetzner / AWS EC2 / Mac Colo):</strong> High-frequency Linux builds on Hetzner Cloud or dedicated bare-metal nodes (~$18&ndash;$45/node/mo) scale flatly with zero per-minute metering. For heavy iOS/Xcode pipelines, a colocated Mac mini (~$95/mo) pays for itself after just ~1,200 macOS wall-clock minutes/month (~20 hours).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do GitHub Actions OS minute multipliers work in 2026?</h3>
+        <p>Linux runners burn 1&times; ($0.008/min), Windows runners burn 2&times; ($0.016/min), and macOS runners burn 10&times; ($0.08/min). Running 30% of your pipeline on macOS multiplies your effective billed minutes by 3.7&times; compared to pure Linux.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When does switching to self-hosted Hetzner or AWS EC2 runners save money?</h3>
+        <p>Teams crossing 15,000&ndash;25,000 Linux-equivalent minutes/month, or any mobile team spending more than $150/month on macOS builds, usually cut annual CI compute spend by 60%&ndash;85% using ephemeral self-hosted runners (e.g., Hetzner VPS + Docker/ARC or colocated Mac minis).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does omitting timeout-minutes or concurrency groups blow up CI budgets?</h3>
+        <p>Without <code>timeout-minutes</code>, a deadlocked test suite runs for 6 full hours (360 min). On a macOS runner, that single hang burns 3,600 billed minutes ($28.80). Adding <code>concurrency: cancel-in-progress: true</code> stops stale PR builds immediately when a developer pushes a new commit.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this CI/CD cost calculator upload my repository metrics?</h3>
+        <p>No. Every formula, SVG chart, CSV export, and Markdown or JSON summary runs 100% locally inside your browser with zero server requests.</p>
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related DevOps &amp; Cloud FinOps Tools</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="cron-schedule-cost-overlap-validator.html">Cron Parser &amp; Overlap Validator<small>5-field cron EN/KR + clash timeline</small></a>
+        <a class="cross-link" href="docker-container-cloud-cost-calculator.html">Docker Container Cost<small>VPS vs Fly.io vs Railway vs Render</small></a>
+        <a class="cross-link" href="env-secret-config-auditor.html">.env Secret &amp; Config Auditor<small>Catch CI/Docker key leaks locally</small></a>
+        <a class="cross-link" href="static-site-hosting-bandwidth-cost-calculator.html">Static Site Hosting Cost<small>Cloudflare vs Vercel vs Netlify</small></a>
+        <a class="cross-link" href="ai-coding-assistant-roi-calculator.html">AI Coding Assistant ROI<small>Cursor vs Copilot vs Claude Code</small></a>
+        <a class="cross-link" href="index.html">All 32 Marsh Ledger Tools<small>Back to full hub</small></a>
+      </div>
+    </section>
+  
+    <section class="leanpub-box" aria-label="2027 Career & Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Marsh Ledger Career Playbooks &middot; Instant PDF &amp; EPUB</div>
+      <h2>Preparing for 2027 PM, Strategy, or Tech Leadership Loops?</h2>
+      <p>Pair these calculators with our self-paced 2027 interview playbooks on Leanpub (instant digital download, 60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management &middot; 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting &middot; 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities &mdash; educational DevOps FinOps estimates, no personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = {
+      indie: {
+        label: 'Indie Open Source',
+        runsPerMo: 250,
+        avgMins: 6,
+        teamSize: 1,
+        repoVisibility: 'public',
+        linuxPct: 90,
+        winPct: 10,
+        macPct: 0,
+        ghIncluded: 2000,
+        ghLinuxRate: 0.008,
+        glIncluded: 400,
+        glPer1k: 10,
+        shLinuxNode: 12,
+        shMacNode: 95
+      },
+      startup: {
+        label: 'Startup 10-Dev Team',
+        runsPerMo: 1800,
+        avgMins: 11,
+        teamSize: 10,
+        repoVisibility: 'private',
+        linuxPct: 75,
+        winPct: 15,
+        macPct: 10,
+        ghIncluded: 3000,
+        ghLinuxRate: 0.008,
+        glIncluded: 10000,
+        glPer1k: 10,
+        shLinuxNode: 18,
+        shMacNode: 95
+      },
+      mobile: {
+        label: 'Mobile + macOS CI Pipeline',
+        runsPerMo: 1400,
+        avgMins: 16,
+        teamSize: 12,
+        repoVisibility: 'private',
+        linuxPct: 35,
+        winPct: 15,
+        macPct: 50,
+        ghIncluded: 3000,
+        ghLinuxRate: 0.008,
+        glIncluded: 10000,
+        glPer1k: 10,
+        shLinuxNode: 22,
+        shMacNode: 95
+      }
+    };
+
+    const els = {
+      runsPerMo: document.getElementById('runsPerMo'),
+      avgMins: document.getElementById('avgMins'),
+      teamSize: document.getElementById('teamSize'),
+      repoVisibility: document.getElementById('repoVisibility'),
+      linuxPct: document.getElementById('linuxPct'),
+      winPct: document.getElementById('winPct'),
+      macPct: document.getElementById('macPct'),
+      linuxPctVal: document.getElementById('linuxPctVal'),
+      winPctVal: document.getElementById('winPctVal'),
+      macPctVal: document.getElementById('macPctVal'),
+      ghIncluded: document.getElementById('ghIncluded'),
+      ghLinuxRate: document.getElementById('ghLinuxRate'),
+      glIncluded: document.getElementById('glIncluded'),
+      glPer1k: document.getElementById('glPer1k'),
+      shLinuxNode: document.getElementById('shLinuxNode'),
+      shMacNode: document.getElementById('shMacNode')
+    };
+
+    let activePreset = 'startup';
+    let lastResult = null;
+
+    function num(el, fallback) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtMoney(v) {
+      const sign = v < 0 ? '-' : '';
+      const a = Math.abs(v);
+      if (a >= 100) return sign + '$' + Math.round(a).toLocaleString('en-US');
+      return sign + '$' + a.toFixed(2);
+    }
+
+    function fmtExact(v) {
+      const sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function normalizeSplit(l, w, m) {
+      const sum = l + w + m;
+      if (sum <= 0) return { l: 1, w: 0, m: 0, rawSum: 0 };
+      return { l: l / sum, w: w / sum, m: m / sum, rawSum: sum };
+    }
+
+    function computeAtScale(scaleMult, cfg) {
+      const runs = Math.max(1, Math.round(cfg.runsPerMo * scaleMult));
+      const rawMins = runs * cfg.avgMins;
+      const sp = normalizeSplit(cfg.linuxPct, cfg.winPct, cfg.macPct);
+
+      const linuxMins = rawMins * sp.l;
+      const winMins = rawMins * sp.w;
+      const macMins = rawMins * sp.m;
+
+      // GitHub Actions: Linux 1x, Windows 2x, macOS 10x
+      const ghBilledMins = linuxMins * 1 + winMins * 2 + macMins * 10;
+      const ghOverageMins = cfg.repoVisibility === 'public' ? 0 : Math.max(0, ghBilledMins - cfg.ghIncluded);
+      const ghMonthly = ghOverageMins * cfg.ghLinuxRate;
+
+      // GitLab CI: Linux 1x, Windows 2x, macOS 6x compute factor; extra packs at $glPer1k per 1,000 min
+      const glBilledMins = linuxMins * 1 + winMins * 2 + macMins * 6;
+      const glOverageMins = Math.max(0, glBilledMins - cfg.glIncluded);
+      const glPacks = glOverageMins > 0 ? Math.ceil(glOverageMins / 1000) : 0;
+      const glMonthly = glPacks * cfg.glPer1k;
+
+      // Self-Hosted Runner (Hetzner / AWS EC2 Linux + Windows VM + Dedicated Mac mini colo for macOS)
+      // Practical capacity: ~12,000 busy CI minutes/month per runner node (respecting daytime peak concurrency)
+      const nonMacMins = linuxMins + winMins;
+      const linuxWinNodes = nonMacMins > 0 ? Math.max(1, Math.ceil(nonMacMins / 12000)) : 0;
+      const winAddon = winMins > 0 ? Math.ceil(winMins / 12000) * 14 : 0; // Windows Server / EC2 premium
+      const macNodes = macMins > 0 ? Math.max(1, Math.ceil(macMins / 10000)) : 0;
+      const shMonthly = linuxWinNodes * cfg.shLinuxNode + winAddon + macNodes * cfg.shMacNode;
+
+      return {
+        runs,
+        rawMins,
+        linuxMins,
+        winMins,
+        macMins,
+        sp,
+        effectiveMult: rawMins > 0 ? ghBilledMins / rawMins : 1,
+        gh: {
+          id: 'gh',
+          name: 'GitHub Actions',
+          note: cfg.repoVisibility === 'public'
+            ? 'Public OSS free hosted runners'
+            : (cfg.ghIncluded.toLocaleString('en-US') + ' incl. min + overage'),
+          billedMins: Math.round(ghBilledMins),
+          monthly: ghMonthly,
+          annual: ghMonthly * 12,
+          perRun: ghMonthly / runs
+        },
+        gl: {
+          id: 'gl',
+          name: 'GitLab CI',
+          note: cfg.glIncluded.toLocaleString('en-US') + ' incl. min + $' + cfg.glPer1k + '/1k packs',
+          billedMins: Math.round(glBilledMins),
+          monthly: glMonthly,
+          annual: glMonthly * 12,
+          perRun: glMonthly / runs
+        },
+        sh: {
+          id: 'sh',
+          name: 'Self-Hosted (Hetzner/EC2)',
+          note: linuxWinNodes + ' Linux/Win node' + (linuxWinNodes === 1 ? '' : 's') +
+            (macNodes > 0 ? ' + ' + macNodes + ' Mac host' + (macNodes === 1 ? '' : 's') : ''),
+          billedMins: Math.round(rawMins),
+          monthly: shMonthly,
+          annual: shMonthly * 12,
+          perRun: shMonthly / runs
+        }
+      };
+    }
+
+    function renderScaleChart(cfg) {
+      const mults = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+      const pts = { gh: [], gl: [], sh: [] };
+      let maxY = 50;
+
+      mults.forEach((m) => {
+        const r = computeAtScale(m, cfg);
+        ['gh', 'gl', 'sh'].forEach((k) => {
+          pts[k].push({ x: m, y: r[k].monthly });
+          maxY = Math.max(maxY, r[k].monthly);
+        });
+      });
+      maxY = maxY * 1.15;
+
+      const W = 560, H = 220;
+      const padL = 62, padR = 16, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+
+      const sx = (m) => padL + ((m - 0.5) / 3.5) * cw;
+      const sy = (v) => padT + ch - (v / maxY) * ch;
+      const toPath = (arr) => arr.map((pt, i) => (i === 0 ? 'M' : 'L') + sx(pt.x).toFixed(1) + ',' + sy(pt.y).toFixed(1)).join(' ');
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtMoney(val)}</text>`;
+      }
+      [0.5, 1, 2, 3, 4].forEach((m) => {
+        grid += `<text x="${sx(m).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">${m}&times;</text>`;
+      });
+
+      const curX = sx(1.0).toFixed(1);
+      const marker = `
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${H - padB}" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="1.3" />
+        <rect x="${(parseFloat(curX) - 34).toFixed(1)}" y="${padT + 2}" width="68" height="17" rx="4" fill="#0f172a" />
+        <text x="${curX}" y="${padT + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Current 1&times;</text>
+      `;
+
+      document.getElementById('scaleChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly CI/CD cost scaling curve from 0.5x to 4x workflow volume across GitHub Actions, GitLab CI, and Self-Hosted Runners">
+          ${grid}
+          <path d="${toPath(pts.gh)}" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="${toPath(pts.gl)}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="${toPath(pts.sh)}" fill="none" stroke="#059669" stroke-width="2.8" stroke-linejoin="round" />
+          ${marker}
+        </svg>
+      `;
+    }
+
+    function update() {
+      const cfg = {
+        runsPerMo: Math.max(10, Math.round(num(els.runsPerMo, 1800))),
+        avgMins: Math.max(1, num(els.avgMins, 11)),
+        teamSize: Math.max(1, Math.round(num(els.teamSize, 10))),
+        repoVisibility: els.repoVisibility.value,
+        linuxPct: num(els.linuxPct, 75),
+        winPct: num(els.winPct, 15),
+        macPct: num(els.macPct, 10),
+        ghIncluded: num(els.ghIncluded, 3000),
+        ghLinuxRate: Math.max(0.001, num(els.ghLinuxRate, 0.008)),
+        glIncluded: num(els.glIncluded, 10000),
+        glPer1k: Math.max(1, num(els.glPer1k, 10)),
+        shLinuxNode: Math.max(5, num(els.shLinuxNode, 18)),
+        shMacNode: Math.max(40, num(els.shMacNode, 95))
+      };
+
+      els.linuxPctVal.textContent = cfg.linuxPct + '%';
+      els.winPctVal.textContent = cfg.winPct + '%';
+      els.macPctVal.textContent = cfg.macPct + '%';
+
+      const r = computeAtScale(1.0, cfg);
+      const rawSum = r.sp.rawSum;
+      document.getElementById('splitNote').textContent = rawSum === 100
+        ? `OS ratio sum: 100% (Linux ${Math.round(r.sp.l * 100)}% · Windows ${Math.round(r.sp.w * 100)}% · macOS ${Math.round(r.sp.m * 100)}%).`
+        : `Raw slider sum is ${rawSum}% — normalized automatically to Linux ${Math.round(r.sp.l * 100)}% · Windows ${Math.round(r.sp.w * 100)}% · macOS ${Math.round(r.sp.m * 100)}%.`;
+
+      document.getElementById('chip-raw').textContent = Math.round(r.rawMins).toLocaleString('en-US');
+      document.getElementById('chip-billed').textContent = r.gh.billedMins.toLocaleString('en-US');
+      document.getElementById('chip-mult').textContent = r.effectiveMult.toFixed(2) + '\u00d7';
+
+      const list = [r.gh, r.gl, r.sh];
+      const sorted = [...list].sort((a, b) => a.monthly - b.monthly);
+      const best = sorted[0];
+      const highest = sorted[sorted.length - 1];
+      const annualSavings = Math.max(0, (highest.monthly - best.monthly) * 12);
+
+      document.getElementById('k-low-mo').textContent = fmtMoney(best.monthly);
+      document.getElementById('k-low-name').textContent = best.name + ' (' + fmtMoney(best.annual) + '/yr)';
+      document.getElementById('k-gh-mo').textContent = fmtMoney(r.gh.monthly);
+      document.getElementById('k-gh-yr').textContent = fmtMoney(r.gh.annual) + ' / year';
+      document.getElementById('k-save-yr').textContent = fmtMoney(annualSavings);
+      document.getElementById('k-save-sub').textContent = 'vs ' + highest.name + ' (' + fmtMoney(highest.annual) + '/yr)';
+      document.getElementById('k-per-dev').textContent = fmtMoney(best.monthly / cfg.teamSize);
+      document.getElementById('k-per-run').textContent = '$' + best.perRun.toFixed(3) + ' per workflow run';
+
+      // macOS / Windows Billing Bomb Alert
+      const alertEl = document.getElementById('bombAlert');
+      const linuxOnlyCost = cfg.repoVisibility === 'public'
+        ? 0
+        : Math.max(0, r.rawMins - cfg.ghIncluded) * cfg.ghLinuxRate;
+      const multiplierTaxMo = Math.max(0, r.gh.monthly - linuxOnlyCost);
+
+      if (cfg.repoVisibility === 'private' && (r.sp.m >= 0.10 || r.effectiveMult >= 2.0)) {
+        alertEl.className = 'bomb-alert show';
+        alertEl.innerHTML =
+          '<strong>macOS 10&times; / Windows 2&times; Billing Bomb Detected (' + r.effectiveMult.toFixed(2) + '&times; Effective Rate)</strong>' +
+          'OS multipliers inflate ' + Math.round(r.rawMins).toLocaleString('en-US') + ' wall-clock minutes into <strong>' +
+          r.gh.billedMins.toLocaleString('en-US') + ' billed minutes/mo</strong> — adding <strong>' + fmtExact(multiplierTaxMo) + '/mo (' +
+          fmtMoney(multiplierTaxMo * 12) + '/yr)</strong> above pure Linux rates. Warning: a single hung macOS job without <code>timeout-minutes</code> defaults to 360 min = 3,600 billed min ($28.80/hang)!';
+      } else if (cfg.repoVisibility === 'private' && (r.sp.m > 0 || r.sp.w >= 0.20)) {
+        alertEl.className = 'bomb-alert warn-amber show';
+        alertEl.innerHTML =
+          '<strong>OS Runner Multiplier Notice (' + r.effectiveMult.toFixed(2) + '&times; Effective Rate)</strong>' +
+          'Windows (2&times;) and macOS (10&times;) jobs add <strong>' + fmtExact(multiplierTaxMo) + '/mo</strong> to your GitHub Actions bill. Enforce <code>timeout-minutes</code> and <code>concurrency: cancel-in-progress: true</code> to prevent runaway overages.';
+      } else {
+        alertEl.className = 'bomb-alert';
+        alertEl.innerHTML = '';
+      }
+
+      // Horizontal bars
+      const maxBar = Math.max(1, highest.monthly);
+      const setBar = (id, valId, val) => {
+        const pct = val <= 0 ? 2 : Math.max(4, Math.min(100, (val / maxBar) * 100));
+        document.getElementById(id).style.width = pct.toFixed(1) + '%';
+        document.getElementById(valId).textContent = fmtMoney(val) + '/mo';
+      };
+      setBar('bar-gh', 'val-gh', r.gh.monthly);
+      setBar('bar-gl', 'val-gl', r.gl.monthly);
+      setBar('bar-sh', 'val-sh', r.sh.monthly);
+
+      // Table
+      document.getElementById('compRows').innerHTML = list.map((row) => {
+        const isBest = row.id === best.id;
+        return `
+          <tr class="${isBest ? 'row-best' : ''}">
+            <td><strong>${row.name}</strong>${isBest ? ' <span class="tag win">Lowest</span>' : ''}<br /><small style="color:var(--muted);">${row.note}</small></td>
+            <td class="num">${row.billedMins.toLocaleString('en-US')}</td>
+            <td class="num">${fmtExact(row.monthly)}</td>
+            <td class="num">${fmtMoney(row.annual)}</td>
+            <td class="num">$${row.perRun.toFixed(3)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('chartNote').textContent = best.id === 'sh'
+        ? 'Self-hosted runners save ' + fmtMoney((r.gh.monthly - r.sh.monthly) * 12) + '/yr vs GitHub Actions.'
+        : 'Hosted free tier wins at current volume (' + fmtMoney(best.monthly) + '/mo).';
+
+      document.getElementById('opsNote').textContent =
+        'Modeled at ' + cfg.runsPerMo.toLocaleString('en-US') + ' runs/mo \u00d7 ' + cfg.avgMins + ' min avg across ' +
+        cfg.teamSize + ' developers. Self-hosted estimate covers raw VPS/Mac colocation capacity (~10k–12k busy min/node) and excludes custom SRE salaries.';
+
+      renderScaleChart(cfg);
+
+      lastResult = {
+        preset: activePreset,
+        inputs: cfg,
+        wallClockMinutesPerMonth: Math.round(r.rawMins),
+        githubBilledMinutesPerMonth: r.gh.billedMins,
+        effectiveOsMultiplier: Number(r.effectiveMult.toFixed(2)),
+        platforms: {
+          githubActions: { monthlyUsd: Number(r.gh.monthly.toFixed(2)), annualUsd: Number(r.gh.annual.toFixed(2)) },
+          gitlabCi: { monthlyUsd: Number(r.gl.monthly.toFixed(2)), annualUsd: Number(r.gl.annual.toFixed(2)) },
+          selfHosted: { monthlyUsd: Number(r.sh.monthly.toFixed(2)), annualUsd: Number(r.sh.annual.toFixed(2)) }
+        },
+        lowestOption: best.name,
+        annualSavingsVsHighestUsd: Number(annualSavings.toFixed(2))
+      };
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      activePreset = key;
+      Object.keys(p).forEach((k) => {
+        if (els[k]) els[k].value = p[k];
+      });
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      update();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied to clipboard.')).catch(() => showToast(label + ' ready.'));
+      } else {
+        showToast(label + ' generated.');
+      }
+    }
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => {
+      if (!lastResult) return;
+      const p = lastResult.platforms;
+      const md = [
+        '### 2026 CI/CD Minutes Cost Summary',
+        `- **Volume:** ${lastResult.inputs.runsPerMo.toLocaleString('en-US')} runs/mo × ${lastResult.inputs.avgMins} min = ${lastResult.wallClockMinutesPerMonth.toLocaleString('en-US')} wall-clock min/mo`,
+        `- **Billed GitHub Linux-Eq Min:** ${lastResult.githubBilledMinutesPerMonth.toLocaleString('en-US')} (${lastResult.effectiveOsMultiplier}x effective OS multiplier)`,
+        `- **GitHub Actions:** $${p.githubActions.monthlyUsd.toFixed(2)}/mo ($${p.githubActions.annualUsd.toFixed(0)}/yr)`,
+        `- **GitLab CI:** $${p.gitlabCi.monthlyUsd.toFixed(2)}/mo ($${p.gitlabCi.annualUsd.toFixed(0)}/yr)`,
+        `- **Self-Hosted (Hetzner/EC2):** $${p.selfHosted.monthlyUsd.toFixed(2)}/mo ($${p.selfHosted.annualUsd.toFixed(0)}/yr)`,
+        `- **Lowest Option:** ${lastResult.lowestOption} (saves $${lastResult.annualSavingsVsHighestUsd.toFixed(0)}/yr vs highest)`
+      ].join('\n');
+      copyText(md, 'Markdown summary');
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      if (!lastResult) return;
+      copyText(JSON.stringify(lastResult, null, 2), 'JSON summary');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!lastResult) return;
+      const p = lastResult.platforms;
+      const rows = [
+        ['Platform', 'Monthly_USD', 'Annual_USD'],
+        ['GitHub Actions', p.githubActions.monthlyUsd, p.githubActions.annualUsd],
+        ['GitLab CI', p.gitlabCi.monthlyUsd, p.gitlabCi.annualUsd],
+        ['Self-Hosted (Hetzner/EC2)', p.selfHosted.monthlyUsd, p.selfHosted.annualUsd]
+      ];
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ci-minutes-cost-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported (ci-minutes-cost-2026.csv).');
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const q = new URLSearchParams({
+        runs: els.runsPerMo.value,
+        mins: els.avgMins.value,
+        team: els.teamSize.value,
+        vis: els.repoVisibility.value,
+        l: els.linuxPct.value,
+        w: els.winPct.value,
+        m: els.macPct.value
+      });
+      const fullUrl = location.origin + location.pathname + '?' + q.toString();
+      copyText(fullUrl, 'Scenario URL');
+    });
+
+    // Hydrate from URL params if present
+    const params = new URLSearchParams(location.search);
+    if (params.has('runs')) {
+      els.runsPerMo.value = params.get('runs') || 1800;
+      if (params.has('mins')) els.avgMins.value = params.get('mins');
+      if (params.has('team')) els.teamSize.value = params.get('team');
+      if (params.has('vis')) els.repoVisibility.value = params.get('vis');
+      if (params.has('l')) els.linuxPct.value = params.get('l');
+      if (params.has('w')) els.winPct.value = params.get('w');
+      if (params.has('m')) els.macPct.value = params.get('m');
+      update();
+    } else {
+      applyPreset('startup');
+    }
+  })();
+  </script>
+</body>
+</html>

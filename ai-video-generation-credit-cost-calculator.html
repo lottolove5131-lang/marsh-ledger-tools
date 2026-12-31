@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Video Generation Credit &amp; Cost-Per-Minute Calculator (2026) — Veo 3.1, Kling, Runway, Dreamina</title>
+  <meta name="description" content="Compare 2026 AI video generation costs per finished minute across Google Flow Veo 3.1, Kling, Runway, Dreamina, and Sora—including retake multipliers, upscaling, and voiceover.">
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-video-generation-credit-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marsh Ledger Tools" />
+  <meta property="og:title" content="AI Video Generation Credit &amp; Cost-Per-Minute Calculator (2026)" />
+  <meta property="og:description" content="Calculate real 2026 AI short-film and commercial production cost with retake multipliers, hero-shot upscaling, and neural voiceover." />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-video-generation-credit-cost-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Video Generation Credit &amp; Cost-Per-Minute Calculator (2026)" />
+  <meta name="twitter:description" content="Free client-side calculator comparing Veo 3.1, Kling, Runway, Dreamina, and Sora credit burn per finished minute with CSV export." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stack-item { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .stack-item h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); }
+    .stack-item p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .sec-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 16px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 12.5px; cursor: pointer; font-weight: 600; color: var(--ink); }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Video Generation Credit & Cost-Per-Minute Calculator (2026)",
+        "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/ai-video-generation-credit-cost-calculator.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side calculator modeling 2026 AI video generation credit burn across Veo 3.1, Kling, Runway, Dreamina, and Sora with realistic retake multipliers and audio post-production."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is real AI video cost 2.5x to 4x higher than headline per-clip pricing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Headline per-clip rates assume every generated shot is usable on take one. In real commercial or contest production, continuity drift, hand artifacts, and motion timing require 2.5x to 4x retakes plus final quality re-renders on hero shots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can creators cut AI video credit burn by 60% without losing quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lock keyframes first with zero-cost or low-cost image models, prototype all motion shots on a fast/lite video tier, and reserve high-cost quality renders only for the final 20% to 30% hero shots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator upload any prompts or project budgets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All credit math, provider comparisons, and CSV exports run 100% client-side in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">All Tools</a>
+        <a href="ai-content-stack-roi-calculator.html">Content Stack ROI</a>
+        <a href="ai-voiceover-dubbing-cost-calculator.html">Voiceover Cost</a>
+        <a href="youtube-shorts-rpm-revenue-calculator.html">Shorts RPM</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="tool-meta">AI Video Production · 2026 FinOps · 100% Client-Side</div>
+      <h1>AI Video Generation Credit &amp; Cost-Per-Minute Calculator (2026)</h1>
+      <p>Model real credit burn and dollar cost per finished minute across Google Flow (Veo 3.1 Lite/Fast/Quality), Kling, Runway, Dreamina, and Sora—accounting for retake multipliers, hero-shot upgrades, and voiceover/clipping add-ons.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Project &amp; Pipeline Inputs</h2>
+        <div class="pill-row">
+          <button type="button" class="pill-btn" data-preset="short">35s Vertical Short (10 cuts)</button>
+          <button type="button" class="pill-btn" data-preset="trailer">60s Contest Trailer (16 cuts)</button>
+          <button type="button" class="pill-btn" data-preset="mv">2.5m AI Music Video (32 cuts)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="cuts">Final Usable Video Cuts</label>
+            <input id="cuts" type="number" min="1" max="200" step="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="secPerCut">Avg Seconds per Cut (4–10s)</label>
+            <input id="secPerCut" type="number" min="2" max="20" step="1" value="5" />
+          </div>
+          <div class="field">
+            <label for="retake">Retake Multiplier (e.g. 2.8x)</label>
+            <input id="retake" type="number" min="1" max="10" step="0.1" value="2.8" />
+          </div>
+          <div class="field">
+            <label for="heroPct">Hero Shots Upgraded to Quality (%)</label>
+            <input id="heroPct" type="number" min="0" max="100" step="5" value="25" />
+          </div>
+        </div>
+
+        <div class="sec-label">Custom Credit Tier Pricing</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="planUsd">Monthly Subscription ($)</label>
+            <input id="planUsd" type="number" min="0" max="1000" step="1" value="30" />
+          </div>
+          <div class="field">
+            <label for="planCredits">Monthly Credits Included</label>
+            <input id="planCredits" type="number" min="100" max="100000" step="100" value="3000" />
+          </div>
+          <div class="field">
+            <label for="fastCred">Fast / Draft Credits per Cut</label>
+            <input id="fastCred" type="number" min="1" max="500" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="qualCred">Quality / Hero Credits per Cut</label>
+            <input id="qualCred" type="number" min="1" max="1000" step="5" value="100" />
+          </div>
+        </div>
+
+        <div class="sec-label">Audio &amp; Repurposing Add-ons ($ / Project)</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="voiceUsd">Voiceover / Dubbing Cost ($)</label>
+            <input id="voiceUsd" type="number" min="0" max="500" step="0.5" value="2.5" />
+          </div>
+          <div class="field">
+            <label for="videosMo">Finished Videos / Month</label>
+            <input id="videosMo" type="number" min="1" max="120" step="1" value="8" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-sec" id="exportCsv" type="button">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>True Production Economics</h2>
+        <div class="kpi-grid">
+          <div class="kpi primary">
+            <div class="kpi-label">Total Credits / Video</div>
+            <div class="kpi-val" id="k-credits">0</div>
+            <div class="kpi-sub" id="k-gens">0 draft + 0 hero generations</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Effective Cost / Video</div>
+            <div class="kpi-val" id="k-cost">$0.00</div>
+            <div class="kpi-sub" id="k-cpm">$0.00 / finished minute</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Hybrid vs All-Quality Savings</div>
+            <div class="kpi-val" id="k-save">0%</div>
+            <div class="kpi-sub" id="k-save-cred">0 credits saved per video</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Credit Utilization</div>
+            <div class="kpi-val" id="k-util">0%</div>
+            <div class="kpi-sub" id="k-maxvid">Max 0 videos/mo on plan</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Strategy Cost Comparison (Per Video)</h3>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>All-Quality (No Prototyping)</span>
+            <div class="bar-track"><div class="bar-fill warn" id="b-allq" style="width:100%"></div></div>
+            <strong id="v-allq">$0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span>Hybrid (Fast Draft + Hero Upgrade)</span>
+            <div class="bar-track"><div class="bar-fill alt" id="b-hyb" style="width:40%"></div></div>
+            <strong id="v-hyb">$0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span>All-Fast / Lite Only</span>
+            <div class="bar-track"><div class="bar-fill" id="b-fast" style="width:18%"></div></div>
+            <strong id="v-fast">$0.00</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">2026 Benchmark Model Reference (Estimated Effective Cost / Video)</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Workflow Benchmark</th>
+                <th class="num">Credits / Cut</th>
+                <th class="num">Total Credits</th>
+                <th class="num">Est. USD / Video</th>
+              </tr>
+            </thead>
+            <tbody id="benchRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin: 0 0 28px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #a7f3d0;">
+      <div class="tool-meta" style="margin-bottom:4px;">Recommended 2026 AI Video Post-Production Stack</div>
+      <h2 style="margin:0 0 6px;">Pair Your Video Credits with High-ROI Audio, Clipping &amp; QA</h2>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div>
+            <h4>ElevenLabs — Voiceover &amp; Multilingual Dubbing</h4>
+            <p>Generate studio-grade narration, sound effects, and 29-language dubbing for AI short films and commercials.</p>
+          </div>
+          <a class="btn" href="https://try.elevenlabs.io/wc3exdn7naiu" target="_blank" rel="sponsored nofollow noopener">Try ElevenLabs &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>OpusClip — Automatic Vertical Repurposing</h4>
+            <p>Turn finished 16:9 AI short films and brand videos into captioned vertical Shorts and Reels with dynamic framing.</p>
+          </div>
+          <a class="btn" href="https://opus.pro/?via=sunmi" target="_blank" rel="sponsored nofollow noopener">Try OpusClip Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Tally — Client Brief &amp; Contest Intake Forms</h4>
+            <p>Collect sponsor assets, voice scripts, and distribution permissions with unlimited free conditional forms.</p>
+          </div>
+          <a class="btn" href="https://tally.cello.so/0tFfo1geSI5" target="_blank" rel="sponsored nofollow noopener">Try Tally Free &rarr;</a>
+        </div>
+        <div class="stack-item">
+          <div>
+            <h4>Offline Desk Pack #4 — AI Agent &amp; LLM Cost Auditor</h4>
+            <p>Audit token burn, subtitle timing, and pipeline spend offline with one-time CLI utilities ($5–$7.99).</p>
+          </div>
+          <a class="btn btn-sec" href="https://offline-desk-tools.itch.io/offline-desk-pack4-llm-cost-auditor" target="_blank" rel="noopener">View on itch.io &rarr;</a>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>FTC Affiliate Disclosure:</strong> Partner links to ElevenLabs, OpusClip, and Tally above are affiliate links. Marsh Ledger Tools may earn a commission at zero extra cost to you.
+      </div>
+    </section>
+
+    <section class="cross-section">
+      <h2>Related AI Creator &amp; Cost Calculators</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="ai-content-stack-roi-calculator.html">AI Content Stack ROI<small>Full stack vs outsourcing</small></a>
+        <a class="cross-link" href="ai-voiceover-dubbing-cost-calculator.html">AI Voiceover &amp; Dubbing Cost<small>Character billing &amp; retakes</small></a>
+        <a class="cross-link" href="youtube-shorts-rpm-revenue-calculator.html">Shorts RPM Revenue<small>Views-to-cash break-even</small></a>
+        <a class="cross-link" href="srt-subtitle-qa-checker.html">SRT Subtitle QA Checker<small>Free offline caption check</small></a>
+        <a class="cross-link" href="index.html">All Marsh Ledger Tools<small>Browse full tool hub</small></a>
+      </div>
+    </section>
+  
+    <section class="leanpub-box" aria-label="2027 Career & Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Marsh Ledger Career Playbooks &middot; Instant PDF &amp; EPUB</div>
+      <h2>Preparing for 2027 PM, Strategy, or Tech Leadership Loops?</h2>
+      <p>Pair these calculators with our self-paced 2027 interview playbooks on Leanpub (instant digital download, 60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management &middot; 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting &middot; 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2026 Marsh Ledger Tools. Independent browser utilities — no personal data stored.</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ids = ['cuts','secPerCut','retake','heroPct','planUsd','planCredits','fastCred','qualCred','voiceUsd','videosMo'];
+    const $ = id => document.getElementById(id);
+    const fmtUsd = v => '$' + v.toFixed(2);
+
+    function calc() {
+      const cuts = Math.max(1, +$('cuts').value || 1);
+      const sec = Math.max(1, +$('secPerCut').value || 5);
+      const retake = Math.max(1, +$('retake').value || 1);
+      const heroPct = Math.min(100, Math.max(0, +$('heroPct').value || 0)) / 100;
+      const planUsd = Math.max(0, +$('planUsd').value || 0);
+      const planCredits = Math.max(1, +$('planCredits').value || 1);
+      const fastCred = Math.max(0, +$('fastCred').value || 0);
+      const qualCred = Math.max(0, +$('qualCred').value || 0);
+      const voiceUsd = Math.max(0, +$('voiceUsd').value || 0);
+      const videosMo = Math.max(1, +$('videosMo').value || 1);
+
+      const usdPerCred = planUsd / planCredits;
+      const draftGens = Math.ceil(cuts * retake);
+      const heroCuts = Math.round(cuts * heroPct);
+      const heroGens = Math.ceil(heroCuts * 1.25);
+
+      const hybCred = draftGens * fastCred + heroGens * qualCred;
+      const allQCred = draftGens * qualCred;
+      const allFastCred = draftGens * fastCred;
+
+      const hybCost = hybCred * usdPerCred + voiceUsd;
+      const allQCost = allQCred * usdPerCred + voiceUsd;
+      const allFastCost = allFastCred * usdPerCred + voiceUsd;
+      const totalMins = (cuts * sec) / 60;
+      const cpm = hybCost / Math.max(0.05, totalMins);
+      const saveCred = Math.max(0, allQCred - hybCred);
+      const savePct = allQCred > 0 ? (saveCred / allQCred) * 100 : 0;
+      const utilPct = ((hybCred * videosMo) / planCredits) * 100;
+      const maxVid = hybCred > 0 ? Math.floor(planCredits / hybCred) : 999;
+
+      $('k-credits').textContent = hybCred.toLocaleString();
+      $('k-gens').textContent = `${draftGens} draft + ${heroGens} hero gens`;
+      $('k-cost').textContent = fmtUsd(hybCost);
+      $('k-cpm').textContent = `${fmtUsd(cpm)} / finished min (${(cuts * sec)}s)`;
+      $('k-save').textContent = savePct.toFixed(0) + '%';
+      $('k-save-cred').textContent = `${saveCred.toLocaleString()} credits saved vs All-Quality`;
+      $('k-util').textContent = utilPct.toFixed(0) + '%';
+      $('k-maxvid').textContent = `Max ${maxVid} videos/mo on current plan`;
+
+      const maxBar = Math.max(allQCost, hybCost, allFastCost, 0.01);
+      $('b-allq').style.width = (allQCost / maxBar * 100).toFixed(1) + '%';
+      $('b-hyb').style.width = (hybCost / maxBar * 100).toFixed(1) + '%';
+      $('b-fast').style.width = (allFastCost / maxBar * 100).toFixed(1) + '%';
+      $('v-allq').textContent = fmtUsd(allQCost);
+      $('v-hyb').textContent = fmtUsd(hybCost);
+      $('v-fast').textContent = fmtUsd(allFastCost);
+
+      const benches = [
+        { name: 'Google Flow Veo 3.1 Lite (Draft-only)', c: 5, rate: 0.012 },
+        { name: 'Google Flow Veo 3.1 Fast (10cr/cut)', c: 10, rate: 0.012 },
+        { name: 'Google Flow Hybrid (Fast + 25% Quality)', c: Math.round(hybCred / Math.max(1, draftGens)), rate: 0.012, overrideCred: hybCred },
+        { name: 'Kling / Runway Mid-Tier Std (est.)', c: 35, rate: 0.014 },
+        { name: 'Cinema Quality Only (100cr/cut)', c: 100, rate: 0.012 }
+      ];
+      $('benchRows').innerHTML = benches.map(b => {
+        const tc = b.overrideCred || (draftGens * b.c);
+        const est = tc * b.rate + voiceUsd;
+        return `<tr><td>${b.name}</td><td class="num">${b.c}</td><td class="num">${tc.toLocaleString()}</td><td class="num">${fmtUsd(est)}</td></tr>`;
+      }).join('');
+
+      window.__lastState = { cuts, sec, retake, heroPct: heroPct*100, hybCred, hybCost, cpm, savePct };
+    }
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'short') { $('cuts').value = 8; $('secPerCut').value = 4; $('retake').value = 2.5; $('heroPct').value = 25; $('videosMo').value = 16; }
+        if (p === 'trailer') { $('cuts').value = 16; $('secPerCut').value = 4; $('retake').value = 3.0; $('heroPct').value = 30; $('videosMo').value = 4; }
+        if (p === 'mv') { $('cuts').value = 32; $('secPerCut').value = 5; $('retake').value = 2.8; $('heroPct').value = 20; $('videosMo').value = 2; }
+        calc();
+      });
+    });
+
+    ids.forEach(id => $(id).addEventListener('input', calc));
+    $('copySummary').addEventListener('click', () => {
+      const s = window.__lastState;
+      const txt = `AI Video Credit Budget (${s.cuts} cuts x ${s.sec}s, ${s.retake}x retakes): ${s.hybCred} credits | ${fmtUsd(s.hybCost)}/video (${fmtUsd(s.cpm)}/min) | ${s.savePct.toFixed(0)}% saved vs All-Quality`;
+      navigator.clipboard.writeText(txt);
+      $('copySummary').textContent = 'Copied!';
+      setTimeout(() => $('copySummary').textContent = 'Copy Summary', 1500);
+    });
+    $('exportCsv').addEventListener('click', () => {
+      const s = window.__lastState;
+      const csv = 'Metric,Value\nCuts,' + s.cuts + '\nSecondsPerCut,' + s.sec + '\nRetakeMultiplier,' + s.retake + '\nTotalCredits,' + s.hybCred + '\nCostPerVideoUSD,' + s.hybCost.toFixed(2) + '\nCostPerFinishedMinUSD,' + s.cpm.toFixed(2) + '\nSavingsVsAllQualityPct,' + s.savePct.toFixed(1) + '\n';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'ai-video-credit-budget-2026.csv';
+      a.click();
+    });
+    calc();
+  </script>
+</body>
+</html>
