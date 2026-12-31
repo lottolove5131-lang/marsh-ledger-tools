@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Roth IRA Income Limit &amp; Backdoor Roth Pro-Rata Calculator — Marsh Ledger Tools</title>
+  <meta name="description" content="Calculate your 2027 direct Roth IRA contribution limit ($7,500 under 50 / $8,600 age 50+), MAGI phase-out ($158k-$173k Single, $250k-$260k MFJ), and Backdoor Roth IRA Form 8606 pro-rata tax impact." />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/marsh-ledger-tools/us-roth-ira-backdoor-2027-calculator.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 Roth IRA Income Limit & Backdoor Roth Pro-Rata Calculator",
+    "url": "https://lottolove5131-lang.github.io/marsh-ledger-tools/us-roth-ira-backdoor-2027-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any"
+  }
+  </script>
+  <meta property="og:title" content="2027 Roth IRA Limit &amp; Backdoor Pro-Rata Calculator — Marsh Ledger Tools" />
+  <meta property="og:description" content="Instant 2027 IRS Roth IRA MAGI phase-out ($7,500/$8,600) and Form 8606 Backdoor Roth pro-rata tax calculator for high-earning US professionals." />
+  <style>
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset-chip:hover, .preset-chip.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .status-banner { background:#eff6ff; border:1px solid #93c5fd; border-radius:12px; padding:14px 16px; margin-bottom:14px; font-size:14.5px; color:#0f172a; line-height:1.55; }
+    .status-warn { background:#fff7ed; border-color:#fdba74; color:#7c2d12; }
+    .status-ok { background:#f0fdf4; border-color:#86efac; color:#14532d; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; }
+    .kpi-label { font-size:11.5px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi-val { font-size:20px; font-weight:800; color:#0f172a; margin-top:4px; }
+    .kpi-sub { font-size:12px; color:#64748b; margin-top:2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Marsh Ledger Tools</a>
+      <nav class="nav-links">
+        <a href="index.html">Hub</a>
+        <a href="us-roth-ira-backdoor-2027-calculator.html" class="active">2027 Roth &amp; Backdoor</a>
+        <a href="us-tech-offer-2027-calculator.html">2027 Offer &amp; RSU</a>
+        <a href="us-401k-hsa-2027-calculator.html">2027 401(k) &amp; HSA</a>
+        <a href="us-llc-vs-s-corp-tax-calculator.html">LLC vs S-Corp</a>
+        <a href="us-quarterly-tax-calculator-2026.html">US 1099 Tax</a>
+        <a href="books/index.html">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">2027 IRS Retirement Tax Utility · $7,500 / $8,600 Limit + Form 8606 Pro-Rata</span>
+      <h1>2027 Roth IRA Income Limit &amp; Backdoor Roth Calculator</h1>
+      <p class="lead">Check your exact <strong>2027 direct Roth IRA eligibility</strong> ($7,500 under age 50 · $8,600 age 50+ catch-up), MAGI phase-out reduction ($158k–$173k Single, $250k–$260k MFJ), and <strong>Form 8606 pro-rata tax impact</strong> before executing a Backdoor Roth conversion.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="preset-row" style="margin-bottom:0;">
+        <button class="preset-chip active" type="button" onclick="loadPreset('singleMid',this)">Single $165k (Phase-Out Zone)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('singleHigh',this)">Single $215k (Clean Backdoor)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('proRataTrap',this)">MFJ $310k + $45k Rollover IRA (Pro-Rata Trap)</button>
+        <button class="preset-chip" type="button" onclick="loadPreset('age50',this)">Age 50+ MFJ $240k (Full $8,600)</button>
+      </div>
+    </div>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2027 Income &amp; IRA Balance Inputs</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="status">Tax Filing Status</label>
+            <select id="status">
+              <option value="single" selected>Single / Head of Household</option>
+              <option value="mfj">Married Filing Jointly (MFJ)</option>
+              <option value="mfs">Married Filing Separately (Lived Together)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age50">Age by Dec 31, 2027</label>
+            <select id="age50">
+              <option value="under50" selected>Under 50 ($7,500 cap)</option>
+              <option value="50plus">50 or Older ($8,600 cap)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="magi">Estimated 2027 MAGI ($)</label>
+            <input id="magi" type="number" step="1000" min="0" value="165000" />
+          </div>
+          <div class="field">
+            <label for="margRate">Est. Federal Marginal Tax Bracket (%)</label>
+            <select id="margRate">
+              <option value="12">12%</option>
+              <option value="22">22%</option>
+              <option value="24" selected>24%</option>
+              <option value="32">32%</option>
+              <option value="35">35%</option>
+              <option value="37">37%</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="preTaxIra">Existing Pre-Tax Traditional / Rollover / SEP / SIMPLE IRA Balance on Dec 31 ($)</label>
+            <input id="preTaxIra" type="number" step="1000" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="backdoorAmt">Planned Backdoor Nondeductible Contribution ($)</label>
+            <input id="backdoorAmt" type="number" step="500" min="0" max="8600" value="7500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2027 Eligibility &amp; Form 8606 Pro-Rata Breakdown</h2>
+        <div id="statusBanner" class="status-banner"></div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Direct Roth Limit (2027)</div>
+            <div class="kpi-val" id="kDirect">$0</div>
+            <div class="kpi-sub" id="kCapSub">Max statutory cap: $7,500</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tax-Free Conversion %</div>
+            <div class="kpi-val" id="kTaxFreePct">100.0%</div>
+            <div class="kpi-sub" id="kTaxFreeAmt">$0 tax-free basis</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Taxable Conversion (Pro-Rata)</div>
+            <div class="kpi-val" id="kTaxableAmt">$0</div>
+            <div class="kpi-sub" id="kTaxablePct">0.0% subject to ordinary tax</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Est. Federal Tax Due</div>
+            <div class="kpi-val" id="kTaxDue">$0</div>
+            <div class="kpi-sub" id="kBracketSub">At 24% marginal rate</div>
+          </div>
+        </div>
+        <div id="proRataNote" class="notice"></div>
+      </div>
+    </section>
+
+    <section class="card guide">
+      <h2>2027 IRS Roth IRA Limits &amp; Avoiding the Pro-Rata Trap</h2>
+      <table class="table">
+        <thead>
+          <tr><th>Filing Status (2027)</th><th>Full Direct Contribution</th><th>Partial Phase-Out Range</th><th>No Direct Contribution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Single / Head of Household</td><td>Under $158,000</td><td>$158,000 – $173,000</td><td>$173,000 or more</td></tr>
+          <tr><td>Married Filing Jointly</td><td>Under $250,000</td><td>$250,000 – $260,000</td><td>$260,000 or more</td></tr>
+          <tr><td>Married Filing Separately</td><td>N/A</td><td>$0 – $10,000</td><td>$10,000 or more</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;"><strong>How the IRS Form 8606 Pro-Rata Rule Works:</strong> The IRS aggregates all of your Traditional, Rollover, SEP, and SIMPLE IRA balances on December 31 of the conversion year (401(k) and 403(b) workplace plans do not count). If you hold a $45,000 Rollover IRA and convert a $7,500 nondeductible contribution, only <code>$7,500 / ($45,000 + $7,500) = 14.29%</code> is tax-free—meaning <strong>85.71% ($6,429)</strong> is taxed as ordinary income. Rolling pre-tax IRA balances into a current employer 401(k) before Dec 31 resets your pre-tax IRA balance to $0 for a clean Backdoor Roth.</p>
+      <div class="notice"><strong>Disclaimer:</strong> Planning estimate only; not individualized tax or investment advice. Verify official IRS Publication 590-A and Form 8606 instructions or consult a CPA before filing.</div>
+    </section>
+
+    <section class="leanpub-box" aria-label="2027 Career & Interview Prep Playbooks on Leanpub">
+      <div class="lp-tag">Marsh Ledger Career Playbooks &middot; Instant PDF &amp; EPUB</div>
+      <h2>Preparing for 2027 PM, Strategy, or Tech Leadership Loops?</h2>
+      <p>Pair these calculators with our self-paced 2027 interview playbooks on Leanpub (instant digital download, 60-day happiness guarantee, zero subscription):</p>
+      <div class="lp-grid">
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Product Management &middot; 2027 Edition</div>
+            <h3>Product Manager Interview Prep Guide</h3>
+            <p>Product sense, North Star metrics, execution trade-offs, and senior/group PM rubrics for Big Tech &amp; growth loops.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/pm-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Strategy &amp; Consulting &middot; 2027 Edition</div>
+            <h3>Case Interview Prep Guide</h3>
+            <p>Profitability trees, market sizing, pricing, M&amp;A frameworks, and structured math drills to ace live cases.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/case-interview-prep-guide-2027" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+        <div class="lp-card">
+          <div>
+            <div class="lp-tag">Behavioral &amp; Leadership Loops</div>
+            <h3>Behavioral Interview STAR Prep Guide</h3>
+            <p>Quantified STAR story matrices for scope, ambiguity, cross-functional conflict, and executive level-setting.</p>
+          </div>
+          <a class="btn" href="https://leanpub.com/behavioralinterviewstarprepguidebehavioral-interview-star-prep-guide" target="_blank" rel="noopener">View on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>&copy; 2027 Marsh Ledger Tools. Client-side calculations — zero personal data stored.</div>
+      <div class="foot-links">
+        <a href="index.html">Hub</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    const RANGES = {
+      single: [158000, 173000],
+      mfj: [250000, 260000],
+      mfs: [0, 10000]
+    };
+
+    function loadPreset(key, btn) {
+      document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (key === 'singleMid') {
+        $('status').value = 'single'; $('age50').value = 'under50'; $('magi').value = 165000; $('margRate').value = '24'; $('preTaxIra').value = 0; $('backdoorAmt').value = 7500;
+      } else if (key === 'singleHigh') {
+        $('status').value = 'single'; $('age50').value = 'under50'; $('magi').value = 215000; $('margRate').value = '32'; $('preTaxIra').value = 0; $('backdoorAmt').value = 7500;
+      } else if (key === 'proRataTrap') {
+        $('status').value = 'mfj'; $('age50').value = 'under50'; $('magi').value = 310000; $('margRate').value = '24'; $('preTaxIra').value = 45000; $('backdoorAmt').value = 7500;
+      } else if (key === 'age50') {
+        $('status').value = 'mfj'; $('age50').value = '50plus'; $('magi').value = 240000; $('margRate').value = '24'; $('preTaxIra').value = 0; $('backdoorAmt').value = 8600;
+      }
+      calc();
+    }
+
+    function calc() {
+      const status = $('status').value;
+      const cap = $('age50').value === '50plus' ? 8600 : 7500;
+      const magi = Math.max(0, parseFloat($('magi').value) || 0);
+      const marg = (parseFloat($('margRate').value) || 24) / 100;
+      const preTax = Math.max(0, parseFloat($('preTaxIra').value) || 0);
+      const conv = Math.min(cap, Math.max(0, parseFloat($('backdoorAmt').value) || 0));
+
+      const [lo, hi] = RANGES[status];
+      let direct = 0;
+      let bannerClass = 'status-banner';
+      let bannerMsg = '';
+
+      if (magi < lo) {
+        direct = cap;
+        bannerClass += ' status-ok';
+        bannerMsg = `<strong>Full Direct Roth IRA Eligible:</strong> Your 2027 MAGI (${fmt(magi)}) is below the ${fmt(lo)} threshold. You may contribute the full <strong>${fmt(cap)}</strong> directly.`;
+      } else if (magi >= hi) {
+        direct = 0;
+        bannerClass += ' status-warn';
+        bannerMsg = `<strong>Above Direct Roth Limit:</strong> Your 2027 MAGI (${fmt(magi)}) meets or exceeds ${fmt(hi)}. Direct Roth IRA contributions are $0; consider a Backdoor Roth conversion (subject to pro-rata rules below).`;
+      } else {
+        const frac = (hi - magi) / (hi - lo);
+        // IRS phase-out rounds up to nearest $10 with $200 floor when > 0
+        direct = Math.min(cap, Math.max(200, Math.ceil((cap * frac) / 10) * 10));
+        bannerMsg = `<strong>Partial Phase-Out Zone (${fmt(lo)}–${fmt(hi)}):</strong> Direct Roth IRA limit is reduced to <strong>${fmt(direct)}</strong>. Remaining <strong>${fmt(cap - direct)}</strong> (or full ${fmt(cap)}) may be routed via Backdoor Roth.`;
+      }
+
+      const totalIra = preTax + conv;
+      const taxFreeRatio = totalIra > 0 ? (conv / totalIra) : 1;
+      const taxFreeAmt = conv * taxFreeRatio;
+      const taxableAmt = conv - taxFreeAmt;
+      const taxDue = taxableAmt * marg;
+
+      $('statusBanner').className = bannerClass;
+      $('statusBanner').innerHTML = bannerMsg;
+      $('kDirect').textContent = fmt(direct);
+      $('kCapSub').textContent = `2027 statutory cap: ${fmt(cap)}`;
+      $('kTaxFreePct').textContent = (taxFreeRatio * 100).toFixed(1) + '%';
+      $('kTaxFreeAmt').textContent = `${fmt(taxFreeAmt)} non-taxable basis`;
+      $('kTaxableAmt').textContent = fmt(taxableAmt);
+      $('kTaxablePct').textContent = `${((1 - taxFreeRatio) * 100).toFixed(1)}% taxable under Form 8606`;
+      $('kTaxDue').textContent = fmt(taxDue);
+      $('kBracketSub').textContent = `At ${Math.round(marg * 100)}% marginal bracket`;
+
+      if (preTax === 0) {
+        $('proRataNote').innerHTML = `<strong>Clean Backdoor Status ($0 Pre-Tax IRA):</strong> With $0 in Traditional/Rollover/SEP/SIMPLE IRAs on Dec 31, converting ${fmt(conv)} of nondeductible basis triggers <strong>$0 federal pro-rata tax</strong> (excluding minor interim interest).`;
+      } else {
+        $('proRataNote').innerHTML = `<strong>Pro-Rata Rule Triggered:</strong> Because you hold ${fmt(preTax)} in pre-tax IRAs, converting ${fmt(conv)} makes <strong>${fmt(taxableAmt)}</strong> (${((1 - taxFreeRatio) * 100).toFixed(1)}%) taxable (~<strong>${fmt(taxDue)}</strong> federal tax). Reverse-rolling the ${fmt(preTax)} into an employer 401(k) before Dec 31 reduces this tax to $0.`;
+      }
+    }
+
+    ['status', 'age50', 'magi', 'margRate', 'preTaxIra', 'backdoorAmt'].forEach(id => {
+      $(id).addEventListener('input', calc);
+      $(id).addEventListener('change', calc);
+    });
+    calc();
+  </script>
+</body>
+</html>
